@@ -14,7 +14,7 @@ const enPosts = posts.filter(p => p.lang === 'en');
     </div>
     <div class="grid md:grid-cols-3 divide-y-2 md:divide-y-0 md:divide-x-2 divide-ink border-b-2 border-ink">
       {enPosts.map(post => (
-        <a href={`/blog/${post.slug}`} class="group block p-8 bg-cream hover:bg-ink transition-all duration-300 border-b-2 md:border-b-0 border-ink">
+        <a href={`/blog/${post.slug}/`} class="group block p-8 bg-cream hover:bg-ink transition-all duration-300 border-b-2 md:border-b-0 border-ink">
           <div class="flex items-center justify-between mb-6">
             <span class="font-mono text-xs font-bold uppercase tracking-widest text-muted group-hover:text-yellow transition-colors border border-border group-hover:border-yellow/30 px-2.5 py-1">{post.cat}</span>
             <span class="font-mono text-xs text-muted group-hover:text-white/30 transition-colors">{post.date}</span>
@@ -32,7 +32,7 @@ const enPosts = posts.filter(p => p.lang === 'en');
         <p class="font-mono text-xs uppercase tracking-widest text-white/40 mb-2">Have a question?</p>
         <p class="font-bold text-white text-lg">30-minute free consultation.</p>
       </div>
-      <a href="/contact" class="shrink-0 bg-yellow text-ink font-bold text-sm uppercase tracking-wider px-7 py-4 hover:bg-yellow-dark transition-colors">
+      <a href="/contact/" class="shrink-0 bg-yellow text-ink font-bold text-sm uppercase tracking-wider px-7 py-4 hover:bg-yellow-dark transition-colors">
         Get in touch →
       </a>
     </div>

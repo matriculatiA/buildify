@@ -4,7 +4,7 @@ const navLinks = [
   { href: '/ai-botove',  label: 'AI Ботове' },
   { href: '/qa',         label: 'QA Тестване' },
   { href: '/plugini',    label: 'Плъгини' },
-  { href: '/blog',       label: 'Блог' },
+  { href: '/blog/',       label: 'Блог' },
 ];
 
 const current = Astro.url.pathname;
@@ -38,7 +38,7 @@ const current = Astro.url.pathname;
 
     <!-- CTA -->
     <a
-      href="/kontakt"
+      href="/contact/"
       class="hidden md:inline-flex items-center gap-2 bg-brand-green text-white text-sm font-medium px-5 py-2.5 rounded-full hover:bg-brand-dark transition-colors"
     >
       Безплатна консултация
@@ -66,7 +66,7 @@ const current = Astro.url.pathname;
         </li>
       ))}
       <li>
-        <a href="/kontakt" class="inline-flex items-center gap-2 bg-brand-green text-white text-sm font-medium px-5 py-2.5 rounded-full mt-2">
+        <a href="/contact/" class="inline-flex items-center gap-2 bg-brand-green text-white text-sm font-medium px-5 py-2.5 rounded-full mt-2">
           Безплатна консултация →
         </a>
       </li>

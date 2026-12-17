@@ -7,11 +7,11 @@ export default defineConfig({
   integrations: [sitemap(), tailwind()],
   output: 'static',
   redirects: {
-    '/plugini':    '/plugins',
-    '/ai-botove':  '/ai-bots',
-    '/kontakt':    '/contact',
-    '/za-nas':     '/about',
-    '/qa-testing': '/api-automation',
-    '/qa-check':   '/proverka-na-sait',
+    '/plugini':    '/plugins/',
+    '/ai-botove':  '/ai-bots/',
+    '/kontakt':    '/contact/',
+    '/za-nas':     '/about/',
+    '/qa-testing': '/api-automation/',
+    '/qa-check':   '/proverka-na-sait/',
   },
 });

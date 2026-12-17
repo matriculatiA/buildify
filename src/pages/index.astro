@@ -15,10 +15,10 @@ const schema = {
 };
 
 const services = [
-  { num: '01', icon: 'qa',     title: 'QA & API Automation', price: 'from €200', desc: 'Playwright, RestAssured, Cucumber. API test suite + CI/CD in 2–5 days. 7+ years QA experience.',  href: '/api-automation' },
-  { num: '02', icon: 'web',    title: 'Web Design',          price: 'from €350', desc: 'Fast, SEO-ready websites. Ranks in Google, works on mobile, converts visitors into clients.',       href: '/websites'       },
-  { num: '03', icon: 'bot',    title: 'AI Chatbot',          price: 'from €200', desc: 'Assistant trained on your business data. Answers clients 24/7, captures leads automatically.',     href: '/ai-bots'        },
-  { num: '04', icon: 'plugin', title: 'Plugins',             price: 'from €150', desc: 'Booking systems, calculators, custom forms — built into your site exactly as needed.',             href: '/plugins'        },
+  { num: '01', icon: 'qa',     title: 'QA & API Automation', price: 'from €200', desc: 'Playwright, RestAssured, Cucumber. API test suite + CI/CD in 2–5 days. 7+ years QA experience.',  href: '/api-automation/' },
+  { num: '02', icon: 'web',    title: 'Web Design',          price: 'from €350', desc: 'Fast, SEO-ready websites. Ranks in Google, works on mobile, converts visitors into clients.',       href: '/websites/'       },
+  { num: '03', icon: 'bot',    title: 'AI Chatbot',          price: 'from €200', desc: 'Assistant trained on your business data. Answers clients 24/7, captures leads automatically.',     href: '/ai-bots/'        },
+  { num: '04', icon: 'plugin', title: 'Plugins',             price: 'from €150', desc: 'Booking systems, calculators, custom forms — built into your site exactly as needed.',             href: '/plugins/'        },
 ];
 ---
 
@@ -51,12 +51,12 @@ const services = [
       </div>
 
       <div class="flex flex-col gap-3">
-        <a href="/api-automation"
+        <a href="/api-automation/"
            class="flex items-center justify-between bg-yellow text-ink font-bold uppercase tracking-wider text-sm px-6 py-4 hover:bg-yellow-dark transition-colors group">
           See QA services &amp; pricing
           <span class="group-hover:translate-x-1 transition-transform">→</span>
         </a>
-        <a href="/contact"
+        <a href="/contact/"
            class="flex items-center justify-between border-2 border-white/20 text-white/60 font-semibold uppercase tracking-wider text-sm px-6 py-4 hover:border-yellow hover:text-yellow transition-colors group">
           Free consultation
           <span class="group-hover:translate-x-1 transition-transform">→</span>
@@ -213,16 +213,16 @@ const services = [
   </div>
   <div class="grid grid-cols-1 md:grid-cols-2 md:grid-rows-[auto]">
     {[
-      { num: '01', icon: 'qa',     title: 'QA & API Automation', href: '/api-automation', price: 'from €200',
+      { num: '01', icon: 'qa',     title: 'QA & API Automation', href: '/api-automation/', price: 'from €200',
         desc: 'API test suites with Playwright, RestAssured, or Cucumber. CI/CD integration, full documentation. Your team extends it from there.',
         tags: ['Playwright', 'RestAssured', 'Cucumber', 'CI/CD'] },
-      { num: '02', icon: 'web',    title: 'Web Design',          href: '/websites',       price: 'from €350',
+      { num: '02', icon: 'web',    title: 'Web Design',          href: '/websites/',       price: 'from €350',
         desc: 'Fast, SEO-optimised websites. Ranks in Google, works on mobile, converts visitors into clients.',
         tags: ['Landing page', 'Business site', 'SEO included'] },
-      { num: '03', icon: 'bot',    title: 'AI Chatbot',          href: '/ai-bots',        price: 'from €200',
+      { num: '03', icon: 'bot',    title: 'AI Chatbot',          href: '/ai-bots/',        price: 'from €200',
         desc: 'Chatbot trained on your business data. Answers clients 24/7, handles enquiries, saves your team time.',
         tags: ['24/7 response', 'Custom training', 'Integration'] },
-      { num: '04', icon: 'plugin', title: 'Plugins',             href: '/plugins',        price: 'from €150',
+      { num: '04', icon: 'plugin', title: 'Plugins',             href: '/plugins/',        price: 'from €150',
         desc: 'Booking systems, price calculators, online orders — specific functionality built directly into your site.',
         tags: ['Bookings', 'Calculators', 'Custom'] },
     ].map((s, i) => (
@@ -278,11 +278,11 @@ const services = [
 <section class="border-b-2 border-ink">
   <div class="flex items-center justify-between px-8 py-5 border-b-2 border-ink bg-ink">
     <h2 class="font-bold text-sm uppercase tracking-widest text-yellow">From the blog</h2>
-    <a href="/blog" class="font-mono text-xs text-white/30 hover:text-yellow transition-colors uppercase tracking-widest">All posts →</a>
+    <a href="/blog/" class="font-mono text-xs text-white/30 hover:text-yellow transition-colors uppercase tracking-widest">All posts →</a>
   </div>
   <div class="flex flex-col md:grid md:grid-cols-3">
     {latestPosts.map((post) => (
-      <a href={`/blog/${post.slug}`}
+      <a href={`/blog/${post.slug}/`}
          class="group flex flex-col justify-between p-8 bg-cream hover:bg-ink transition-colors duration-200 border-b-2 md:border-b-0 md:border-r-2 border-ink last:border-r-0 last:border-b-0">
         <div>
           <div class="flex items-center justify-between mb-5">
@@ -316,7 +316,7 @@ const services = [
         30-minute free call. Tell us your stack and biggest testing pain — we'll tell you what to automate first and at what cost. No commitment.
       </p>
       <div class="flex flex-col gap-3">
-        <a href="/contact"
+        <a href="/contact/"
            class="flex items-center justify-between bg-yellow text-ink font-bold uppercase tracking-wider text-sm px-8 py-5 hover:bg-yellow-dark transition-colors group">
           Book free consultation
           <span class="group-hover:translate-x-1 transition-transform text-xl">→</span>
