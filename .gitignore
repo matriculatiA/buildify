@@ -142,3 +142,7 @@ scripts/seo/oauth-token.json
 
 # Cloudflare local state
 .wrangler/
+
+# Sales materials — private (repo is public)
+sales/*
+!sales/audit.mjs
