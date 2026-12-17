@@ -2,27 +2,27 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 <BaseLayout
-  title="Контакти - Безплатна консултация | buildify.bg"
-  description="Свържи се с buildify.bg за безплатна консултация. Отговаряме до 24 часа."
+  title="Contact — Free Consultation | buildify.bg"
+  description="Get in touch with buildify.bg for a free consultation. We respond within 24 hours."
 >
 
   <!-- Header -->
   <section class="grid md:grid-cols-2 border-b-2 border-ink min-h-[30vh]">
     <div class="bg-ink p-10 md:p-16 flex flex-col justify-between border-b-2 md:border-b-0 md:border-r-2 border-yellow/20">
-      <span class="font-mono text-xs uppercase tracking-widest text-white/30">buildify.bg / контакт</span>
+      <span class="font-mono text-xs uppercase tracking-widest text-white/30">buildify.bg / contact</span>
       <div>
         <h1 class="font-bold text-5xl md:text-6xl text-white uppercase tracking-tightest leading-tight mb-4">
-          Да<br/><span class="text-yellow">поговорим.</span>
+          Let's<br/><span class="text-yellow">talk.</span>
         </h1>
-        <p class="text-white/40 text-base">Опиши накратко какво ти трябва. Отговаряме до 24 часа с конкретна цена.</p>
+        <p class="text-white/40 text-base">Briefly describe what you need. We respond within 24 hours with a specific quote.</p>
       </div>
     </div>
     <div class="bg-cream p-10 md:p-16 flex flex-col justify-center gap-6">
       {[
-        'Конкретна цена и срок — не "зависи от обема"',
-        'Отговор на въпроси без продаване',
-        'Без договори при първи разговор',
-        'Отговаряме до 24 часа в работен ден',
+        'Specific price and timeline — not "depends on scope"',
+        'Questions answered without a sales pitch',
+        'No contracts on first call',
+        'Response within 24 hours on business days',
       ].map(item => (
         <div class="flex items-start gap-3 border-l-4 border-yellow pl-4 py-1">
           <span class="font-mono text-xs text-yellow shrink-0 mt-0.5">✓</span>
@@ -30,7 +30,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
       ))}
       <div class="border-t-2 border-ink pt-6 mt-2">
-        <div class="font-mono text-xs uppercase tracking-widest text-muted mb-3">Или пиши директно</div>
+        <div class="font-mono text-xs uppercase tracking-widest text-muted mb-3">Or write directly</div>
         <a href="mailto:contact@buildify.bg" class="font-bold text-ink hover:text-yellow transition-colors text-base">contact@buildify.bg</a>
       </div>
     </div>
@@ -40,101 +40,98 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <section class="bg-cream border-b-2 border-ink p-10 md:p-16">
     <div class="max-w-2xl">
 
-      <!-- Success message (hidden by default) -->
       <div id="form-success" style="display:none" class="bg-ink border-2 border-ink p-8 mb-6 text-center">
-        <div class="font-mono text-xs text-yellow uppercase tracking-widest mb-3">✓ Съобщението е изпратено</div>
-        <p class="text-white/60 text-sm">Ще се свържем с теб до 24 часа.</p>
+        <div class="font-mono text-xs text-yellow uppercase tracking-widest mb-3">✓ Message sent</div>
+        <p class="text-white/60 text-sm">We'll be in touch within 24 hours.</p>
       </div>
 
       <form id="contact-form" class="border-2 border-ink">
         <div class="grid md:grid-cols-2 divide-y-2 md:divide-y-0 md:divide-x-2 divide-ink border-b-2 border-ink">
           <div class="p-6 flex flex-col gap-2">
-            <label class="font-mono text-xs font-bold uppercase tracking-widest text-muted">Твоето име *</label>
+            <label class="font-mono text-xs font-bold uppercase tracking-widest text-muted">Your name *</label>
             <input
-              type="text" name="name" required placeholder="Иван Иванов"
+              type="text" name="name" required placeholder="John Smith"
               class="bg-transparent font-semibold text-ink placeholder:text-ink/20 outline-none text-base"
             />
           </div>
           <div class="p-6 flex flex-col gap-2">
-            <label class="font-mono text-xs font-bold uppercase tracking-widest text-muted">Имейл *</label>
+            <label class="font-mono text-xs font-bold uppercase tracking-widest text-muted">Email *</label>
             <input
-              type="email" name="email" required placeholder="ivan@firma.bg"
+              type="email" name="email" required placeholder="john@company.com"
               class="bg-transparent font-semibold text-ink placeholder:text-ink/20 outline-none text-base"
             />
           </div>
         </div>
 
         <div class="p-6 flex flex-col gap-2 border-b-2 border-ink">
-          <label class="font-mono text-xs font-bold uppercase tracking-widest text-muted">Телефон (незадължително)</label>
+          <label class="font-mono text-xs font-bold uppercase tracking-widest text-muted">Phone (optional)</label>
           <input
-            type="tel" name="phone" placeholder="+359 88 888 8888"
+            type="tel" name="phone" placeholder="+1 234 567 890"
             class="bg-transparent font-semibold text-ink placeholder:text-ink/20 outline-none text-base"
           />
         </div>
 
-        <!-- Custom select: Интересувам се от -->
         <div class="p-6 flex flex-col gap-2 border-b-2 border-ink">
-          <label class="font-mono text-xs font-bold uppercase tracking-widest text-muted">Интересувам се от</label>
+          <label class="font-mono text-xs font-bold uppercase tracking-widest text-muted">Interested in</label>
           <input type="hidden" name="service" id="val-service" />
           <div class="custom-select" data-target="val-service">
             <button type="button" class="cs-trigger" aria-haspopup="listbox">
-              <span class="cs-label">Избери...</span>
+              <span class="cs-label">Select...</span>
               <span class="cs-arrow">↓</span>
             </button>
             <ul class="cs-list" role="listbox">
-              <li role="option" data-value="">Избери...</li>
-              <li role="option" data-value="Уебсайт">Уебсайт</li>
-              <li role="option" data-value="Плъгин">Плъгин</li>
-              <li role="option" data-value="AI бот">AI бот</li>
-              <li role="option" data-value="Не знам още">Не знам още</li>
+              <li role="option" data-value="">Select...</li>
+              <li role="option" data-value="QA & API Automation">QA & API Automation</li>
+              <li role="option" data-value="Website">Website</li>
+              <li role="option" data-value="AI Chatbot">AI Chatbot</li>
+              <li role="option" data-value="Plugin / Feature">Plugin / Feature</li>
+              <li role="option" data-value="Not sure yet">Not sure yet</li>
             </ul>
           </div>
         </div>
 
         <div class="grid md:grid-cols-2 divide-y-2 md:divide-y-0 md:divide-x-2 divide-ink border-b-2 border-ink">
-          <!-- Custom select: Бюджет -->
           <div class="p-6 flex flex-col gap-2">
-            <label class="font-mono text-xs font-bold uppercase tracking-widest text-muted">Бюджет (ориентировъчно)</label>
+            <label class="font-mono text-xs font-bold uppercase tracking-widest text-muted">Budget (approximate)</label>
             <input type="hidden" name="budget" id="val-budget" />
             <div class="custom-select" data-target="val-budget">
               <button type="button" class="cs-trigger" aria-haspopup="listbox">
-                <span class="cs-label">Не знам още</span>
+                <span class="cs-label">Not sure yet</span>
                 <span class="cs-arrow">↓</span>
               </button>
               <ul class="cs-list" role="listbox">
-                <li role="option" data-value="">Не знам още</li>
-                <li role="option" data-value="до 500€">до 500€</li>
-                <li role="option" data-value="500€ – 1 000€">500€ – 1 000€</li>
-                <li role="option" data-value="1 000€ – 3 000€">1 000€ – 3 000€</li>
-                <li role="option" data-value="над 3 000€">над 3 000€</li>
+                <li role="option" data-value="">Not sure yet</li>
+                <li role="option" data-value="Under €500">Under €500</li>
+                <li role="option" data-value="€500 – €1,000">€500 – €1,000</li>
+                <li role="option" data-value="€1,000 – €3,000">€1,000 – €3,000</li>
+                <li role="option" data-value="Over €3,000">Over €3,000</li>
               </ul>
             </div>
           </div>
-          <!-- Custom select: Срок -->
           <div class="p-6 flex flex-col gap-2">
-            <label class="font-mono text-xs font-bold uppercase tracking-widest text-muted">Срок</label>
+            <label class="font-mono text-xs font-bold uppercase tracking-widest text-muted">Timeline</label>
             <input type="hidden" name="timeline" id="val-timeline" />
             <div class="custom-select" data-target="val-timeline">
               <button type="button" class="cs-trigger" aria-haspopup="listbox">
-                <span class="cs-label">Без конкретен срок</span>
+                <span class="cs-label">No specific deadline</span>
                 <span class="cs-arrow">↓</span>
               </button>
               <ul class="cs-list" role="listbox">
-                <li role="option" data-value="">Без конкретен срок</li>
-                <li role="option" data-value="Колкото се може по-скоро">Колкото се може по-скоро</li>
-                <li role="option" data-value="До 1 месец">До 1 месец</li>
-                <li role="option" data-value="1 – 3 месеца">1 – 3 месеца</li>
-                <li role="option" data-value="Само проучвам">Само проучвам</li>
+                <li role="option" data-value="">No specific deadline</li>
+                <li role="option" data-value="ASAP">ASAP</li>
+                <li role="option" data-value="Within 1 month">Within 1 month</li>
+                <li role="option" data-value="1–3 months">1–3 months</li>
+                <li role="option" data-value="Just exploring">Just exploring</li>
               </ul>
             </div>
           </div>
         </div>
 
         <div class="p-6 flex flex-col gap-2 border-b-2 border-ink">
-          <label class="font-mono text-xs font-bold uppercase tracking-widest text-muted">Съобщение</label>
+          <label class="font-mono text-xs font-bold uppercase tracking-widest text-muted">Message</label>
           <textarea
             name="message" rows="4"
-            placeholder="Разкажи накратко какво ти трябва..."
+            placeholder="Briefly describe what you need..."
             class="bg-transparent font-semibold text-ink placeholder:text-ink/20 outline-none text-base resize-none"
           ></textarea>
         </div>
@@ -144,7 +141,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           id="submit-btn"
           class="w-full bg-yellow text-ink font-bold uppercase tracking-wider py-5 text-sm hover:bg-yellow-dark transition-colors"
         >
-          Изпрати запитване →
+          Send enquiry →
         </button>
       </form>
 
@@ -222,7 +219,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 </style>
 
 <script>
-  // Custom selects
   document.querySelectorAll<HTMLElement>('.custom-select').forEach(select => {
     const trigger = select.querySelector<HTMLButtonElement>('.cs-trigger')!;
     const label   = select.querySelector<HTMLElement>('.cs-label')!;
@@ -251,11 +247,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     document.querySelectorAll('.custom-select.open').forEach(s => s.classList.remove('open'));
   });
 
-  // Form submit
   document.getElementById('contact-form')?.addEventListener('submit', async function(e) {
     e.preventDefault();
     const btn = document.getElementById('submit-btn') as HTMLButtonElement;
-    btn.textContent = 'Изпраща...';
+    btn.textContent = 'Sending...';
     btn.disabled = true;
 
     const data = new FormData(this as HTMLFormElement);
@@ -269,11 +264,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         (document.getElementById('contact-form') as HTMLElement).style.display = 'none';
         (document.getElementById('form-success') as HTMLElement).style.display = 'block';
       } else {
-        btn.textContent = 'Грешка — опитай отново';
+        btn.textContent = 'Error — try again';
         btn.disabled = false;
       }
     } catch {
-      btn.textContent = 'Грешка — опитай отново';
+      btn.textContent = 'Error — try again';
       btn.disabled = false;
     }
   });

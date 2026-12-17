@@ -1,0 +1,228 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "QA Automation for SaaS Startups: The Minimum You Actually Need",
+  "author": { "@type": "Organization", "name": "buildify.bg", "url": "https://buildify.bg" },
+  "publisher": { "@type": "Organization", "name": "buildify.bg", "url": "https://buildify.bg" },
+  "datePublished": "2026-04-24",
+  "dateModified": "2026-04-24",
+  "description": "Most SaaS startups either skip QA entirely or over-engineer it. Here's what minimum viable QA automation actually looks like — and what to skip.",
+  "keywords": "qa automation saas startup, minimum qa automation, what to automate first, qa testing startup, saas qa checklist"
+};
+---
+
+<BaseLayout
+  title="QA Automation for SaaS Startups: The Minimum You Actually Need | buildify.bg"
+  description="15–30 tests cover 80% of real production breaks. Here's exactly what to ask for — and what you don't need yet. With pricing from €200."
+  schema={schema}
+>
+
+<article>
+
+  <!-- HEADER -->
+  <div class="bg-ink text-white px-8 md:px-16 py-16 border-b-2 border-ink">
+    <div class="max-w-3xl">
+      <div class="flex items-center gap-4 mb-8">
+        <span class="font-mono text-xs font-bold uppercase tracking-widest text-yellow border border-yellow/30 px-3 py-1">QA Strategy</span>
+        <span class="font-mono text-xs text-white/45">Apr 2026</span>
+        <span class="font-mono text-xs text-white/45">6 min read</span><span id="view-count" class="font-mono text-xs text-white/45"></span>
+      </div>
+      <h1 class="font-bold text-white leading-[1.05] tracking-tightest mb-6" style="font-size:clamp(2rem,5vw,3.5rem)">
+        QA automation for SaaS startups:<br/>
+        <mark class="bg-yellow text-ink px-2 not-italic">the minimum you actually need</mark>
+      </h1>
+      <p class="text-white/45 text-lg leading-relaxed max-w-2xl">
+        Most early-stage startups do one of two things: ignore QA entirely, or hire someone to build a full test pyramid nobody maintains. Both are expensive mistakes. Here's the middle path.
+      </p>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="bg-cream">
+    <div class="max-w-3xl mx-auto px-8 md:px-10">
+
+      <!-- 01 -->
+      <div class="border-b-2 border-ink py-10">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-xs font-bold bg-ink text-yellow px-3 py-1.5">01</span>
+          <span class="font-bold text-sm uppercase tracking-widest text-ink">The mistake most startups make</span>
+        </div>
+        <p class="text-ink/80 text-base leading-relaxed mb-5">
+          Pre-Series A, most SaaS teams treat QA as something to "add later". Then a production incident happens — an API returns wrong data, a payment flow silently breaks, a new deploy wipes session tokens — and suddenly QA is urgent.
+        </p>
+        <p class="text-ink/80 text-base leading-relaxed mb-5">
+          The response is usually to hire someone to "set up proper testing". That person builds unit tests, integration tests, E2E tests, a reporting dashboard. Three months later the suite has 400 tests, takes 40 minutes to run, and developers disable it locally because it blocks them.
+        </p>
+        <p class="text-ink/80 text-base leading-relaxed">
+          The goal at the startup stage isn't comprehensive coverage. It's <strong>catching the breaks that matter before your users do</strong>. That requires far less than most people think.
+        </p>
+      </div>
+
+      <!-- 02 -->
+      <div class="border-b-2 border-ink py-10">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-xs font-bold bg-ink text-yellow px-3 py-1.5">02</span>
+          <span class="font-bold text-sm uppercase tracking-widest text-ink">What "minimum viable QA" actually means</span>
+        </div>
+        <p class="text-ink/80 text-base leading-relaxed mb-6">
+          Minimum viable QA is not about test count. It's about covering the paths where a failure directly costs you money or users. For most SaaS products, those paths are narrow and predictable.
+        </p>
+        <div class="space-y-3 mb-6">
+          {[
+            { label: "Auth flow", detail: "Login, token refresh, logout, password reset. If auth breaks, nothing else matters." },
+            { label: "Core business flow", detail: "The thing your product actually does — booking, payment, data submission, report generation. One happy-path test per critical flow." },
+            { label: "API contract", detail: "Your most-used endpoints return the correct shape. Not every endpoint — the ones your frontend or integrations depend on." },
+            { label: "Billing (if applicable)", detail: "Plan creation, upgrade, downgrade, cancellation. Broken billing is invisible until a customer cancels." },
+          ].map((item, i) => (
+            <div class={`border-2 border-ink p-5 flex gap-5 items-start ${i % 2 === 0 ? 'bg-white' : 'bg-cream'}`}>
+              <span class="font-mono text-xs font-bold bg-yellow text-ink px-2 py-1 shrink-0 mt-0.5">{item.label}</span>
+              <span class="text-sm text-ink/80 leading-relaxed">{item.detail}</span>
+            </div>
+          ))}
+        </div>
+        <p class="text-ink/80 text-base leading-relaxed">
+          For a typical SaaS product this is 15–30 tests total. They run in under 3 minutes. They catch 80% of the production breaks that actually happen.
+        </p>
+      </div>
+
+      <!-- PULL QUOTE -->
+      <div class="bg-ink px-8 py-8 border-b-2 border-ink">
+        <p class="font-bold text-white text-xl leading-snug tracking-tight max-w-xl">
+          "15–30 well-chosen tests catch 80% of the production breaks that actually happen. You don't need 400."
+        </p>
+      </div>
+
+      <!-- 03 -->
+      <div class="border-b-2 border-ink py-10">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-xs font-bold bg-ink text-yellow px-3 py-1.5">03</span>
+          <span class="font-bold text-sm uppercase tracking-widest text-ink">The 3-layer minimum stack</span>
+        </div>
+        <p class="text-ink/80 text-base leading-relaxed mb-6">
+          If you're building from scratch, start with these three layers — in this order:
+        </p>
+        <div class="border-2 border-ink divide-y-2 divide-ink mb-6">
+          <div class="bg-ink px-5 py-3">
+            <span class="font-mono text-xs text-white/40 uppercase tracking-widest">The minimum stack — in priority order</span>
+          </div>
+          {[
+            { layer: "1. API smoke tests", tool: "Playwright / RestAssured", desc: "10–15 tests covering your critical endpoints. Run on every push. Pass = safe to deploy." },
+            { layer: "2. CI trigger", tool: "GitHub Actions / GitLab CI", desc: "Tests run automatically on every PR. No manual step. Failure blocks the merge." },
+            { layer: "3. Scheduled regression", tool: "Cron job in CI", desc: "Full suite runs nightly against production. Catches drift between deploys." },
+          ].map((row, i) => (
+            <div class={`grid md:grid-cols-3 gap-3 px-5 py-5 items-start ${i % 2 === 0 ? 'bg-white' : 'bg-cream'}`}>
+              <span class="font-bold text-sm text-ink">{row.layer}</span>
+              <span class="font-mono text-xs text-muted pt-0.5">{row.tool}</span>
+              <span class="text-sm text-ink/70 leading-relaxed">{row.desc}</span>
+            </div>
+          ))}
+        </div>
+        <p class="text-muted text-sm leading-relaxed">
+          This stack takes 1–3 weeks to build from scratch for a typical SaaS product. Once it's in CI, it runs itself. Your developers don't need to think about it.
+        </p>
+      </div>
+
+      <!-- 04 -->
+      <div class="border-b-2 border-ink py-10">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-xs font-bold bg-ink text-yellow px-3 py-1.5">04</span>
+          <span class="font-bold text-sm uppercase tracking-widest text-ink">What you don't need yet</span>
+        </div>
+        <p class="text-ink/80 text-base leading-relaxed mb-5">
+          Skipping these at the startup stage is not cutting corners — it's correct prioritisation.
+        </p>
+        <div class="space-y-3">
+          {[
+            { item: "Unit tests for every function", why: "Unit tests are valuable at scale. Before product-market fit, your code changes too fast. Write them for complex logic only." },
+            { item: "Full E2E browser tests", why: "Slow, brittle, expensive to maintain. API-level tests catch the same breaks in 10% of the time." },
+            { item: "Performance/load testing", why: "Relevant when you have traffic. Not relevant when you're finding product-market fit." },
+            { item: "100% code coverage", why: "A metric that measures effort, not quality. 30% coverage on the right paths beats 90% coverage on the wrong ones." },
+            { item: "A dedicated QA team", why: "At under 15 developers, a test suite + one senior developer who owns it is more effective than a separate QA team." },
+          ].map((item, i) => (
+            <div class={`border-2 border-ink p-5 ${i % 2 === 0 ? 'bg-white' : 'bg-cream'}`}>
+              <div class="font-bold text-sm text-ink mb-1.5 flex items-center gap-2">
+                <span class="text-muted line-through">{item.item}</span>
+              </div>
+              <div class="text-xs text-muted leading-relaxed">{item.why}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- 05 -->
+      <div class="border-b-2 border-ink py-10">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-xs font-bold bg-ink text-yellow px-3 py-1.5">05</span>
+          <span class="font-bold text-sm uppercase tracking-widest text-ink">When to expand beyond the minimum</span>
+        </div>
+        <p class="text-ink/80 text-base leading-relaxed mb-5">
+          The minimum stack is not permanent — it's a foundation. Expand it when:
+        </p>
+        <div class="space-y-2">
+          {[
+            "You're deploying more than 3 times per week",
+            "A regression took more than 2 hours to find and fix",
+            "New features are breaking existing flows regularly",
+            "You're onboarding enterprise customers with SLA requirements",
+            "Your team grows past 10 developers",
+          ].map((item, i) => (
+            <div class="flex items-start gap-3 py-2 border-b border-ink/10 last:border-0">
+              <span class="font-mono text-xs font-bold text-yellow bg-ink px-2 py-0.5 shrink-0 mt-0.5">{String(i + 1).padStart(2, '0')}</span>
+              <span class="text-sm text-ink/80 leading-relaxed">{item}</span>
+            </div>
+          ))}
+        </div>
+        <p class="text-ink/80 text-base leading-relaxed mt-6">
+          Until then, maintain the minimum and invest developer time in product. The minimum stack pays for itself quickly — the over-engineered alternative usually doesn't.
+        </p>
+      </div>
+
+      <!-- RELATED -->
+      <div class="border-b-2 border-ink py-10">
+        <div class="font-mono text-xs font-bold uppercase tracking-widest text-muted mb-5">Related reading</div>
+        <div class="space-y-2">
+          {[
+            { href: "/blog/test-automation-roi-when-does-it-pay-off",          label: "Test Automation ROI: When Does It Actually Pay Off?" },
+            { href: "/blog/api-test-automation-without-qa-engineer",           label: "API Test Automation for Teams Without a Dedicated QA Engineer" },
+            { href: "/blog/when-does-your-startup-need-qa-automation",         label: "When Does Your Startup Need QA Automation? A Checklist for CTOs" },
+          ].map(link => (
+            <a href={link.href} class="flex items-center justify-between group border-2 border-ink p-4 bg-white hover:bg-ink transition-colors">
+              <span class="text-sm font-semibold text-ink group-hover:text-yellow transition-colors">{link.label}</span>
+              <span class="text-ink group-hover:text-yellow transition-colors shrink-0 ml-4">→</span>
+            </a>
+          ))}
+        </div>
+        <div class="mt-4">
+          <a href="/api-automation" class="inline-flex items-center gap-2 bg-ink text-yellow font-mono text-xs font-bold uppercase tracking-widest px-4 py-2 hover:bg-ink/80 transition-colors">
+            See QA automation services →
+          </a>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="py-10">
+        <div class="bg-ink p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div>
+            <div class="font-mono text-xs text-yellow uppercase tracking-widest mb-2">buildify.bg / QA & API Automation</div>
+            <div class="font-bold text-white text-xl tracking-tight">Minimum viable QA — built and handed over.</div>
+            <p class="text-white/40 text-sm mt-1">API tests + CI/CD integration from €200. Fixed price, full documentation, your team owns it from day one.</p>
+          </div>
+          <div class="flex gap-3 flex-wrap shrink-0">
+            <a href="/api-automation" class="bg-yellow text-ink font-bold text-sm px-6 py-3 uppercase tracking-wide hover:bg-yellow-dark transition-colors whitespace-nowrap">
+              See pricing →
+            </a>
+            <a href="/contact" class="border border-white/20 text-white/60 font-semibold text-sm px-6 py-3 uppercase tracking-wide hover:border-yellow hover:text-yellow transition-colors whitespace-nowrap">
+              Free consultation →
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</article>
+</BaseLayout>

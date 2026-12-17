@@ -121,7 +121,7 @@ const schema = {
               <div class="font-bold text-sm uppercase tracking-tight text-ink mb-2">{item.factor}</div>
               <div class="grid md:grid-cols-2 gap-3">
                 <div class="flex gap-2 items-start"><span class="text-green-600 font-mono text-xs shrink-0 mt-0.5">▸</span><span class="text-sm text-muted">{item.low}</span></div>
-                <div class="flex gap-2 items-start"><span class="text-yellow font-mono text-xs shrink-0 mt-0.5">▸</span><span class="text-sm text-muted">{item.high}</span></div>
+                <div class="flex gap-2 items-start"><span class="text-ink font-mono text-xs shrink-0 mt-0.5">▸</span><span class="text-sm text-muted">{item.high}</span></div>
               </div>
             </div>
           ))}
@@ -169,7 +169,7 @@ const schema = {
             { when: "Нужна е интеграция с Еконт/Спиди",  use: "Custom — готовите решения го правят трудно" },
           ].map((item, i) => (
             <div class={`flex gap-4 items-start px-5 py-4 border-2 border-ink ${i % 2 === 0 ? 'bg-white' : 'bg-cream'}`}>
-              <span class="font-mono text-xs text-yellow shrink-0 mt-0.5 font-bold">АКО</span>
+              <span class="font-mono text-xs font-bold bg-ink text-yellow px-1.5 shrink-0 mt-0.5">АКО</span>
               <span class="text-sm text-ink flex-1">{item.when}</span>
               <span class="font-mono text-xs text-muted shrink-0 mt-0.5">→</span>
               <span class="text-sm font-bold text-ink flex-1">{item.use}</span>

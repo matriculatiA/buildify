@@ -1,0 +1,256 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Why Your API Breaks in Production But Passes Manual Testing",
+  "author": { "@type": "Organization", "name": "buildify.bg", "url": "https://buildify.bg" },
+  "publisher": { "@type": "Organization", "name": "buildify.bg", "url": "https://buildify.bg" },
+  "datePublished": "2026-04-17",
+  "dateModified": "2026-04-17",
+  "description": "Why APIs that pass manual testing still break in production. The gaps manual testing creates — environment differences, data state, concurrency, third-party changes — and how to close them.",
+  "keywords": "api breaks in production, manual testing gaps, api bugs production, why api fails production, api test automation gaps"
+};
+---
+
+<BaseLayout
+  title="Why Your API Breaks in Production But Passes Manual Testing | buildify.bg"
+  description="APIs that pass every manual test still break in production. Here's why — environment drift, data state, concurrency, silent third-party changes — and what actually catches these bugs."
+  schema={schema}
+>
+
+<article>
+
+  <!-- HEADER -->
+  <div class="bg-ink text-white px-8 md:px-16 py-16 border-b-2 border-ink">
+    <div class="max-w-3xl">
+      <div class="flex items-center gap-4 mb-8">
+        <span class="font-mono text-xs font-bold uppercase tracking-widest text-yellow border border-yellow/30 px-3 py-1">QA Engineering</span>
+        <span class="font-mono text-xs text-white/45">Apr 2026</span>
+        <span class="font-mono text-xs text-white/45">6 min read</span><span id="view-count" class="font-mono text-xs text-white/45"></span>
+      </div>
+      <h1 class="font-bold text-white leading-[1.05] tracking-tightest mb-6" style="font-size:clamp(2rem,5vw,3.5rem)">
+        Why your API breaks<br/>
+        <mark class="bg-yellow text-ink px-2 not-italic">in production</mark><br/>
+        but passes manual testing
+      </h1>
+      <p class="text-white/45 text-lg leading-relaxed max-w-2xl">
+        "But it worked in staging." Every engineering team has said this. Here's what manual testing systematically misses — and why it keeps happening even on experienced teams.
+      </p>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="bg-cream">
+    <div class="max-w-3xl mx-auto px-8 md:px-10">
+
+      <!-- 01 -->
+      <div class="border-b-2 border-ink py-10">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-xs font-bold bg-ink text-yellow px-3 py-1.5">01</span>
+          <span class="font-bold text-sm uppercase tracking-widest text-ink">Manual testing is not wrong — it's incomplete</span>
+        </div>
+        <p class="text-ink/80 text-base leading-relaxed mb-5">
+          Manual testing catches obvious bugs. A developer calls an endpoint, sees a 200 response, checks the payload looks correct, and marks it as tested. That's not negligence — it's a reasonable signal under time pressure.
+        </p>
+        <p class="text-ink/80 text-base leading-relaxed mb-5">
+          The problem is what manual testing structurally cannot see: conditions that only arise at scale, under specific data states, in specific sequences, or when external dependencies change silently.
+        </p>
+        <p class="text-ink/80 text-base leading-relaxed">
+          Production breaks aren't usually caused by code that obviously doesn't work. They're caused by code that works <em>in the conditions it was tested in</em> but not in the conditions production creates. Below are the five most common failure patterns.
+        </p>
+      </div>
+
+      <!-- 02 ENVIRONMENT DRIFT -->
+      <div class="border-b-2 border-ink py-10">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-xs font-bold bg-ink text-yellow px-3 py-1.5">02</span>
+          <span class="font-bold text-sm uppercase tracking-widest text-ink">Environment drift</span>
+        </div>
+        <p class="text-ink/80 text-base leading-relaxed mb-5">
+          Staging and production are never identical. They diverge gradually — a config value set differently, a database version that wasn't updated, an environment variable that was added in production but not staging, a feature flag in a different state.
+        </p>
+        <p class="text-ink/80 text-base leading-relaxed mb-5">
+          Your developer tests the API call in staging where a specific header is optional. In production, a reverse proxy enforces that header as required. The call fails. The developer never tested against the production network layer.
+        </p>
+        <div class="border-2 border-ink p-5 bg-white mb-5">
+          <div class="font-mono text-xs text-muted uppercase tracking-widest mb-3">Common environment differences that break APIs</div>
+          <div class="space-y-2">
+            {[
+              "SSL/TLS certificate validation (staging often disables it)",
+              "Database connection pool limits (staging has more headroom)",
+              "Rate limiting rules enforced at load balancer level",
+              "Environment variables present in production, missing in staging",
+              "CDN or caching layer behaviour on specific routes",
+            ].map(item => (
+              <div class="flex gap-2 items-start text-sm text-ink">
+                <span class="text-yellow font-bold shrink-0">→</span>
+                <span>{item}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <p class="text-ink/80 text-base leading-relaxed">
+          Automated tests run against a defined environment spec and fail loudly when the environment doesn't match expectations. Manual testing assumes the environment is correct.
+        </p>
+      </div>
+
+      <!-- 03 DATA STATE -->
+      <div class="border-b-2 border-ink py-10">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-xs font-bold bg-ink text-yellow px-3 py-1.5">03</span>
+          <span class="font-bold text-sm uppercase tracking-widest text-ink">Data state dependencies</span>
+        </div>
+        <p class="text-ink/80 text-base leading-relaxed mb-5">
+          Manual testers work with clean, known data. They create a test user, set up a known state, run the API call. It works. They move on.
+        </p>
+        <p class="text-ink/80 text-base leading-relaxed mb-5">
+          Production data is messy. Users have accounts in edge-case states — partially completed onboarding, multiple linked accounts, legacy records that predate your current schema, null values in fields you assumed were always populated.
+        </p>
+        <div class="bg-ink px-8 py-6 mb-5">
+          <p class="font-bold text-white text-base leading-snug">
+            Real example: an API endpoint returns correct results for all test users. In production, 0.3% of users have a legacy field set to null that your new code doesn't handle. Silent 500s for those users. No one notices until a customer complains.
+          </p>
+        </div>
+        <p class="text-ink/80 text-base leading-relaxed">
+          Automated tests can be written to explicitly test edge-case data states — null fields, boundary values, users at different lifecycle stages. Manual testing rarely does this systematically because it takes too long.
+        </p>
+      </div>
+
+      <!-- PULL QUOTE -->
+      <div class="bg-yellow px-8 py-8 border-b-2 border-ink">
+        <p class="font-bold text-ink text-xl leading-snug tracking-tight max-w-xl">
+          "The API didn't break. It broke under conditions that only exist in production — and nobody tested those conditions."
+        </p>
+      </div>
+
+      <!-- 04 THIRD PARTY -->
+      <div class="border-b-2 border-ink py-10">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-xs font-bold bg-ink text-yellow px-3 py-1.5">04</span>
+          <span class="font-bold text-sm uppercase tracking-widest text-ink">Third-party API changes</span>
+        </div>
+        <p class="text-ink/80 text-base leading-relaxed mb-5">
+          Your payment provider, shipping integration, authentication service, email platform — all of them update their APIs. Sometimes with breaking changes. Sometimes with deprecation notices you missed. Sometimes with no notice at all.
+        </p>
+        <p class="text-ink/80 text-base leading-relaxed mb-5">
+          Manual testing doesn't run unless a developer decides to run it. Third-party changes happen on the vendor's schedule — not before your next release.
+        </p>
+        <div class="border-2 border-ink divide-y-2 divide-ink mb-5">
+          {[
+            { scenario: "Payment provider changes a required field name",    impact: "Payments start silently failing for new users" },
+            { scenario: "Auth service deprecates a token format",            impact: "Login breaks for a subset of users after token rotation" },
+            { scenario: "Shipping API adds a required weight field",          impact: "Order creation fails for products without weight set" },
+            { scenario: "Email service changes bounce handling behaviour",    impact: "Notification emails stop delivering, no error thrown" },
+          ].map((row, i) => (
+            <div class={`grid grid-cols-2 gap-4 px-5 py-4 items-start ${i % 2 === 0 ? 'bg-white' : 'bg-cream'}`}>
+              <span class="text-sm text-ink font-semibold">{row.scenario}</span>
+              <span class="text-sm text-red-600 font-semibold">{row.impact}</span>
+            </div>
+          ))}
+        </div>
+        <p class="text-ink/80 text-base leading-relaxed">
+          Automated contract tests run daily — or on every commit — against live external APIs. They catch these changes the moment they happen, not the moment a customer reports a broken checkout.
+        </p>
+      </div>
+
+      <!-- 05 CONCURRENCY -->
+      <div class="border-b-2 border-ink py-10">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-xs font-bold bg-ink text-yellow px-3 py-1.5">05</span>
+          <span class="font-bold text-sm uppercase tracking-widest text-ink">Concurrency and race conditions</span>
+        </div>
+        <p class="text-ink/80 text-base leading-relaxed mb-5">
+          A developer tests an API by calling it once. Production calls it from thousands of users simultaneously. Race conditions that never appeared in testing surface under real load — double charges, duplicate records, stock going negative, sessions invalidating each other.
+        </p>
+        <p class="text-ink/80 text-base leading-relaxed mb-5">
+          These bugs are invisible to manual testing by definition. No developer tests concurrency by hand. And yet concurrent access to shared state is one of the most common sources of production incidents in transactional APIs.
+        </p>
+        <div class="border-l-4 border-yellow pl-5 py-2">
+          <p class="text-sm text-ink leading-relaxed">
+            Automated load tests and concurrent request scenarios can surface these issues before production. Not perfectly — but they catch the obvious concurrency problems that manual testing has no chance of finding.
+          </p>
+        </div>
+      </div>
+
+      <!-- 06 THE PATTERN -->
+      <div class="border-b-2 border-ink py-10">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-xs font-bold bg-ink text-yellow px-3 py-1.5">06</span>
+          <span class="font-bold text-sm uppercase tracking-widest text-ink">The pattern behind every "but it worked in staging"</span>
+        </div>
+        <p class="text-ink/80 text-base leading-relaxed mb-5">
+          Every production incident from a "tested" API follows the same pattern: the test validated the happy path, under controlled conditions, with clean data, in a single-user environment, against a static third-party state.
+        </p>
+        <p class="text-ink/80 text-base leading-relaxed mb-6">
+          Production is none of those things. The gap isn't developer skill — it's what manual testing is structurally capable of covering.
+        </p>
+        <div class="space-y-3">
+          {[
+            { gap: "Happy path only",       fix: "Automated tests cover error paths, edge cases, and boundary conditions on every run" },
+            { gap: "Clean test data",       fix: "Test suites include edge-case data fixtures — null values, legacy states, boundary users" },
+            { gap: "Single environment",    fix: "CI/CD runs the same tests against staging and production-equivalent environments" },
+            { gap: "Point-in-time check",   fix: "Scheduled tests run daily against live third-party APIs, catching silent changes" },
+            { gap: "Sequential requests",   fix: "Concurrent test scenarios surface race conditions before they reach users" },
+          ].map((item, i) => (
+            <div class={`grid grid-cols-2 gap-4 border-2 border-ink px-5 py-4 items-start ${i % 2 === 0 ? 'bg-white' : 'bg-cream'}`}>
+              <div>
+                <div class="font-mono text-xs text-red-500 uppercase tracking-widest mb-1">Manual gap</div>
+                <div class="font-bold text-sm text-ink">{item.gap}</div>
+              </div>
+              <div>
+                <div class="font-mono text-xs text-yellow uppercase tracking-widest mb-1 bg-ink px-1.5 py-0.5 inline-block">Automated fix</div>
+                <div class="text-xs text-muted leading-relaxed mt-1">{item.fix}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- RELATED -->
+      <div class="border-b-2 border-ink py-10">
+        <div class="font-mono text-xs font-bold uppercase tracking-widest text-muted mb-5">Related reading</div>
+        <div class="space-y-2">
+          {[
+            { href: "/blog/when-does-your-startup-need-qa-automation",         label: "When Does Your Startup Need QA Automation? A Checklist for CTOs" },
+            { href: "/blog/test-automation-roi-when-does-it-pay-off",          label: "Test Automation ROI: When Does It Actually Pay Off?" },
+            { href: "/blog/qa-automation-cost-in-house-vs-freelancer-vs-agency", label: "How Much Does QA Automation Cost? In-House vs Freelancer vs Agency" },
+          ].map(link => (
+            <a href={link.href} class="flex items-center justify-between group border-2 border-ink p-4 bg-white hover:bg-ink transition-colors">
+              <span class="text-sm font-semibold text-ink group-hover:text-yellow transition-colors">{link.label}</span>
+              <span class="text-ink group-hover:text-yellow transition-colors shrink-0 ml-4">→</span>
+            </a>
+          ))}
+        </div>
+        <div class="mt-4">
+          <a href="/api-automation" class="inline-flex items-center gap-2 bg-ink text-yellow font-mono text-xs font-bold uppercase tracking-widest px-4 py-2 hover:bg-ink/80 transition-colors">
+            See QA automation services →
+          </a>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="py-10">
+        <div class="bg-ink p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div>
+            <div class="font-mono text-xs text-yellow uppercase tracking-widest mb-2">buildify.bg / QA & API Automation</div>
+            <div class="font-bold text-white text-xl tracking-tight">Close the gaps manual testing leaves open.</div>
+            <p class="text-white/40 text-sm mt-1">API audit, test suite covering edge cases and third-party contracts, CI/CD integration. From €200.</p>
+          </div>
+          <div class="flex gap-3 flex-wrap shrink-0">
+            <a href="/api-automation" class="bg-yellow text-ink font-bold text-sm px-6 py-3 uppercase tracking-wide hover:bg-yellow-dark transition-colors whitespace-nowrap">
+              See how it works →
+            </a>
+            <a href="/contact" class="border border-white/20 text-white/60 font-semibold text-sm px-6 py-3 uppercase tracking-wide hover:border-yellow hover:text-yellow transition-colors whitespace-nowrap">
+              Free consultation →
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</article>
+</BaseLayout>

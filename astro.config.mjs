@@ -11,7 +11,7 @@ export default defineConfig({
     '/ai-botove':  '/ai-bots',
     '/kontakt':    '/contact',
     '/za-nas':     '/about',
-    '/qa-testing': '/contact',
+    '/qa-testing': '/api-automation',
     '/qa-check':   '/proverka-na-sait',
   },
 });

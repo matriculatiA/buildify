@@ -4,17 +4,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const schema = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "Безплатна проверка на сайт — скорост и мобилна версия",
-  "url": "https://buildify.bg/proverka-na-sait",
-  "description": "Провери безплатно дали сайтът ти е бърз, работи на мобилни устройства и няма технически грешки. Реални данни от Google.",
+  "name": "Free Website QA Check — Speed, Mobile & SEO",
+  "url": "https://buildify.bg/qa-check",
+  "description": "Free website speed and SEO check. Real data from Google PageSpeed Insights — Core Web Vitals, performance score, mobile usability.",
   "applicationCategory": "WebApplication",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
 };
 ---
 
 <BaseLayout
-  title="Безплатна проверка на сайт — скорост, мобилна версия, грешки | buildify.bg"
-  description="Провери безплатно дали сайтът ти е бърз и работи на телефон. Реални данни от Google — скорост, SEO, Core Web Vitals. Без регистрация."
+  title="Free Website QA Check — Speed, Mobile & SEO | buildify.bg"
+  description="Check your website speed, SEO, and Core Web Vitals for free. Real data from Google PageSpeed Insights — no registration required."
   schema={schema}
 >
 
@@ -22,64 +22,64 @@ const schema = {
 <div class="bg-ink border-b-2 border-ink">
   <div class="max-w-4xl mx-auto px-8 py-16 md:py-20">
     <div class="flex items-center gap-3 mb-6">
-      <span class="font-mono text-xs font-bold text-yellow border border-yellow/30 px-3 py-1 uppercase tracking-widest">Безплатен инструмент</span>
-      <span class="font-mono text-xs text-white/45 uppercase tracking-widest">реални данни от Google</span>
+      <span class="font-mono text-xs font-bold text-yellow border border-yellow/30 px-3 py-1 uppercase tracking-widest">Free Tool</span>
+      <span class="font-mono text-xs text-white/45 uppercase tracking-widest">real data from Google</span>
     </div>
     <h1 class="font-bold text-white leading-tight tracking-tightest mb-5" style="font-size:clamp(2rem,5vw,3.5rem)">
       QA Health Check<br/>
-      <mark class="bg-yellow text-ink px-2 not-italic">с реални резултати.</mark>
+      <mark class="bg-yellow text-ink px-2 not-italic">with real results.</mark>
     </h1>
     <p class="text-white/45 text-lg leading-relaxed max-w-2xl mb-4">
-      Въвеждаш URL — получаваш реален анализ от Google PageSpeed Insights. Същите данни които Google ползва за класиране в търсачката.
+      Enter a URL — get a real analysis from Google PageSpeed Insights. The same data Google uses for search ranking.
     </p>
-    <p class="font-mono text-xs text-white/45 uppercase tracking-widest mb-10">Не гадаем. Показваме реални числа с референтни стойности.</p>
+    <p class="font-mono text-xs text-white/45 uppercase tracking-widest mb-10">No guessing. Real numbers with reference values.</p>
 
     <!-- URL INPUT -->
     <div class="flex flex-col sm:flex-row gap-0 max-w-2xl">
       <input
         type="url"
         id="site-url"
-        placeholder="https://tvoiqsait.bg"
+        placeholder="https://yoursite.com"
         class="flex-1 border-2 border-white/20 bg-white/5 text-white placeholder:text-white/45 font-mono text-sm px-5 py-4 outline-none focus:border-yellow transition-colors"
       />
       <button
         id="check-btn"
         class="bg-yellow text-ink font-bold text-sm px-8 py-4 uppercase tracking-wide hover:bg-yellow-dark transition-colors whitespace-nowrap border-2 border-yellow"
       >
-        Анализирай →
+        Analyse →
       </button>
     </div>
-    <p class="text-white/40 font-mono text-xs mt-3">Пример: https://buildify.bg · Анализът отнема 15-20 секунди</p>
+    <p class="text-white/40 font-mono text-xs mt-3">Example: https://buildify.bg · Analysis takes 15–20 seconds</p>
   </div>
 </div>
 
 <!-- WHAT WE MEASURE -->
 <div class="bg-cream border-b-2 border-ink">
   <div class="border-b-2 border-ink px-8 py-4">
-    <span class="font-mono text-xs uppercase tracking-widest text-muted font-bold">Какво измерваме и защо има значение</span>
+    <span class="font-mono text-xs uppercase tracking-widest text-muted font-bold">What we measure and why it matters</span>
   </div>
   <div class="grid md:grid-cols-2 divide-y-2 md:divide-y-0 md:divide-x-2 divide-ink">
     {[
       {
         score: "Performance",
-        ref: "Над 90 = добро",
+        ref: "Above 90 = good",
         color: "text-green-700",
         items: [
-          { metric: "LCP (Largest Contentful Paint)", good: "под 2.5 сек", bad: "над 4 сек", why: "Колко бързо се зарежда основното съдържание. Google го включва в ranking." },
-          { metric: "CLS (Cumulative Layout Shift)", good: "под 0.1",      bad: "над 0.25",  why: "Мести ли се съдържанието докато се зарежда. Лошо CLS = потребителите кликат на грешно място." },
-          { metric: "Speed Index",                   good: "под 3.4 сек",  bad: "над 5.8 сек", why: "Колко бързо се вижда съдържанието визуално." },
-          { metric: "Total Blocking Time",            good: "под 200ms",   bad: "над 600ms",   why: "Колко дълго страницата е блокирана и не реагира на клик." },
+          { metric: "LCP (Largest Contentful Paint)", good: "under 2.5s", bad: "over 4s", why: "How fast the main content loads. Google includes this in ranking." },
+          { metric: "CLS (Cumulative Layout Shift)", good: "under 0.1", bad: "over 0.25", why: "Does content shift while loading? High CLS = users click the wrong thing." },
+          { metric: "Speed Index", good: "under 3.4s", bad: "over 5.8s", why: "How quickly content is visually displayed." },
+          { metric: "Total Blocking Time", good: "under 200ms", bad: "over 600ms", why: "How long the page is blocked and unresponsive to clicks." },
         ]
       },
       {
-        score: "SEO + Достъпност",
-        ref: "Над 90 = добро",
+        score: "SEO + Accessibility",
+        ref: "Above 90 = good",
         color: "text-blue-700",
         items: [
-          { metric: "SEO Score",            good: "90-100",   bad: "под 70",  why: "Meta тагове, заглавия, sitemap, robots.txt — всичко което Google чете." },
-          { metric: "Accessibility Score",  good: "90-100",   bad: "под 70",  why: "Alt текстове, контраст, keyboard navigation. Засяга и SEO ranking." },
-          { metric: "Best Practices Score", good: "90-100",   bad: "под 70",  why: "HTTPS, security headers, console грешки, deprecated API-та." },
-          { metric: "Performance Score",    good: "90-100",   bad: "под 50",  why: "Комбинираната оценка на всички метрики. Под 50 = сериозен проблем." },
+          { metric: "SEO Score", good: "90–100", bad: "under 70", why: "Meta tags, headings, sitemap, robots.txt — everything Google reads." },
+          { metric: "Accessibility Score", good: "90–100", bad: "under 70", why: "Alt text, contrast, keyboard navigation. Also affects SEO ranking." },
+          { metric: "Best Practices Score", good: "90–100", bad: "under 70", why: "HTTPS, security headers, console errors, deprecated APIs." },
+          { metric: "Performance Score", good: "90–100", bad: "under 50", why: "Combined score of all metrics. Under 50 = serious problem." },
         ]
       }
     ].map(cat => (
@@ -105,7 +105,7 @@ const schema = {
   </div>
   <div class="border-t-2 border-ink px-8 py-4 bg-white">
     <p class="font-mono text-xs text-muted">
-      Данните идват директно от <strong class="text-ink">Google PageSpeed Insights API</strong> — същия инструмент на <a href="https://pagespeed.web.dev" target="_blank" class="text-ink underline">pagespeed.web.dev</a>. Не са генерирани или симулирани.
+      Data comes directly from the <strong class="text-ink">Google PageSpeed Insights API</strong> — the same tool at <a href="https://pagespeed.web.dev" target="_blank" class="text-ink underline">pagespeed.web.dev</a>. Not generated or simulated.
     </p>
   </div>
 </div>
@@ -115,14 +115,14 @@ const schema = {
 
   <!-- Loading -->
   <div id="loading-state" class="border-b-2 border-ink px-8 py-16 text-center bg-white">
-    <div class="font-mono text-xs uppercase tracking-widest text-muted mb-6">Анализираме сайта с Google PageSpeed...</div>
+    <div class="font-mono text-xs uppercase tracking-widest text-muted mb-6">Analysing your site with Google PageSpeed...</div>
     <div class="max-w-sm mx-auto space-y-2" id="loading-steps"></div>
-    <div class="mt-6 font-mono text-xs text-muted/50">Отнема 15-20 секунди</div>
+    <div class="mt-6 font-mono text-xs text-muted/50">Takes 15–20 seconds</div>
   </div>
 
   <!-- Error -->
   <div id="error-state" class="border-b-2 border-ink px-8 py-10 bg-white" style="display:none">
-    <div class="font-mono text-xs text-red-600 uppercase tracking-widest mb-2">Грешка при анализа</div>
+    <div class="font-mono text-xs text-red-600 uppercase tracking-widest mb-2">Analysis error</div>
     <div id="error-msg" class="text-sm text-muted"></div>
   </div>
 
@@ -132,14 +132,14 @@ const schema = {
     <!-- Report header -->
     <div class="bg-ink border-b-2 border-ink px-8 py-8">
       <div class="max-w-5xl mx-auto">
-        <div class="font-mono text-xs text-white/30 uppercase tracking-widest mb-3">Google PageSpeed Insights · buildify.bg/proverka-na-sait</div>
+        <div class="font-mono text-xs text-white/30 uppercase tracking-widest mb-3">Google PageSpeed Insights · buildify.bg/qa-check</div>
         <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
             <div class="font-bold text-white text-xl mb-1" id="report-url-display">—</div>
             <div class="font-mono text-xs text-white/30" id="report-date">—</div>
           </div>
           <button id="pdf-btn" class="bg-yellow text-ink font-bold text-xs px-6 py-3 uppercase tracking-wide hover:bg-yellow-dark transition-colors">
-            Свали PDF доклад →
+            Download PDF report →
           </button>
         </div>
       </div>
@@ -153,7 +153,7 @@ const schema = {
     <!-- Core Web Vitals -->
     <div class="border-b-2 border-ink">
       <div class="border-b-2 border-ink px-8 py-4">
-        <span class="font-mono text-xs uppercase tracking-widest text-muted font-bold">Core Web Vitals — реални измервания</span>
+        <span class="font-mono text-xs uppercase tracking-widest text-muted font-bold">Core Web Vitals — real measurements</span>
       </div>
       <div id="vitals-grid" class="divide-y-2 divide-ink max-w-5xl"></div>
     </div>
@@ -161,7 +161,7 @@ const schema = {
     <!-- Opportunities -->
     <div class="border-b-2 border-ink" id="opportunities-wrap" style="display:none">
       <div class="border-b-2 border-ink px-8 py-4">
-        <span class="font-mono text-xs uppercase tracking-widest text-muted font-bold">Какво може да се подобри</span>
+        <span class="font-mono text-xs uppercase tracking-widest text-muted font-bold">What can be improved</span>
       </div>
       <div id="opportunities-list" class="divide-y-2 divide-ink max-w-5xl"></div>
     </div>
@@ -170,12 +170,12 @@ const schema = {
     <div class="bg-ink border-b-2 border-ink px-8 py-10">
       <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div>
-          <div class="font-mono text-xs text-yellow uppercase tracking-widest mb-2">buildify.bg / QA тестване</div>
-          <h3 class="font-bold text-white text-xl tracking-tight mb-1">Намерихме проблеми? Оправяме ги.</h3>
-          <p class="text-white/40 text-sm">Пълен QA одит + ремонт на грешките. От 75€.</p>
+          <div class="font-mono text-xs text-yellow uppercase tracking-widest mb-2">buildify.bg / QA & API Automation</div>
+          <h3 class="font-bold text-white text-xl tracking-tight mb-1">Found issues? We fix them.</h3>
+          <p class="text-white/40 text-sm">Full QA audit + fix. From €200.</p>
         </div>
         <a href="/contact" class="shrink-0 bg-yellow text-ink font-bold text-sm px-8 py-4 uppercase tracking-wide hover:bg-yellow-dark transition-colors">
-          Заяви QA одит →
+          Request QA audit →
         </a>
       </div>
     </div>
@@ -216,8 +216,8 @@ function scoreColor(n) { return n >= S_GOOD ? 's-green'  : n >= S_WARN ? 's-oran
 function scoreHex(n)   { return n >= S_GOOD ? '#0cce6b' : n >= S_WARN ? '#ffa400'  : '#ff4e42'; }
 
 function fmtMs(ms) {
-  if (ms >= 1000) return (ms/1000).toFixed(1) + ' сек';
-  return Math.round(ms) + ' ms';
+  if (ms >= 1000) return (ms/1000).toFixed(1) + 's';
+  return Math.round(ms) + 'ms';
 }
 
 async function runCheck() {
@@ -228,7 +228,7 @@ async function runCheck() {
   if (!url.startsWith('http')) url = 'https://' + url;
 
   window._psiData = null;
-  btn.textContent = 'Анализира...';
+  btn.textContent = 'Analysing...';
   btn.disabled = true;
 
   const sec = document.getElementById('results-section');
@@ -238,14 +238,13 @@ async function runCheck() {
   document.getElementById('error-state').style.display = 'none';
   sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
-  // Animated steps
   const steps = [
-    'Свързване с Google PageSpeed Insights...',
-    'Зареждане на страницата в Google Chrome...',
-    'Измерване на Core Web Vitals...',
-    'Анализ на SEO и достъпност...',
-    'Събиране на препоръки...',
-    'Генериране на доклад...',
+    'Connecting to Google PageSpeed Insights...',
+    'Loading page in Google Chrome...',
+    'Measuring Core Web Vitals...',
+    'Analysing SEO and accessibility...',
+    'Collecting recommendations...',
+    'Generating report...',
   ];
   const stepsEl = document.getElementById('loading-steps');
   stepsEl.innerHTML = '';
@@ -258,7 +257,6 @@ async function runCheck() {
   }, 1800);
 
   try {
-    // Fetch both mobile and desktop
     const [mobRes, deskRes] = await Promise.all([
       fetch(`${PSI_API}?url=${encodeURIComponent(url)}&strategy=mobile&key=${API_KEY}&category=performance&category=seo&category=accessibility&category=best-practices`),
       fetch(`${PSI_API}?url=${encodeURIComponent(url)}&strategy=desktop&key=${API_KEY}&category=performance&category=seo&category=accessibility&category=best-practices`)
@@ -268,7 +266,7 @@ async function runCheck() {
 
     if (!mobRes.ok) {
       const errData = await mobRes.json().catch(() => ({}));
-      const msg = errData?.error?.message || 'Google PageSpeed не може да анализира този URL.';
+      const msg = errData?.error?.message || 'Google PageSpeed could not analyse this URL.';
       throw new Error(msg);
     }
 
@@ -282,10 +280,10 @@ async function runCheck() {
     clearInterval(stInt);
     document.getElementById('loading-state').style.display = 'none';
     document.getElementById('error-state').style.display = 'block';
-    document.getElementById('error-msg').textContent = e.message || 'Неочаквана грешка. Провери URL адреса и опитай отново.';
+    document.getElementById('error-msg').textContent = e.message || 'Unexpected error. Check the URL and try again.';
   }
 
-  btn.textContent = 'Анализирай →';
+  btn.textContent = 'Analyse →';
   btn.disabled = false;
 }
 
@@ -293,17 +291,16 @@ function renderReport(url, mob, desk) {
   document.getElementById('loading-state').style.display = 'none';
   document.getElementById('report-state').style.display = 'block';
   document.getElementById('report-url-display').textContent = url;
-  document.getElementById('report-date').textContent = 'Анализирано: ' + new Date().toLocaleDateString('bg-BG', {day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'}) + ' · Данни: Google PageSpeed Insights';
+  document.getElementById('report-date').textContent = 'Analysed: ' + new Date().toLocaleDateString('en-GB', {day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'}) + ' · Data: Google PageSpeed Insights';
 
   const mCats  = mob.lighthouseResult?.categories || {};
   const mAudit = mob.lighthouseResult?.audits || {};
   const dCats  = desk.lighthouseResult?.categories || {};
 
-  // 4 score cells
   const cats = [
-    { key:'performance',    label:'Скорост',      mob: Math.round((mCats.performance?.score||0)*100),    desk: Math.round((dCats.performance?.score||0)*100) },
+    { key:'performance',    label:'Performance',   mob: Math.round((mCats.performance?.score||0)*100),    desk: Math.round((dCats.performance?.score||0)*100) },
     { key:'seo',            label:'SEO',           mob: Math.round((mCats.seo?.score||0)*100),            desk: Math.round((dCats.seo?.score||0)*100) },
-    { key:'accessibility',  label:'Достъпност',   mob: Math.round((mCats.accessibility?.score||0)*100),  desk: Math.round((dCats.accessibility?.score||0)*100) },
+    { key:'accessibility',  label:'Accessibility', mob: Math.round((mCats.accessibility?.score||0)*100),  desk: Math.round((dCats.accessibility?.score||0)*100) },
     { key:'best-practices', label:'Best Practices',mob: Math.round((mCats['best-practices']?.score||0)*100), desk: Math.round((dCats['best-practices']?.score||0)*100) },
   ];
 
@@ -326,44 +323,43 @@ function renderReport(url, mob, desk) {
     </div>
   `).join('');
 
-  // Core Web Vitals
   const vitals = [
     {
       id: 'largest-contentful-paint', name: 'LCP — Largest Contentful Paint',
-      good: 'под 2.5 сек', bad: 'над 4.0 сек',
-      why: 'Колко бързо се зарежда основното съдържание. Ключова метрика за Google ranking.',
+      good: 'under 2.5s', bad: 'over 4.0s',
+      why: 'How fast the main content loads. Key metric for Google ranking.',
       fmt: v => fmtMs(v?.numericValue || 0),
       pct: v => Math.min((v?.numericValue||0) / 8000 * 100, 100),
       col: v => { const s=(v?.numericValue||9999); return s<2500?'#0cce6b':s<4000?'#ffa400':'#ff4e42'; }
     },
     {
       id: 'total-blocking-time', name: 'TBT — Total Blocking Time',
-      good: 'под 200ms', bad: 'над 600ms',
-      why: 'Колко дълго страницата е блокирана. Засяга интерактивността.',
+      good: 'under 200ms', bad: 'over 600ms',
+      why: 'How long the page is blocked. Affects interactivity.',
       fmt: v => fmtMs(v?.numericValue || 0),
       pct: v => Math.min((v?.numericValue||0) / 1000 * 100, 100),
       col: v => { const s=(v?.numericValue||9999); return s<200?'#0cce6b':s<600?'#ffa400':'#ff4e42'; }
     },
     {
       id: 'cumulative-layout-shift', name: 'CLS — Cumulative Layout Shift',
-      good: 'под 0.1', bad: 'над 0.25',
-      why: 'Мести ли се страницата докато се зарежда. Лошо CLS = случайни кликове.',
+      good: 'under 0.1', bad: 'over 0.25',
+      why: 'Does the page shift while loading? High CLS = accidental clicks.',
       fmt: v => (v?.numericValue||0).toFixed(3),
       pct: v => Math.min((v?.numericValue||0) / 0.5 * 100, 100),
       col: v => { const s=(v?.numericValue||9999); return s<0.1?'#0cce6b':s<0.25?'#ffa400':'#ff4e42'; }
     },
     {
       id: 'speed-index', name: 'Speed Index',
-      good: 'под 3.4 сек', bad: 'над 5.8 сек',
-      why: 'Колко бързо се визуализира съдържанието.',
+      good: 'under 3.4s', bad: 'over 5.8s',
+      why: 'How quickly content is visually displayed.',
       fmt: v => fmtMs(v?.numericValue || 0),
       pct: v => Math.min((v?.numericValue||0) / 10000 * 100, 100),
       col: v => { const s=(v?.numericValue||9999); return s<3400?'#0cce6b':s<5800?'#ffa400':'#ff4e42'; }
     },
     {
       id: 'first-contentful-paint', name: 'FCP — First Contentful Paint',
-      good: 'под 1.8 сек', bad: 'над 3.0 сек',
-      why: 'Кога потребителят вижда първото съдържание.',
+      good: 'under 1.8s', bad: 'over 3.0s',
+      why: 'When the user sees the first content.',
       fmt: v => fmtMs(v?.numericValue || 0),
       pct: v => Math.min((v?.numericValue||0) / 6000 * 100, 100),
       col: v => { const s=(v?.numericValue||9999); return s<1800?'#0cce6b':s<3000?'#ffa400':'#ff4e42'; }
@@ -372,10 +368,9 @@ function renderReport(url, mob, desk) {
 
   document.getElementById('vitals-grid').innerHTML = vitals.map(v => {
     const audit = mAudit[v.id];
-    const val = audit;
-    const color = v.col(val);
-    const pct = v.pct(val);
-    const display = v.fmt(val);
+    const color = v.col(audit);
+    const pct = v.pct(audit);
+    const display = v.fmt(audit);
     return `
       <div class="vital-row">
         <div class="vital-name">${v.name}</div>
@@ -387,14 +382,13 @@ function renderReport(url, mob, desk) {
     `;
   }).join('');
 
-  // Opportunities
   const oppKeys = ['render-blocking-resources','unused-css-rules','unused-javascript','uses-optimized-images','uses-webp-images','uses-text-compression','uses-responsive-images','efficient-animated-content'];
   const opps = oppKeys.filter(k => { const a = mAudit[k]; return a && a.score !== null && a.score < 1 && a.details?.type === 'opportunity'; }).map(k => mAudit[k]);
 
   if (opps.length > 0) {
     document.getElementById('opportunities-wrap').style.display = 'block';
     document.getElementById('opportunities-list').innerHTML = opps.slice(0,6).map(a => {
-      const save = a.details?.overallSavingsMs ? `Спестява ~${fmtMs(a.details.overallSavingsMs)}` : '';
+      const save = a.details?.overallSavingsMs ? `Saves ~${fmtMs(a.details.overallSavingsMs)}` : '';
       return `
         <div class="opp-row">
           <div class="opp-save">${save || '!'}</div>
@@ -458,36 +452,36 @@ async function downloadPDF() {
     <div style="font-family:monospace;font-size:9px;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px">QA Health Check · buildify.bg</div>
     <h1 style="color:white;margin-bottom:4px">QA Health Check Report</h1>
     <div style="font-size:13px;color:rgba(255,255,255,.6);margin-bottom:8px">${url}</div>
-    <div style="font-family:monospace;font-size:9px;color:rgba(255,255,255,.3)">${new Date().toLocaleDateString('bg-BG',{day:'numeric',month:'long',year:'numeric'})} · Google PageSpeed Insights API</div>
+    <div style="font-family:monospace;font-size:9px;color:rgba(255,255,255,.3)">${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})} · Google PageSpeed Insights API</div>
   </div>
   <div style="height:6px;background:#f5e642;margin-bottom:24px"></div>
-  <div class="note">Данните са получени от Google PageSpeed Insights API — същия инструмент на pagespeed.web.dev. Резултатите се базират на симулация в Google Chrome.</div>
-  <div class="section">Оценки по категории</div>
+  <div class="note">Data sourced from the Google PageSpeed Insights API — the same tool at pagespeed.web.dev. Results are based on a simulation in Google Chrome.</div>
+  <div class="section">Category scores</div>
   <table>
-    <tr><th>Категория</th><th style="text-align:center">Mobile</th><th style="text-align:center">Desktop</th></tr>
-    ${scoreRow('Скорост (Performance)', perf_m, perf_d)}
+    <tr><th>Category</th><th style="text-align:center">Mobile</th><th style="text-align:center">Desktop</th></tr>
+    ${scoreRow('Performance', perf_m, perf_d)}
     ${scoreRow('SEO', seo_m, seo_d)}
-    ${scoreRow('Достъпност (Accessibility)', acc_m, acc_d)}
+    ${scoreRow('Accessibility', acc_m, acc_d)}
     ${scoreRow('Best Practices', bp_m, bp_d)}
   </table>
   <div class="section">Core Web Vitals (Mobile)</div>
   <table>
-    <tr><th>Метрика</th><th>Стойност</th><th>Референция</th><th>Статус</th></tr>
+    <tr><th>Metric</th><th>Value</th><th>Reference</th><th>Status</th></tr>
     ${[
-      ['LCP', lcp, v => (v?.numericValue||0) < 2500 ? 'good' : (v?.numericValue||0) < 4000 ? 'warn' : 'bad', v => fmtMs(v?.numericValue||0), 'под 2.5 сек = добро'],
-      ['TBT', tbt, v => (v?.numericValue||0) < 200  ? 'good' : (v?.numericValue||0) < 600  ? 'warn' : 'bad', v => fmtMs(v?.numericValue||0), 'под 200ms = добро'],
-      ['CLS', cls, v => (v?.numericValue||0) < 0.1  ? 'good' : (v?.numericValue||0) < 0.25 ? 'warn' : 'bad', v => (v?.numericValue||0).toFixed(3), 'под 0.1 = добро'],
-      ['Speed Index', si, v => (v?.numericValue||0) < 3400 ? 'good' : (v?.numericValue||0) < 5800 ? 'warn' : 'bad', v => fmtMs(v?.numericValue||0), 'под 3.4 сек = добро'],
-      ['FCP', fcp, v => (v?.numericValue||0) < 1800 ? 'good' : (v?.numericValue||0) < 3000 ? 'warn' : 'bad', v => fmtMs(v?.numericValue||0), 'под 1.8 сек = добро'],
+      ['LCP', lcp, v => (v?.numericValue||0) < 2500 ? 'good' : (v?.numericValue||0) < 4000 ? 'warn' : 'bad', v => fmtMs(v?.numericValue||0), 'under 2.5s = good'],
+      ['TBT', tbt, v => (v?.numericValue||0) < 200  ? 'good' : (v?.numericValue||0) < 600  ? 'warn' : 'bad', v => fmtMs(v?.numericValue||0), 'under 200ms = good'],
+      ['CLS', cls, v => (v?.numericValue||0) < 0.1  ? 'good' : (v?.numericValue||0) < 0.25 ? 'warn' : 'bad', v => (v?.numericValue||0).toFixed(3), 'under 0.1 = good'],
+      ['Speed Index', si, v => (v?.numericValue||0) < 3400 ? 'good' : (v?.numericValue||0) < 5800 ? 'warn' : 'bad', v => fmtMs(v?.numericValue||0), 'under 3.4s = good'],
+      ['FCP', fcp, v => (v?.numericValue||0) < 1800 ? 'good' : (v?.numericValue||0) < 3000 ? 'warn' : 'bad', v => fmtMs(v?.numericValue||0), 'under 1.8s = good'],
     ].map(([name, audit, cls2, fmt, ref]) => {
       const status = cls2(audit);
-      const label = status==='good'?'✓ Добро':status==='warn'?'! Внимание':'✗ Лошо';
+      const label = status==='good'?'✓ Good':status==='warn'?'! Warning':'✗ Poor';
       const cls3  = `vital-${status}`;
       return `<tr><td style="padding:8px 12px;font-weight:600">${name}</td><td style="padding:8px 12px" class="${cls3}">${fmt(audit)}</td><td style="padding:8px 12px;font-size:11px;color:#888">${ref}</td><td style="padding:8px 12px" class="${cls3}">${label}</td></tr>`;
     }).join('')}
   </table>
   <div class="footer">
-    <span>■ buildify.bg · QA тестване от 75€.</span>
+    <span>■ buildify.bg · QA & API Automation from €200.</span>
     <span>buildify.bg/contact</span>
   </div>
   </body></html>`;

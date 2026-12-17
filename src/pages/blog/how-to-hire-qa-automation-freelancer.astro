@@ -1,0 +1,251 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to Hire a QA Automation Freelancer: What to Actually Look For",
+  "author": { "@type": "Organization", "name": "buildify.bg", "url": "https://buildify.bg" },
+  "publisher": { "@type": "Organization", "name": "buildify.bg", "url": "https://buildify.bg" },
+  "datePublished": "2026-04-24",
+  "dateModified": "2026-04-24",
+  "description": "Written by a QA automation freelancer. What separates good from bad, red flags to watch for, and how to scope a first project correctly.",
+  "keywords": "hire qa automation freelancer, qa freelancer what to look for, qa automation freelancer europe, test automation freelancer hire, qa freelancer checklist"
+};
+---
+
+<BaseLayout
+  title="How to Hire a QA Automation Freelancer: What to Actually Look For | buildify.bg"
+  description="Written by a QA automation freelancer with 7+ years in EU markets. What separates good from bad, the red flags to watch for, and how to scope a first project."
+  schema={schema}
+>
+
+<article>
+
+  <!-- HEADER -->
+  <div class="bg-ink text-white px-8 md:px-16 py-16 border-b-2 border-ink">
+    <div class="max-w-3xl">
+      <div class="flex items-center gap-4 mb-8">
+        <span class="font-mono text-xs font-bold uppercase tracking-widest text-yellow border border-yellow/30 px-3 py-1">Hiring</span>
+        <span class="font-mono text-xs text-white/45">Apr 2026</span>
+        <span class="font-mono text-xs text-white/45">7 min read</span><span id="view-count" class="font-mono text-xs text-white/45"></span>
+      </div>
+      <h1 class="font-bold text-white leading-[1.05] tracking-tightest mb-6" style="font-size:clamp(2rem,5vw,3.5rem)">
+        How to hire a QA automation freelancer:<br/>
+        <mark class="bg-yellow text-ink px-2 not-italic">what to actually look for</mark>
+      </h1>
+      <p class="text-white/45 text-lg leading-relaxed max-w-2xl">
+        Most hiring guides for QA freelancers are written by platforms with an interest in you hiring through them. This one is written by a QA automation freelancer, for the people who hire us.
+      </p>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="bg-cream">
+    <div class="max-w-3xl mx-auto px-8 md:px-10">
+
+      <!-- 01 -->
+      <div class="border-b-2 border-ink py-10">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-xs font-bold bg-ink text-yellow px-3 py-1.5">01</span>
+          <span class="font-bold text-sm uppercase tracking-widest text-ink">Why QA is harder to hire for than development</span>
+        </div>
+        <p class="text-ink/80 text-base leading-relaxed mb-5">
+          When you hire a frontend developer, you can review their UI work. When you hire a backend developer, you can read their code. When you hire a QA automation freelancer, the output is a test suite — and most CTOs can't easily tell a well-structured suite from a fragile one until months later, when it's maintained (or isn't).
+        </p>
+        <p class="text-ink/80 text-base leading-relaxed mb-5">
+          This asymmetry means the QA freelancer market has more variance than most. The difference between a good hire and a bad one isn't always visible on a CV — and the consequences of a bad hire (tests that break on every deploy, brittle selectors, no documentation) can take months to clean up.
+        </p>
+        <p class="text-ink/80 text-base leading-relaxed">
+          The signals below help you close that information gap before you commit.
+        </p>
+      </div>
+
+      <!-- 02 -->
+      <div class="border-b-2 border-ink py-10">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-xs font-bold bg-ink text-yellow px-3 py-1.5">02</span>
+          <span class="font-bold text-sm uppercase tracking-widest text-ink">What a good portfolio looks like</span>
+        </div>
+        <p class="text-ink/80 text-base leading-relaxed mb-6">
+          The most reliable signal is a public GitHub repository with real tests. Not a side project with three placeholder tests — a suite with structure, readable assertions, and a CI pipeline that actually runs.
+        </p>
+        <div class="space-y-3 mb-6">
+          {[
+            { label: "Look for", items: ["Tests organised by feature or endpoint, not dumped in one file", "Clear assertions — test names describe what's being verified", "A CI config file (GitHub Actions or GitLab CI) that runs on push", "A README that explains how to run the tests locally", "Realistic test data setup and teardown"] },
+            { label: "Be cautious if", items: ["Portfolio is only CVs and LinkedIn — no code to review", "GitHub exists but repos are private with no samples available", "Tests pass with no assertions (just checks that the API responds)", "All tests are in one file with hardcoded values", "Last commit was 18+ months ago"] },
+          ].map((group, i) => (
+            <div class={`border-2 border-ink p-5 ${i === 0 ? 'bg-white' : 'bg-cream'}`}>
+              <div class={`font-mono text-xs font-bold uppercase tracking-widest mb-3 ${i === 0 ? 'text-ink' : 'text-muted'}`}>{group.label}</div>
+              <ul class="space-y-1.5">
+                {group.items.map(item => (
+                  <li class="text-sm text-ink/80 leading-relaxed flex items-start gap-2">
+                    <span class={`shrink-0 mt-1 font-bold ${i === 0 ? 'text-yellow' : 'text-muted'}`}>{i === 0 ? '✓' : '✗'}</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- PULL QUOTE -->
+      <div class="bg-ink px-8 py-8 border-b-2 border-ink">
+        <p class="font-bold text-white text-xl leading-snug tracking-tight max-w-xl">
+          "A QA freelancer without a public GitHub repo is like a designer without a portfolio. You have no way to evaluate the actual quality of their work."
+        </p>
+      </div>
+
+      <!-- 03 -->
+      <div class="border-b-2 border-ink py-10">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-xs font-bold bg-ink text-yellow px-3 py-1.5">03</span>
+          <span class="font-bold text-sm uppercase tracking-widest text-ink">Tech stack: match vs adaptability</span>
+        </div>
+        <p class="text-ink/80 text-base leading-relaxed mb-5">
+          You'll often see QA freelancers specialising in specific stacks — Playwright (JS/TS), RestAssured (Java), Cypress, pytest. It's reasonable to want a match with your existing tech. But it's less important than it seems.
+        </p>
+        <p class="text-ink/80 text-base leading-relaxed mb-5">
+          API testing concepts transfer across tools. A freelancer who has built robust suites in RestAssured can adapt to a Python codebase faster than a developer who has used pytest but never thought about test structure, coverage strategy, or CI integration.
+        </p>
+        <div class="border-2 border-ink divide-y-2 divide-ink mb-5">
+          <div class="bg-ink px-5 py-3">
+            <span class="font-mono text-xs text-white/40 uppercase tracking-widest">Stack priorities when hiring</span>
+          </div>
+          {[
+            { priority: "High", item: "Experience with your API type (REST, GraphQL, gRPC)", note: "The testing patterns differ significantly" },
+            { priority: "High", item: "CI/CD integration experience", note: "Tests that don't run automatically aren't automation" },
+            { priority: "Medium", item: "Familiarity with your specific tool", note: "Can be learned in days for an experienced engineer" },
+            { priority: "Low", item: "Same programming language as your backend", note: "Test code and production code are separate concerns" },
+          ].map((row, i) => (
+            <div class={`grid grid-cols-4 gap-3 px-5 py-4 items-center ${i % 2 === 0 ? 'bg-white' : 'bg-cream'}`}>
+              <span class={`font-mono text-xs font-bold px-2 py-1 text-center ${row.priority === 'High' ? 'bg-ink text-yellow' : row.priority === 'Medium' ? 'bg-ink/20 text-ink' : 'bg-ink/10 text-muted'}`}>{row.priority}</span>
+              <span class="font-semibold text-sm text-ink col-span-2">{row.item}</span>
+              <span class="text-xs text-muted leading-relaxed">{row.note}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- 04 -->
+      <div class="border-b-2 border-ink py-10">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-xs font-bold bg-ink text-yellow px-3 py-1.5">04</span>
+          <span class="font-bold text-sm uppercase tracking-widest text-ink">Red flags that are easy to miss</span>
+        </div>
+        <div class="space-y-3">
+          {[
+            { flag: "Vague scoping responses", detail: "If you describe your product and they immediately quote a price without asking about endpoint count, payload complexity, or existing CI setup — they're guessing. A good freelancer asks before they quote." },
+            { flag: "\"I'll write tests for everything\"", detail: "This sounds thorough. It's actually a sign they don't understand prioritisation. A good QA freelancer helps you decide what to test, not just writes everything you ask for." },
+            { flag: "No mention of documentation or handover", detail: "A test suite with no documentation is a dependency on the freelancer. You should own the suite after the engagement ends. If they don't mention handover, ask explicitly." },
+            { flag: "Rates significantly below market", detail: "EU QA automation rates are €30–80/hr depending on seniority. Below €25/hr typically means: junior, offshore, or low-quality output. You'll spend more fixing it than you saved." },
+            { flag: "Can't explain why a test failed", detail: "In any technical discussion or trial, watch how they reason about failures. Good QA engineers think about root cause, not just test output." },
+          ].map((item, i) => (
+            <div class={`border-2 border-ink p-5 ${i % 2 === 0 ? 'bg-white' : 'bg-cream'}`}>
+              <div class="font-bold text-sm text-ink mb-1.5 flex items-center gap-2">
+                <span class="text-red-500 font-mono">⚠</span> {item.flag}
+              </div>
+              <div class="text-xs text-muted leading-relaxed">{item.detail}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- 05 -->
+      <div class="border-b-2 border-ink py-10">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-xs font-bold bg-ink text-yellow px-3 py-1.5">05</span>
+          <span class="font-bold text-sm uppercase tracking-widest text-ink">How to scope a first project</span>
+        </div>
+        <p class="text-ink/80 text-base leading-relaxed mb-5">
+          The most common mistake when hiring a QA freelancer for the first time: scoping too big. You want to cover everything at once. Instead, scope a first project that is small enough to evaluate quality before committing to more.
+        </p>
+        <div class="space-y-2 mb-6">
+          {[
+            "Choose 8–12 critical API endpoints (auth, core flows, billing)",
+            "Define \"done\" as: tests passing in CI on every push, with a README",
+            "Set a fixed price — not hourly — so scope is clear upfront",
+            "Budget for a 1-hour handover call at the end",
+            "Evaluate: are the tests readable? Would your developers maintain them?",
+          ].map((item, i) => (
+            <div class="flex items-start gap-3 py-2 border-b border-ink/10 last:border-0">
+              <span class="font-mono text-xs font-bold text-yellow bg-ink px-2 py-0.5 shrink-0 mt-0.5">{String(i + 1).padStart(2, '0')}</span>
+              <span class="text-sm text-ink/80 leading-relaxed">{item}</span>
+            </div>
+          ))}
+        </div>
+        <p class="text-ink/80 text-base leading-relaxed">
+          A well-scoped first project costs €300–600 and tells you everything you need to know about whether to expand the engagement. It's a low-risk way to validate the hire before committing to a full suite build.
+        </p>
+      </div>
+
+      <!-- 06 -->
+      <div class="border-b-2 border-ink py-10">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-xs font-bold bg-ink text-yellow px-3 py-1.5">06</span>
+          <span class="font-bold text-sm uppercase tracking-widest text-ink">Where to find QA automation freelancers in Europe</span>
+        </div>
+        <div class="border-2 border-ink divide-y-2 divide-ink">
+          {[
+            { platform: "Malt", notes: "Europe-focused. Strong in France, Germany, Spain. QA profiles are searchable by tool. Fixed-price projects common.", verdict: "Best for EU" },
+            { platform: "Toptal", notes: "Vetted senior talent. Higher rates. Good if you need deep experience and can pay for it.", verdict: "Senior / premium" },
+            { platform: "LinkedIn", notes: "Cold outreach to QA specialists. Slower process but you can evaluate their public profile and posts before reaching out.", verdict: "Direct hire" },
+            { platform: "Upwork", notes: "Wide range. Requires careful vetting — quality variance is high. Use for smaller, well-defined tasks.", verdict: "Variable quality" },
+            { platform: "Specialist blogs / GitHub", notes: "QA engineers who publish technical content are demonstrating expertise publicly. Find them through articles like this one.", verdict: "Highest signal" },
+          ].map((row, i) => (
+            <div class={`grid grid-cols-3 gap-3 px-5 py-5 items-start ${i % 2 === 0 ? 'bg-white' : 'bg-cream'}`}>
+              <span class="font-bold text-sm text-ink">{row.platform}</span>
+              <span class="text-xs text-muted leading-relaxed">{row.notes}</span>
+              <span class="font-mono text-xs font-bold text-ink bg-yellow px-2 py-1 self-start text-center">{row.verdict}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- RELATED -->
+      <div class="border-b-2 border-ink py-10">
+        <div class="font-mono text-xs font-bold uppercase tracking-widest text-muted mb-5">Related reading</div>
+        <div class="space-y-2">
+          {[
+            { href: "/blog/qa-automation-cost-in-house-vs-freelancer-vs-agency", label: "How Much Does QA Automation Cost? In-House vs Freelancer vs Agency" },
+            { href: "/blog/test-automation-roi-when-does-it-pay-off",            label: "Test Automation ROI: When Does It Actually Pay Off?" },
+            { href: "/blog/when-does-your-startup-need-qa-automation",           label: "When Does Your Startup Need QA Automation? A Checklist for CTOs" },
+          ].map(link => (
+            <a href={link.href} class="flex items-center justify-between group border-2 border-ink p-4 bg-white hover:bg-ink transition-colors">
+              <span class="text-sm font-semibold text-ink group-hover:text-yellow transition-colors">{link.label}</span>
+              <span class="text-ink group-hover:text-yellow transition-colors shrink-0 ml-4">→</span>
+            </a>
+          ))}
+        </div>
+        <div class="mt-4">
+          <a href="/api-automation" class="inline-flex items-center gap-2 bg-ink text-yellow font-mono text-xs font-bold uppercase tracking-widest px-4 py-2 hover:bg-ink/80 transition-colors">
+            See QA automation services →
+          </a>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="py-10">
+        <div class="bg-ink p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div>
+            <div class="font-mono text-xs text-yellow uppercase tracking-widest mb-2">buildify.bg / QA & API Automation</div>
+            <div class="font-bold text-white text-xl tracking-tight">7+ years. Public GitHub. Fixed prices. EU-based.</div>
+            <p class="text-white/40 text-sm mt-1">API test suites from €200. Full documentation and handover included — no ongoing dependency on us.</p>
+          </div>
+          <div class="flex gap-3 flex-wrap shrink-0">
+            <a href="/api-automation" class="bg-yellow text-ink font-bold text-sm px-6 py-3 uppercase tracking-wide hover:bg-yellow-dark transition-colors whitespace-nowrap">
+              See our work →
+            </a>
+            <a href="/contact" class="border border-white/20 text-white/60 font-semibold text-sm px-6 py-3 uppercase tracking-wide hover:border-yellow hover:text-yellow transition-colors whitespace-nowrap">
+              Start a project →
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</article>
+</BaseLayout>

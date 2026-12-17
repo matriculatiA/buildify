@@ -1,18 +1,20 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { posts } from '../../data/posts';
+const enPosts = posts.filter(p => p.lang === 'en');
 ---
 <BaseLayout
-  title="Блог - уебсайтове, AI и SEO | buildify.bg"
-  description="Практични статии за изработка на уебсайтове, AI ботове, QA тестване и органик SEО в България."
+  title="QA Automation Blog — API Testing, CI/CD, QA Strategy | buildify.bg"
+  description="Practical articles on API test automation, Playwright, GitLab CI/CD, QA strategy for startups, and hiring QA freelancers. Written by a QA automation freelancer."
 >
   <section class="bg-cream">
-    <div class="border-b border-border px-6 md:px-10 py-8 flex items-center justify-between">
-      <h1 class="font-mono font-bold text-xs uppercase tracking-widest text-muted">Блог / {posts.length} статии</h1>
+    <div class="border-b-2 border-ink px-8 md:px-10 py-8 flex items-center justify-between bg-ink">
+      <h1 class="font-mono font-bold text-xs uppercase tracking-widest text-yellow">QA Automation — {enPosts.length} articles</h1>
+      <span class="font-mono text-xs text-white/30 uppercase tracking-widest">buildify.bg</span>
     </div>
-    <div class="grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border border-b border-border">
-      {posts.map(post => (
-        <a href={`/blog/${post.slug}`} class="group block p-8 hover:bg-ink transition-all duration-300">
+    <div class="grid md:grid-cols-3 divide-y-2 md:divide-y-0 md:divide-x-2 divide-ink border-b-2 border-ink">
+      {enPosts.map(post => (
+        <a href={`/blog/${post.slug}`} class="group block p-8 bg-cream hover:bg-ink transition-all duration-300 border-b-2 md:border-b-0 border-ink">
           <div class="flex items-center justify-between mb-6">
             <span class="font-mono text-xs font-bold uppercase tracking-widest text-muted group-hover:text-yellow transition-colors border border-border group-hover:border-yellow/30 px-2.5 py-1">{post.cat}</span>
             <span class="font-mono text-xs text-muted group-hover:text-white/30 transition-colors">{post.date}</span>
@@ -20,19 +22,18 @@ import { posts } from '../../data/posts';
           <h2 class="font-bold text-base leading-snug tracking-tight group-hover:text-white transition-colors mb-3">{post.title}</h2>
           <p class="text-sm text-muted group-hover:text-white/40 transition-colors leading-relaxed">{post.excerpt}</p>
           <div class="mt-5 flex items-center gap-1.5 text-xs font-semibold text-muted group-hover:text-yellow transition-all uppercase tracking-wide">
-            Прочети <span class="group-hover:translate-x-1 transition-transform inline-block">→</span>
+            Read <span class="group-hover:translate-x-1 transition-transform inline-block">→</span>
           </div>
         </a>
       ))}
     </div>
-    <!-- CTA -->
     <div class="border-t-2 border-ink bg-ink px-8 md:px-14 py-12 flex flex-col md:flex-row items-center justify-between gap-6">
       <div>
-        <p class="font-mono text-xs uppercase tracking-widest text-white/40 mb-2">Имаш въпрос?</p>
-        <p class="font-bold text-white text-lg">30 минути безплатна консултация.</p>
+        <p class="font-mono text-xs uppercase tracking-widest text-white/40 mb-2">Have a question?</p>
+        <p class="font-bold text-white text-lg">30-minute free consultation.</p>
       </div>
       <a href="/contact" class="shrink-0 bg-yellow text-ink font-bold text-sm uppercase tracking-wider px-7 py-4 hover:bg-yellow-dark transition-colors">
-        Свържи се →
+        Get in touch →
       </a>
     </div>
   </section>

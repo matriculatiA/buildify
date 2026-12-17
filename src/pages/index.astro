@@ -6,105 +6,109 @@ const latestPosts = posts.slice(0, 3);
 
 const schema = {
   "@context": "https://schema.org",
-  "@type": "WebSite",
+  "@type": "ProfessionalService",
   "name": "buildify.bg",
   "url": "https://buildify.bg",
-  "description": "Изработка на уебсайтове за малкия бизнес в България. SEO-ready, бързи, без скрити такси.",
+  "description": "QA & API Automation specialist. Playwright, RestAssured, Cucumber — test suites built in 2–5 days. CI/CD integration. From €200.",
+  "serviceType": "QA Automation Testing",
+  "areaServed": "Europe",
 };
 
 const services = [
-  { num: '01', icon: 'web',    title: 'Уеб дизайн',  desc: 'Сайт, който се намира в Google и превръща посетителите в клиенти.',  href: '/websites'  },
-  { num: '02', icon: 'plugin', title: 'Плъгини',     desc: 'Резервации, калкулатори, форми — точно каквото ти трябва.',           href: '/plugins'   },
-  { num: '03', icon: 'bot',    title: 'AI чатбот',   desc: 'Асистент, обучен на твоя бизнес. Отговаря на клиенти 24/7.',          href: '/ai-bots' },
+  { num: '01', icon: 'qa',     title: 'QA & API Automation', price: 'from €200', desc: 'Playwright, RestAssured, Cucumber. API test suite + CI/CD in 2–5 days. 7+ years QA experience.',  href: '/api-automation' },
+  { num: '02', icon: 'web',    title: 'Web Design',          price: 'from €350', desc: 'Fast, SEO-ready websites. Ranks in Google, works on mobile, converts visitors into clients.',       href: '/websites'       },
+  { num: '03', icon: 'bot',    title: 'AI Chatbot',          price: 'from €200', desc: 'Assistant trained on your business data. Answers clients 24/7, captures leads automatically.',     href: '/ai-bots'        },
+  { num: '04', icon: 'plugin', title: 'Plugins',             price: 'from €150', desc: 'Booking systems, calculators, custom forms — built into your site exactly as needed.',             href: '/plugins'        },
 ];
 ---
 
 <BaseLayout
-  title="buildify.bg | Изработка на уебсайтове в България"
-  description="Правим уебсайтове за малкия бизнес в България. SEO вграден в кода, мобилна версия, прозрачни цени. Дигитална агенция Бургас."
+  title="QA & API Test Automation | buildify.bg"
+  description="Playwright, RestAssured, Cucumber — API test suites built in 2–5 days. CI/CD integrated. 7+ years QA experience. From €200. EU-based freelancer."
   schema={schema}
 >
 
 <!-- HERO -->
 <section class="border-b-2 border-ink">
-  <div class="flex flex-col md:grid md:grid-cols-2 md:min-h-[92vh]">
+  <div class="flex flex-col md:grid md:grid-cols-2 md:min-h-[60vh]">
 
-    <!-- LEFT black -->
+    <!-- LEFT -->
     <div class="bg-ink flex flex-col justify-between px-7 py-10 md:px-16 md:py-16 md:border-r-2 border-ink">
       <p class="font-mono text-xs uppercase tracking-widest text-white/45">
-        buildify.bg — Бургас, България — 2026
+        buildify.bg — QA & API Automation
       </p>
 
       <div class="py-10 md:py-0">
         <h1 class="font-sans font-bold text-white leading-[1.0] tracking-tightest mb-6"
-            style="font-size: clamp(2.8rem, 10vw, 5.5rem)">
-          Сайт, който<br/>
-          <mark class="bg-yellow text-ink px-2 not-italic">носи клиенти.</mark><br/>
-          Не само изглежда добре.
+            style="font-size: clamp(2.2rem, 6vw, 4rem)">
+          API tests.<br/>
+          <mark class="bg-yellow text-ink px-2 not-italic">Running in CI.</mark><br/>
+          In 5 days.
         </h1>
         <p class="text-white/40 text-base leading-relaxed max-w-sm">
-          Правим уебсайтове, плъгини и AI ботове за малкия бизнес в България. Бързо, честно, с резултати.
+          Playwright, RestAssured, Cucumber — we build your test suite and CI/CD pipeline. Your developers extend it from there.
         </p>
       </div>
 
       <div class="flex flex-col gap-3">
-        <a href="/contact"
+        <a href="/api-automation"
            class="flex items-center justify-between bg-yellow text-ink font-bold uppercase tracking-wider text-sm px-6 py-4 hover:bg-yellow-dark transition-colors group">
-          Безплатна консултация
+          See QA services &amp; pricing
           <span class="group-hover:translate-x-1 transition-transform">→</span>
         </a>
-        <a href="#uslugi"
+        <a href="/contact"
            class="flex items-center justify-between border-2 border-white/20 text-white/60 font-semibold uppercase tracking-wider text-sm px-6 py-4 hover:border-yellow hover:text-yellow transition-colors group">
-          Виж услугите
-          <span class="group-hover:translate-y-0.5 transition-transform">↓</span>
+          Free consultation
+          <span class="group-hover:translate-x-1 transition-transform">→</span>
         </a>
       </div>
     </div>
 
-    <!-- RIGHT cream — desktop only -->
-    <div class="hidden md:flex bg-cream flex-col border-t-2 md:border-t-0 border-ink">
+    <!-- RIGHT — desktop only -->
+    <div class="hidden md:flex md:flex-col border-t-2 md:border-t-0 border-ink">
 
-      <!-- Stats -->
-      <div class="grid grid-cols-2 border-b-2 border-ink divide-x-2 divide-y-2 divide-ink">
+      <!-- Trust 2x2 -->
+      <div class="grid grid-cols-2 flex-1 border-b-2 border-l-2 border-ink">
         {[
-          { val: '7+',   label: 'Години опит в уеб разработка' },
-          { val: '24ч',  label: 'Отговор на запитване' },
-          { val: '0',    label: 'Скрити такси — цената е цената' },
-          { val: 'SEO',  label: 'Вградено в кода — не купено отделно' },
+          { val: '7+ years',    sub: 'QA & automation experience' },
+          { val: 'From €200',   sub: 'API audit + test suite' },
+          { val: '2–5 days',    sub: 'Setup to running in CI' },
+          { val: 'No lock-in',  sub: 'Full docs, your team owns it' },
         ].map(s => (
-          <div class="p-8">
-            <span class="font-mono font-bold text-3xl text-ink block">{s.val}</span>
-            <span class="text-xs uppercase tracking-widest text-muted font-semibold block mt-1">{s.label}</span>
+          <div class="p-8 bg-yellow flex flex-col justify-between border-t-2 border-r-2 border-ink">
+            <span class="font-mono font-bold text-2xl text-ink block leading-tight">{s.val}</span>
+            <span class="text-xs text-ink/50 uppercase tracking-widest leading-relaxed mt-2">{s.sub}</span>
           </div>
         ))}
       </div>
 
-      <!-- Services list -->
-      <div class="flex flex-col divide-y-2 divide-ink flex-1">
-        {services.map(s => (
+      <!-- Services 2x2 -->
+      <div class="grid grid-cols-2 flex-1 border-l-2 border-ink">
+        {services.map((s, i) => (
           <a href={s.href}
-             class="group flex items-center justify-between px-10 py-5 hover:bg-ink transition-colors duration-200 flex-1">
-            <div class="flex items-center gap-4">
-              <span class="font-mono text-xs text-muted group-hover:text-white/30 transition-colors w-6 shrink-0">{s.num}</span>
-              <div>
-                <span class="font-bold text-lg uppercase tracking-tight group-hover:text-yellow transition-colors block">{s.title}</span>
-                <span class="text-xs text-muted group-hover:text-white/40 transition-colors mt-0.5 block">{s.desc}</span>
-              </div>
+             class="group flex flex-col justify-between p-8 bg-cream hover:bg-ink transition-colors duration-200 border-t-2 border-r-2 border-ink">
+            <div class="flex items-start justify-between">
+              <span class="font-mono text-xs text-ink/25 group-hover:text-white/20 transition-colors">{s.num}</span>
+              <span class="text-lg text-muted group-hover:text-yellow group-hover:translate-x-1 transition-all duration-200">→</span>
             </div>
-            <span class="text-xl text-muted group-hover:text-yellow group-hover:translate-x-1 transition-all duration-200 shrink-0">→</span>
+            <div>
+              <span class="font-bold text-base uppercase tracking-tight text-ink group-hover:text-yellow transition-colors block mb-1">{s.title}</span>
+              <span class="font-mono text-xs text-muted group-hover:text-white/40 transition-colors">{s.price}</span>
+            </div>
           </a>
         ))}
       </div>
+
     </div>
   </div>
 </section>
 
-<!-- MOBILE услуги -->
+<!-- MOBILE stats + services -->
 <div class="md:hidden bg-cream border-b-2 border-ink">
   <div class="grid grid-cols-2 border-b-2 border-ink">
     {[
-      { val: '7+', label: 'Год. опит' },
-      { val: '0',  label: 'Скрити такси' },
+      { val: '7+',   label: 'Years QA' },
+      { val: '€200', label: 'Starting price' },
     ].map(s => (
       <div class="p-5 border-r-2 last:border-r-0 border-ink">
         <span class="font-mono font-bold text-2xl text-ink block">{s.val}</span>
@@ -128,13 +132,14 @@ const services = [
 
 <!-- TICKER -->
 <div class="bg-yellow border-b-2 border-ink overflow-hidden py-3">
-  <div class="flex whitespace-nowrap" style="animation: marquee 22s linear infinite">
+  <div class="flex whitespace-nowrap" style="animation: marquee 28s linear infinite">
     {Array(6).fill(null).map(() => (
       <span class="inline-flex items-center gap-5 pr-10 font-mono font-bold text-xs text-ink uppercase tracking-widest shrink-0">
-        <span class="w-1.5 h-1.5 bg-ink rounded-full inline-block"></span> Уебсайтове от 350€
-        <span class="w-1.5 h-1.5 bg-ink rounded-full inline-block"></span> SEO included
-        <span class="w-1.5 h-1.5 bg-ink rounded-full inline-block"></span> AI Ботове
-        <span class="w-1.5 h-1.5 bg-ink rounded-full inline-block"></span> Плъгини по мярка
+        <span class="w-1.5 h-1.5 bg-ink rounded-full inline-block"></span> Playwright · RestAssured · Cucumber
+        <span class="w-1.5 h-1.5 bg-ink rounded-full inline-block"></span> GitLab &amp; GitHub CI/CD
+        <span class="w-1.5 h-1.5 bg-ink rounded-full inline-block"></span> Postman / Newman
+        <span class="w-1.5 h-1.5 bg-ink rounded-full inline-block"></span> Java · JavaScript · Python
+        <span class="w-1.5 h-1.5 bg-ink rounded-full inline-block"></span> API Automation from €200
         <span class="w-1.5 h-1.5 bg-ink rounded-full inline-block"></span> buildify.bg
       </span>
     ))}
@@ -145,13 +150,13 @@ const services = [
 <section class="border-b-2 border-ink">
   <div class="grid md:grid-cols-2">
     <div class="bg-cream px-8 md:px-14 py-12 border-b-2 md:border-b-0 md:border-r-2 border-ink">
-      <div class="font-mono text-xs uppercase tracking-widest text-muted font-bold mb-6">Познато ли е това?</div>
+      <div class="font-mono text-xs uppercase tracking-widest text-muted font-bold mb-6">Sound familiar?</div>
       <div class="space-y-4">
         {[
-          'Имаш сайт, но никой не те намира в Google',
-          'Клиентите звънят "не можах да намеря контактна форма"',
-          'Сайтът изглежда зле на телефон',
-          'Плащаш поддръжка, но не знаеш за какво точно',
+          'Releases delayed by manual testing every sprint',
+          'A bug reached production that a basic test would have caught',
+          'Developers spend hours verifying their own PRs before merge',
+          'A third-party API changed silently — customers noticed first',
         ].map(prob => (
           <div class="flex gap-3 items-start">
             <span class="font-mono text-sm text-ink/20 shrink-0 mt-0.5">✗</span>
@@ -161,13 +166,13 @@ const services = [
       </div>
     </div>
     <div class="bg-ink px-8 md:px-14 py-12">
-      <div class="font-mono text-xs uppercase tracking-widest text-yellow/40 font-bold mb-6">Така работим ние</div>
+      <div class="font-mono text-xs uppercase tracking-widest text-yellow/40 font-bold mb-6">How we fix it</div>
       <div class="space-y-4">
         {[
-          'SEO оптимизация вградена в кода — Schema, sitemap, мета тагове',
-          'Тестваме всяка форма, всяка страница преди пускане',
-          'Mobile-first — правим за телефон, после за компютър',
-          'Цената преди договора = цената на фактурата. Без допълнителни часове.',
+          'API test suite covering auth, payments, core flows — runs on every push',
+          'CI/CD gate: failing test = blocked merge. No regressions reach production.',
+          'Full setup in 2–5 days. Postman, RestAssured, or Playwright — your stack.',
+          'Complete documentation handed over. Your team extends the suite from there.',
         ].map(sol => (
           <div class="flex gap-3 items-start">
             <span class="font-mono text-sm text-yellow shrink-0 mt-0.5">✓</span>
@@ -179,27 +184,52 @@ const services = [
   </div>
 </section>
 
-<!-- УСЛУГИ КАРТИ -->
-<section id="uslugi" class="scroll-mt-14 border-b-2 border-ink">
+<!-- TECH STACK -->
+<section class="border-b-2 border-ink">
+  <div class="flex items-center px-8 py-5 border-b-2 border-ink bg-cream">
+    <span class="font-mono text-xs uppercase tracking-widest text-muted font-bold">Tech stack</span>
+  </div>
+  <div class="grid grid-cols-2 md:grid-cols-3 border-l-2 border-t-2 border-ink">
+    {[
+      { name: 'Playwright',         label: 'JS / TS — API & E2E testing' },
+      { name: 'RestAssured',        label: 'Java — REST API assertions' },
+      { name: 'Cucumber',           label: 'Java / JS — BDD framework' },
+      { name: 'Postman / Newman',   label: 'REST collections + CLI runner' },
+      { name: 'Maven / Gradle',     label: 'Java build & test execution' },
+      { name: 'GitLab / GitHub CI', label: 'Pipeline & gate integration' },
+    ].map(t => (
+      <div class="border-r-2 border-b-2 border-ink p-6 bg-cream hover:bg-ink group transition-colors duration-150 cursor-default">
+        <div class="font-bold text-sm uppercase tracking-tight text-ink group-hover:text-yellow transition-colors mb-1">{t.name}</div>
+        <div class="font-mono text-xs text-muted group-hover:text-white/40 transition-colors">{t.label}</div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="scroll-mt-14 border-b-2 border-ink">
   <div class="flex items-center justify-between px-8 py-5 border-b-2 border-ink bg-cream">
-    <span class="font-mono text-xs uppercase tracking-widest text-muted font-bold">Услуги</span>
+    <span class="font-mono text-xs uppercase tracking-widest text-muted font-bold">Services</span>
   </div>
   <div class="grid grid-cols-1 md:grid-cols-2 md:grid-rows-[auto]">
     {[
-      { num: '01', icon: 'web',    title: 'Уеб дизайн',  href: '/websites',   price: 'от 350€',
-        desc: 'Бързи, SEO-оптимизирани сайтове за малкия бизнес. Намират се в Google, работят на телефон, превръщат посетителите в клиенти.',
-        tags: ['Landing page', 'Бизнес сайт', 'SEO included'] },
-      { num: '02', icon: 'plugin', title: 'Плъгини',     href: '/plugins',    price: 'от 150€',
-        desc: 'Резервационна система, ценови калкулатор, онлайн поръчки — конкретна функционалност вградена директно в сайта.',
-        tags: ['Резервации', 'Калкулатори', 'По мярка'] },
-      { num: '03', icon: 'bot',    title: 'AI чатбот',   href: '/ai-bots',  price: 'от 200€',
-        desc: 'Чатбот, обучен на информацията за твоя бизнес. Отговаря на клиенти 24/7, приема запитвания, пази работното ти време.',
-        tags: ['24/7 отговор', 'Custom обучение', 'Интеграция'] },
+      { num: '01', icon: 'qa',     title: 'QA & API Automation', href: '/api-automation', price: 'from €200',
+        desc: 'API test suites with Playwright, RestAssured, or Cucumber. CI/CD integration, full documentation. Your team extends it from there.',
+        tags: ['Playwright', 'RestAssured', 'Cucumber', 'CI/CD'] },
+      { num: '02', icon: 'web',    title: 'Web Design',          href: '/websites',       price: 'from €350',
+        desc: 'Fast, SEO-optimised websites. Ranks in Google, works on mobile, converts visitors into clients.',
+        tags: ['Landing page', 'Business site', 'SEO included'] },
+      { num: '03', icon: 'bot',    title: 'AI Chatbot',          href: '/ai-bots',        price: 'from €200',
+        desc: 'Chatbot trained on your business data. Answers clients 24/7, handles enquiries, saves your team time.',
+        tags: ['24/7 response', 'Custom training', 'Integration'] },
+      { num: '04', icon: 'plugin', title: 'Plugins',             href: '/plugins',        price: 'from €150',
+        desc: 'Booking systems, price calculators, online orders — specific functionality built directly into your site.',
+        tags: ['Bookings', 'Calculators', 'Custom'] },
     ].map((s, i) => (
       <a href={s.href}
          class={`group block px-6 py-7 md:p-10 border-b-2 border-ink bg-cream hover:bg-ink transition-colors duration-200
-           ${i === 0 ? 'md:border-r-2' : ''}
-           ${i === 2 ? 'md:col-span-2 md:border-b-0' : ''}`}>
+           ${i % 2 === 0 ? 'md:border-r-2' : ''}
+           ${i >= 2 ? 'md:border-b-0' : ''}`}>
         <div class="flex items-start justify-between mb-5">
           <Icon name={s.icon} size={40} />
           <span class="font-mono text-xs font-bold border-2 border-ink group-hover:border-yellow text-ink group-hover:text-yellow px-3 py-1 transition-colors">{s.price}</span>
@@ -212,26 +242,26 @@ const services = [
           ))}
         </div>
         <div class="mt-5 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-muted group-hover:text-yellow transition-colors">
-          Виж повече <span class="group-hover:translate-x-1 transition-transform inline-block">→</span>
+          View service <span class="group-hover:translate-x-1 transition-transform inline-block">→</span>
         </div>
       </a>
     ))}
   </div>
 </section>
 
-<!-- КАК РАБОТИМ -->
+<!-- HOW WE WORK -->
 <section class="border-b-2 border-ink">
   <div class="flex flex-col md:grid md:grid-cols-4">
     <div class="bg-ink px-8 py-10 md:p-10 flex flex-col justify-between border-b-2 md:border-b-0 md:border-r-2 border-ink">
       <h2 class="font-bold text-2xl uppercase tracking-tight text-yellow leading-tight">
-        Как<br/>работим
+        How<br/>we work
       </h2>
-      <p class="font-mono text-xs text-white/45 uppercase tracking-widest mt-4">3 стъпки. Нищо скрито.</p>
+      <p class="font-mono text-xs text-white/45 uppercase tracking-widest mt-4">3 steps. Nothing hidden.</p>
     </div>
     {[
-      { num: '01', title: 'Разговор',    desc: '30 мин. безплатна консултация. Казваш какво искаш, ние казваме честно дали може и на каква цена.' },
-      { num: '02', title: 'Изграждане', desc: 'Правим, тестваме, показваме. Ти одобряваш. Нищо не се пуска без твоето окей.' },
-      { num: '03', title: 'Пускане',    desc: 'Деплойваме, проверяваме, предаваме. Получаваш продукт, не обещание.' },
+      { num: '01', title: 'Audit',    desc: '30-min free call. You explain the stack and pain points — we tell you honestly what to automate first and the exact cost.' },
+      { num: '02', title: 'Build',    desc: 'We write the tests, set up CI/CD, show you results on a staging environment. Nothing goes live without your approval.' },
+      { num: '03', title: 'Handover', desc: 'Full documentation, clean repo, walkthrough call. Your team owns it from day one — no dependency on us to maintain it.' },
     ].map((step, i) => (
       <div class={`px-8 py-10 md:p-10 bg-cream flex flex-col justify-between border-b-2 md:border-b-0 md:border-r-2 border-ink last:border-r-0 ${i === 2 ? 'border-b-0' : ''}`}>
         <span class="font-mono font-bold text-5xl text-ink/10">{step.num}</span>
@@ -244,16 +274,14 @@ const services = [
   </div>
 </section>
 
-
-
-<!-- БЛОГ -->
+<!-- BLOG -->
 <section class="border-b-2 border-ink">
   <div class="flex items-center justify-between px-8 py-5 border-b-2 border-ink bg-ink">
-    <h2 class="font-bold text-sm uppercase tracking-widest text-yellow">От блога</h2>
-    <a href="/blog" class="font-mono text-xs text-white/30 hover:text-yellow transition-colors uppercase tracking-widest">Всички →</a>
+    <h2 class="font-bold text-sm uppercase tracking-widest text-yellow">From the blog</h2>
+    <a href="/blog" class="font-mono text-xs text-white/30 hover:text-yellow transition-colors uppercase tracking-widest">All posts →</a>
   </div>
   <div class="flex flex-col md:grid md:grid-cols-3">
-    {latestPosts.map((post, i) => (
+    {latestPosts.map((post) => (
       <a href={`/blog/${post.slug}`}
          class="group flex flex-col justify-between p-8 bg-cream hover:bg-ink transition-colors duration-200 border-b-2 md:border-b-0 md:border-r-2 border-ink last:border-r-0 last:border-b-0">
         <div>
@@ -264,7 +292,7 @@ const services = [
           <h3 class="font-bold text-base leading-snug text-ink group-hover:text-yellow transition-colors">{post.title}</h3>
         </div>
         <div class="flex items-center justify-between mt-6 pt-4 border-t-2 border-ink/20 group-hover:border-yellow/20 transition-colors">
-          <span class="text-xs font-bold uppercase tracking-widest text-muted group-hover:text-yellow transition-colors">Прочети</span>
+          <span class="text-xs font-bold uppercase tracking-widest text-muted group-hover:text-yellow transition-colors">Read more</span>
           <span class="text-muted group-hover:text-yellow group-hover:translate-x-1 transition-all">→</span>
         </div>
       </a>
@@ -272,29 +300,29 @@ const services = [
   </div>
 </section>
 
-<!-- ФИНАЛЕН CTA -->
+<!-- FINAL CTA -->
 <section class="bg-ink">
   <div class="flex flex-col md:grid md:grid-cols-2">
     <div class="px-8 py-16 md:px-16 md:py-24 border-b-2 md:border-b-0 md:border-r-2 border-white/10">
-      <p class="font-mono text-xs uppercase tracking-widest text-white/40 mb-6">buildify.bg — Бургас</p>
+      <p class="font-mono text-xs uppercase tracking-widest text-white/40 mb-6">buildify.bg — QA & API Automation</p>
       <h2 class="font-bold text-white uppercase tracking-tightest leading-[1.0]"
           style="font-size: clamp(2.5rem, 7vw, 5rem)">
-        Имаш проект?<br/>
-        <span class="text-yellow">Говорим.</span>
+        Ready to<br/>
+        <span class="text-yellow">automate?</span>
       </h2>
     </div>
     <div class="px-8 py-16 md:px-16 md:py-24 flex flex-col justify-between gap-8">
       <p class="text-white/40 text-lg leading-relaxed">
-        30 минути разговор. Казваш какво искаш — получаваш конкретна цена и срок. Без задължения.
+        30-minute free call. Tell us your stack and biggest testing pain — we'll tell you what to automate first and at what cost. No commitment.
       </p>
       <div class="flex flex-col gap-3">
         <a href="/contact"
            class="flex items-center justify-between bg-yellow text-ink font-bold uppercase tracking-wider text-sm px-8 py-5 hover:bg-yellow-dark transition-colors group">
-          Заяви консултация
+          Book free consultation
           <span class="group-hover:translate-x-1 transition-transform text-xl">→</span>
         </a>
         <p class="font-mono text-xs text-white/40 leading-relaxed">
-          Отговаряме до 24 часа.
+          Response within 24 hours.
         </p>
       </div>
     </div>

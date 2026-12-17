@@ -6,3 +6,7 @@ compatibility_flags = ["nodejs_compat"]
 [assets]
 directory = "./dist"
 binding = "ASSETS"
+
+[[kv_namespaces]]
+binding = "BUILDIFY_VIEWS"
+id = "96cc4a1438fb4d8a936ba63890164ab0"

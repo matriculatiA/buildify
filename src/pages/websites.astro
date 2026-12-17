@@ -6,14 +6,14 @@ const schema = [
   {
     "@context": "https://schema.org",
     "@type": "Service",
-    "name": "Изработка на уебсайтове",
+    "name": "Web Design & Development",
     "provider": { "@type": "Organization", "name": "buildify.bg", "url": "https://buildify.bg" },
-    "description": "Изработка на бизнес уебсайтове и landing pages оптимизирани за Google. SEO в структурата, Core Web Vitals зелено, прозрачни цени. Обслужваме Бургас и цяла България.",
-    "areaServed": ["Бургас", "България"],
+    "description": "Fast, SEO-optimised business websites built with Astro. Core Web Vitals green, free hosting on Cloudflare Pages. From €350.",
+    "areaServed": "Europe",
     "offers": [
-      { "@type": "Offer", "name": "Landing page",     "price": "350",  "priceCurrency": "EUR" },
-      { "@type": "Offer", "name": "Бизнес сайт",      "price": "750",  "priceCurrency": "EUR" },
-      { "@type": "Offer", "name": "Корпоративен сайт","price": "1800", "priceCurrency": "EUR" }
+      { "@type": "Offer", "name": "Landing page",   "price": "350",  "priceCurrency": "EUR" },
+      { "@type": "Offer", "name": "Business site",  "price": "750",  "priceCurrency": "EUR" },
+      { "@type": "Offer", "name": "Corporate site",  "price": "1800", "priceCurrency": "EUR" }
     ]
   },
   {
@@ -22,33 +22,23 @@ const schema = [
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "Колко струва изработката на уебсайт в България?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Цените започват от 350€ за landing page, 750€ за бизнес сайт до 8 страници и от 1800€ за корпоративен проект. В цената са включени дизайн, разработка и SEO оптимизация. Хостингът е безплатен — деплойваме на Cloudflare Pages." }
+        "name": "How much does a website cost?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Prices start from €350 for a landing page, €750 for a business site up to 8 pages, and from €1,800 for larger projects. Design, development and SEO are included. Hosting is free — we deploy on Cloudflare Pages." }
       },
       {
         "@type": "Question",
-        "name": "Колко отнема изработката на уебсайт?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Landing page — 5-7 работни дни. Бизнес сайт — 2-3 седмици. Корпоративен проект — 4-8 седмици в зависимост от обема." }
+        "name": "How long does it take to build a website?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Landing page — 5–7 business days. Business site — 2–3 weeks. Corporate project — 4–8 weeks depending on scope." }
       },
       {
         "@type": "Question",
-        "name": "WordPress или custom сайт — кое е по-добро за бизнес?",
-        "acceptedAnswer": { "@type": "Answer", "text": "За бизнес сайт с цел продажби — custom сайт с Astro е по-добър избор: без плъгини, без месечни абонаменти, максимална скорост и Core Web Vitals зелено. WordPress е подходящ за масови блогове с много автори. Ако вашият случай изисква WordPress — казваме го честно." }
+        "name": "Do I need separate hosting?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. We deploy for free on Cloudflare Pages. You only pay for the domain (~€10/year)." }
       },
       {
         "@type": "Question",
-        "name": "Нужен ли ми е хостинг отделно?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Не. Деплойваме безплатно на Cloudflare Pages. Плащате само за домейна (~10€/год.)." }
-      },
-      {
-        "@type": "Question",
-        "name": "Правите ли SEO оптимизация?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Да — SEO е вградено в кода, не добавено след: Schema markup, sitemap, правилни мета тагове, структурирани заглавия (H1/H2/H3), оптимизирани изображения, бърза скорост. Правим и основно проучване на ключови думи за вашия бранш." }
-      },
-      {
-        "@type": "Question",
-        "name": "Работите ли само в Бургас?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Не — работим дистанционно с клиенти от цяла България. Базирани сме в Бургас, но процесът е изцяло онлайн: консултация по видео, дизайн в споделен файл, комуникация в чат." }
+        "name": "Is SEO included?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes — SEO is built into the code, not added on top: Schema markup, sitemap, correct meta tags, H1/H2/H3 structure, optimised images, fast loading. We also do basic keyword research for your industry." }
       }
     ]
   }
@@ -56,92 +46,81 @@ const schema = [
 
 const packages = [
   {
-    name: "Landing page", price: "от 350€", for: "Промоция / един продукт / услуга",
-    features: ["До 5 секции", "Контактна форма", "Mobile-first дизайн", "SEO оптимизация", "Безплатен хостинг (Cloudflare)", "Готов до 7 дни"],
+    name: "Landing page", price: "from €350", for: "Promotion / single product or service",
+    features: ["Up to 5 sections", "Contact form", "Mobile-first design", "SEO optimisation", "Free hosting (Cloudflare)", "Ready in 7 days"],
     featured: false,
   },
   {
-    name: "Бизнес сайт", price: "от 750€", for: "Малък и среден бизнес",
-    features: ["До 8 страници", "Блог / новини", "Google Analytics 4", "Schema markup", "Core Web Vitals зелено", "Google Search Console", "Готов до 3 седмици"],
+    name: "Business site", price: "from €750", for: "Small & medium businesses",
+    features: ["Up to 8 pages", "Blog / news", "Google Analytics 4", "Schema markup", "Core Web Vitals green", "Google Search Console", "Ready in 3 weeks"],
     featured: true,
   },
   {
-    name: "Корпоративен", price: "от 1 800€", for: "По-сложни проекти",
-    features: ["Неограничени страници", "Многоезичност", "CMS за редакция", "E-commerce / резервации", "Персонализирани интеграции", "Приоритетна поддръжка"],
+    name: "Corporate", price: "from €1,800", for: "Larger projects",
+    features: ["Unlimited pages", "Multilingual", "CMS for content editing", "E-commerce / bookings", "Custom integrations", "Priority support"],
     featured: false,
   },
-];
-
-const industries = [
-  { code: "REST", name: "Ресторант / Заведение", desc: "Онлайн меню, резервации, работно време, отзиви. Клиентите намират заведението ви в Google Maps преди да излязат от вкъщи.", href: "/demo/restoran", demo: true },
-  { code: "MED",  name: "Дентален кабинет / Лекар", desc: "Онлайн запис на час, услуги с цени, екип. Нови пациенти от Google всеки месец без да плащате реклама.", href: "/demo/dentalen-kabinet", demo: true },
-  { code: "LAW",  name: "Адвокат / Юридически услуги", desc: "Практики, екип, форма за консултация. Позиция в Google по специализация и локация — преди клиентът да потърси конкурент.", href: "/demo/advokat", demo: true },
-  { code: "SPA",  name: "Козметичен салон / Фризьор", desc: "Галерия с процедури, ценоразпис, онлайн запис. Работи вместо вас 24/7 и пълни календара автоматично.", href: null, demo: false },
-  { code: "HTL",  name: "Хотел / Стаи под наем", desc: "Директни резервации без 15% комисионна на Booking.com. Снимки, удобства, наличност — всичко на вашия домейн.", href: null, demo: false },
-  { code: "CON",  name: "Строителна фирма / Ремонти", desc: "Портфолио от реализирани проекти, услуги, контакти. Доверие и референции преди първата среща с клиента.", href: null, demo: false },
-  { code: "ACC",  name: "Счетоводител / Консултант", desc: "Услуги, цени, опит. Позиция в Google по локация и специализация — без да разчитате само на препоръки.", href: null, demo: false },
-  { code: "SHOP", name: "Онлайн магазин", desc: "Малък e-commerce с плащане с карта, управление на наличности и автоматични имейл потвърждения. Без Shopify абонамент.", href: null, demo: false },
 ];
 
 const steps = [
   {
-    n: "01", title: "Безплатна консултация",
-    desc: "30-минутен разговор за вашия бизнес, целевата аудитория и конкурентите. Получавате реалистична оферта и времева рамка — без обвързване.",
-    detail: "Видео / телефон / лично в Бургас"
+    n: "01", title: "Free consultation",
+    desc: "30-minute call about your business, target audience, and goals. You get a realistic quote and timeline — no commitment.",
+    detail: "Video / phone"
   },
   {
-    n: "02", title: "Структура и дизайн",
-    desc: "Изграждаме структурата на сайта (wireframe), цветова схема, типография. При нужда — помагаме с текстовете. Ревизии до одобрение.",
-    detail: "Включен в пакета"
+    n: "02", title: "Structure & design",
+    desc: "We build the site structure (wireframe), colour scheme, typography. Revisions until approved.",
+    detail: "Included in package"
   },
   {
-    n: "03", title: "Разработка и SEO",
-    desc: "Кодираме с Astro за максимална скорост. SEO е вграден в кода от нулата: Schema markup, мета тагове, H1/H2 структура, оптимизирани изображения.",
-    detail: "Core Web Vitals зелено гарантирано"
+    n: "03", title: "Development & SEO",
+    desc: "Built with Astro for maximum speed. SEO is in the code from day one: Schema markup, meta tags, H1/H2 structure, optimised images.",
+    detail: "Core Web Vitals green guaranteed"
   },
   {
-    n: "04", title: "Публикуване и предаване",
-    desc: "Деплойваме на Cloudflare Pages (безплатно). Верифицираме домейна в Google Search Console. Обучаваме ви как да следите трафика.",
-    detail: "Cloudflare CDN + SSL без доп. разходи"
+    n: "04", title: "Launch & handover",
+    desc: "Deploy to Cloudflare Pages (free). Verify domain in Google Search Console. Walk you through tracking traffic in Analytics.",
+    detail: "Cloudflare CDN + SSL, zero extra cost"
   },
 ];
 ---
 
 <BaseLayout
-  title="Изработка на уебсайт за бизнес | buildify.bg — Бургас и България"
-  description="Изработка на бизнес уебсайтове оптимизирани за Google. SEO в кода, Core Web Vitals зелено, безплатен хостинг. Ресторанти, кабинети, адвокати, магазини. От 350€."
+  title="Web Design & Development | buildify.bg"
+  description="Fast, SEO-optimised business websites. Core Web Vitals green, free hosting on Cloudflare, Schema markup built in. From €350."
   schema={schema}
 >
 
-  <!-- Hero split -->
+  <!-- Hero -->
   <section class="border-b-2 border-ink grid md:grid-cols-2 min-h-[60vh]">
     <div class="bg-ink text-white px-8 md:px-14 py-16 flex flex-col justify-between">
-      <span class="font-mono text-xs text-white/45 uppercase tracking-widest">buildify.bg / Уебсайтове</span>
+      <span class="font-mono text-xs text-white/45 uppercase tracking-widest">buildify.bg / Web Design</span>
       <div>
         <h1 class="font-bold text-white leading-tight tracking-tightest mb-5" style="font-size:clamp(2.5rem,6vw,4.5rem)">
-          Сайт, който<br/>
-          <span class="bg-yellow text-ink px-2">продава.</span><br/>
-          Не само изглежда добре.
+          A site that<br/>
+          <span class="bg-yellow text-ink px-2">converts.</span><br/>
+          Not just looks good.
         </h1>
         <p class="text-white/40 text-base leading-relaxed max-w-sm">
-          Изработваме бизнес уебсайтове, оптимизирани за Google от нулата — бързи, мобилни, с вграден SEO. За Бургас и цяла България.
+          Business websites built for Google from day one — fast, mobile-ready, with SEO in the code.
         </p>
       </div>
       <div class="flex flex-col sm:flex-row gap-3">
         <a href="/contact" class="inline-flex items-center gap-3 bg-yellow text-ink font-bold text-sm px-7 py-4 uppercase tracking-wide hover:bg-yellow-dark transition-colors">
-          Безплатна консултация →
+          Free consultation →
         </a>
-        <a href="#paketi" class="inline-flex items-center gap-3 border-2 border-white/20 text-white/60 font-semibold text-sm px-7 py-4 uppercase tracking-wide hover:border-yellow hover:text-yellow transition-colors">
-          Виж пакетите ↓
+        <a href="#packages" class="inline-flex items-center gap-3 border-2 border-white/20 text-white/60 font-semibold text-sm px-7 py-4 uppercase tracking-wide hover:border-yellow hover:text-yellow transition-colors">
+          See packages ↓
         </a>
       </div>
     </div>
     <div class="bg-cream px-8 md:px-14 py-16 flex flex-col justify-center gap-6 border-t-2 md:border-t-0 md:border-l-2 border-ink">
       {[
-        { icon: "speed",         title: "БЪРЗИНА",                   desc: "Под 2 секунди зареждане. Core Web Vitals зелено. Google класира бързите сайтове по-високо." },
-        { icon: "seo",           title: "SEO В СТРУКТУРАТА",         desc: "Schema markup, sitemap, мета тагове, H1/H2 — наредено преди публикуване, не добавено след." },
-        { icon: "mobile-broken", title: "MOBILE-FIRST",              desc: "70%+ от трафика е мобилен. Правим сайта за телефона — после го адаптираме за desktop." },
-        { icon: "check",         title: "ОРИЕНТИРАН КЪМ ПРОДАЖБИ",  desc: "Всяка секция има цел. CTA на правилното място. Посетителят знае какво да направи след това." },
+        { icon: "speed",         title: "FAST",              desc: "Under 2 seconds load time. Core Web Vitals green. Google ranks fast sites higher — this is built in." },
+        { icon: "seo",           title: "SEO IN THE CODE",   desc: "Schema markup, sitemap, meta tags, H1/H2 — set up before launch, not patched after." },
+        { icon: "mobile-broken", title: "MOBILE-FIRST",      desc: "70%+ of traffic is mobile. We build for phone first, then adapt to desktop." },
+        { icon: "check",         title: "CONVERSION-FIRST",  desc: "Every section has a purpose. CTA in the right place. Visitors know what to do next." },
       ].map(item => (
         <div class="flex gap-4 items-start border-l-4 border-yellow pl-4">
           <div class="shrink-0 mt-0.5"><Icon name={item.icon} size={20} /></div>
@@ -154,14 +133,14 @@ const steps = [
     </div>
   </section>
 
-  <!-- Tech stack -->
+  <!-- Tech strip -->
   <section class="bg-yellow border-b-2 border-ink">
     <div class="grid grid-cols-2 md:grid-cols-4 divide-x-2 divide-ink">
       {[
-        { name: "Astro",       desc: "Максимална скорост" },
-        { name: "Tailwind",    desc: "Отзивчив дизайн"    },
-        { name: "Cloudflare",  desc: "CDN + SSL безплатно"},
-        { name: "Schema.org",  desc: "Google структури"   },
+        { name: "Astro",      desc: "Maximum speed"       },
+        { name: "Tailwind",   desc: "Responsive design"   },
+        { name: "Cloudflare", desc: "CDN + SSL free"      },
+        { name: "Schema.org", desc: "Google rich results" },
       ].map(t => (
         <div class="py-5 px-6 text-center">
           <div class="font-mono font-bold text-ink text-base">{t.name}</div>
@@ -171,59 +150,17 @@ const steps = [
     </div>
   </section>
 
-  <!-- 01 · За кого правим сайтове -->
-  <section class="bg-cream border-b-2 border-ink">
-    <div class="border-b-2 border-ink px-8 py-5">
-      <span class="font-mono text-xs uppercase tracking-widest text-muted font-bold">01 · За кого правим сайтове</span>
-    </div>
-    <div class="px-8 py-10 max-w-3xl">
-      <h2 class="font-bold text-2xl md:text-3xl tracking-tight text-ink mb-3">
-        Уебсайтове за малък и среден бизнес в България
-      </h2>
-      <p class="text-muted leading-relaxed">
-        Работим с бизнеси, при които сайтът трябва да работи — да носи клиенти, да отговаря на въпроси и да изгражда доверие. Не правим сайтове заради сайтовете.
-      </p>
-    </div>
-    <div class="grid sm:grid-cols-2 md:grid-cols-4 divide-y-2 md:divide-y-0 md:divide-x-2 divide-ink border-t-2 border-ink">
-      {industries.slice(0, 4).map(ind => (
-        <div class="p-6 flex flex-col gap-3 group hover:bg-ink/5 transition-colors">
-          <span class="font-mono text-xs font-bold bg-ink text-yellow px-2 py-1 self-start tracking-widest">{ind.code}</span>
-          <h3 class="font-bold text-sm uppercase tracking-tight text-ink">{ind.name}</h3>
-          <p class="text-xs text-muted leading-relaxed flex-1">{ind.desc}</p>
-          {ind.demo && ind.href
-            ? <a href={ind.href} target="_blank" class="inline-flex items-center gap-2 bg-ink text-yellow font-mono text-xs font-bold uppercase tracking-wide px-4 py-2 hover:bg-ink/80 transition-colors self-start">Виж демо →</a>
-            : <a href="/contact" class="inline-flex items-center gap-2 bg-ink text-yellow font-mono text-xs font-bold uppercase tracking-wide px-4 py-2 hover:bg-ink/80 transition-colors self-start">Поискай оферта →</a>
-          }
-        </div>
-      ))}
-    </div>
-    <div class="grid sm:grid-cols-2 md:grid-cols-4 divide-y-2 md:divide-y-0 md:divide-x-2 divide-ink border-t-2 border-ink">
-      {industries.slice(4).map(ind => (
-        <div class="p-6 flex flex-col gap-3 group hover:bg-ink/5 transition-colors">
-          <span class="font-mono text-xs font-bold bg-ink text-yellow px-2 py-1 self-start tracking-widest">{ind.code}</span>
-          <h3 class="font-bold text-sm uppercase tracking-tight text-ink">{ind.name}</h3>
-          <p class="text-xs text-muted leading-relaxed flex-1">{ind.desc}</p>
-          <a href="/contact" class="inline-flex items-center gap-2 bg-ink text-yellow font-mono text-xs font-bold uppercase tracking-wide px-4 py-2 hover:bg-ink/80 transition-colors self-start">Поискайте оферта →</a>
-        </div>
-      ))}
-    </div>
-    <div class="border-t-2 border-ink px-8 py-6 flex items-center gap-4 flex-wrap">
-      <span class="text-sm text-muted">Не виждате вашия бранш?</span>
-      <a href="/contact" class="font-bold text-sm text-ink underline underline-offset-4 hover:text-ink/60 transition-colors">Пишете ни — правим за всеки бизнес →</a>
-    </div>
-  </section>
-
-  <!-- 02 · Как работим -->
+  <!-- 01 · How we work -->
   <section class="bg-ink border-b-2 border-ink">
     <div class="border-b-2 border-white/10 px-8 py-5">
-      <span class="font-mono text-xs uppercase tracking-widest text-white/30 font-bold">02 · Как работим</span>
+      <span class="font-mono text-xs uppercase tracking-widest text-white/30 font-bold">01 · How we work</span>
     </div>
     <div class="px-8 py-10 max-w-3xl">
       <h2 class="font-bold text-white leading-tight tracking-tightest mb-3" style="font-size:clamp(1.6rem,3.5vw,2.4rem)">
-        От заявка до публикуван сайт — 4 стъпки
+        From brief to live site — 4 steps
       </h2>
       <p class="text-white/40 leading-relaxed">
-        Процесът е ясен и прозрачен. Знаете на всяка стъпка какво се случва, кога свършва и какво следва.
+        Clear and transparent process. You know at every step what's happening, when it ends, and what comes next.
       </p>
     </div>
     <div class="grid md:grid-cols-4 divide-y-2 md:divide-y-0 md:divide-x-2 divide-white/10 border-t-2 border-white/10">
@@ -237,114 +174,37 @@ const steps = [
       ))}
     </div>
     <div class="border-t-2 border-white/10 px-8 py-6 flex items-center gap-4 flex-wrap">
-      <span class="text-white/30 text-sm">Средно 2-3 седмици от старт до публикуване</span>
+      <span class="text-white/30 text-sm">Average 2–3 weeks from start to launch</span>
       <a href="/contact" class="inline-flex items-center gap-2 bg-yellow text-ink font-bold text-sm px-6 py-3 uppercase tracking-wide hover:bg-yellow-dark transition-colors">
-        Започнете сега →
+        Start now →
       </a>
     </div>
   </section>
 
-  <!-- 03 · WordPress срещу custom сайт -->
-  <section class="bg-cream border-b-2 border-ink">
-    <div class="border-b-2 border-ink px-8 py-5">
-      <span class="font-mono text-xs uppercase tracking-widest text-muted font-bold">03 · WordPress или custom сайт?</span>
-    </div>
-    <div class="px-8 py-10 max-w-3xl">
-      <h2 class="font-bold text-2xl md:text-3xl tracking-tight text-ink mb-3">
-        Честен отговор на най-честия въпрос
-      </h2>
-      <p class="text-muted leading-relaxed">
-        Много агенции продават само едното. Ние казваме кое е по-добро за вашия конкретен случай.
-      </p>
-    </div>
-    <div class="grid md:grid-cols-3 divide-y-2 md:divide-y-0 md:divide-x-2 divide-ink border-t-2 border-ink">
-      {[
-        {
-          tool: "Wix / Squarespace",
-          verdict: "Не препоръчваме",
-          verdictColor: "text-red-500",
-          good: ["Бързо за старт", "Без технически знания", "Включен хостинг"],
-          bad: ["Бавна скорост — SEO страда", "Трудна оптимизация за Google", "Ограничен контрол над кода", "Месечен абонамент завинаги"],
-          for: "Временен сайт, тест на идея, нулев бюджет"
-        },
-        {
-          tool: "WordPress",
-          verdict: "Зависи от случая",
-          verdictColor: "text-yellow-600",
-          good: ["Масова платформа", "Много плъгини", "Подходящ за блогове", "Много разработчици"],
-          bad: ["Нуждае се от поддръжка и обновяване", "Плъгините конфликтуват", "По-бавен от custom", "Сигурностни рискове при занемаряване"],
-          for: "Голям блог с много автори, WooCommerce магазин"
-        },
-        {
-          tool: "Custom (Astro)",
-          verdict: "Препоръчваме за бизнес",
-          verdictColor: "text-green-600",
-          good: ["Максимална скорост (под 1с)", "Core Web Vitals зелено", "SEO от нулата в кода", "Без плъгини, без абонамент", "Безплатен хостинг на Cloudflare"],
-          bad: ["Изисква разработчик за промени", "По-скъпо от DIY инструменти"],
-          for: "Бизнес сайт, landing page, портфолио, кабинет"
-        },
-      ].map((col, i) => (
-        <div class={`p-8 ${i === 2 ? 'bg-ink' : ''}`}>
-          <div class="font-mono font-bold text-sm uppercase tracking-widest mb-1 text-muted">{col.tool}</div>
-          <div class={`font-bold text-base mb-6 ${i === 2 ? 'text-yellow' : col.verdictColor}`}>{col.verdict}</div>
-          <div class="mb-4">
-            <div class={`font-mono text-xs uppercase tracking-widest mb-2 ${i === 2 ? 'text-white/30' : 'text-muted'}`}>Плюсове</div>
-            <ul class="space-y-1.5">
-              {col.good.map(g => (
-                <li class={`text-xs flex gap-2 items-start ${i === 2 ? 'text-white/60' : 'text-muted'}`}>
-                  <span class="text-green-500 shrink-0 mt-0.5">✓</span>{g}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div class="mb-6">
-            <div class={`font-mono text-xs uppercase tracking-widest mb-2 ${i === 2 ? 'text-white/30' : 'text-muted'}`}>Минуси</div>
-            <ul class="space-y-1.5">
-              {col.bad.map(b => (
-                <li class={`text-xs flex gap-2 items-start ${i === 2 ? 'text-white/40' : 'text-muted/70'}`}>
-                  <span class="text-red-400 shrink-0 mt-0.5">✗</span>{b}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div class={`font-mono text-xs uppercase tracking-wide border-t pt-4 ${i === 2 ? 'border-white/10 text-yellow/60' : 'border-ink/10 text-muted/60'}`}>
-            Подходящо за: {col.for}
-          </div>
-        </div>
-      ))}
-    </div>
-    <div class="border-t-2 border-ink px-8 py-6 bg-paper">
-      <p class="text-sm text-muted max-w-2xl leading-relaxed">
-        <strong class="text-ink">Важно:</strong> Ако вашият случай изисква WordPress — казваме го директно и можем да препоръчаме добър разработчик. Не ни е цел да продадем custom сайт на всеки. Прочетете повече в нашата статия:&nbsp;
-        <a href="/blog/wordpress-sreshtu-custom-sayt" class="font-bold text-ink underline underline-offset-4 hover:text-yellow transition-colors">WordPress срещу custom сайт →</a>
-      </p>
-    </div>
-  </section>
-
-  <!-- 04 · Примерни проекти -->
+  <!-- 02 · Demo projects -->
   <section class="bg-ink border-b-2 border-ink">
     <div class="border-b-2 border-white/10 px-8 py-5 flex items-center justify-between">
-      <span class="font-mono text-xs uppercase tracking-widest text-white/30 font-bold">04 · Примерни проекти</span>
-      <span class="font-mono text-xs text-white/40">Demo сайтове — виж живо</span>
+      <span class="font-mono text-xs uppercase tracking-widest text-white/30 font-bold">02 · Demo projects</span>
+      <span class="font-mono text-xs text-white/40">Live demo sites</span>
     </div>
     <div class="px-8 py-8 max-w-2xl">
       <h2 class="font-bold text-white tracking-tightest mb-2" style="font-size:clamp(1.4rem,3vw,2rem)">
-        Виж как изглежда реален сайт — преди да решиш
+        See a real site before you decide
       </h2>
       <p class="text-white/35 text-sm leading-relaxed">
-        Всеки демо сайт е напълно функционален — различен стил, различна индустрия. Отваря се в нов таб.
+        Each demo is fully functional — different style, different industry. Opens in new tab.
       </p>
     </div>
     <div class="grid md:grid-cols-3 divide-y-2 md:divide-y-0 md:divide-x-2 divide-white/10 border-t-2 border-white/10">
       {[
         {
           href: '/demo/restoran',
-          label: 'Ресторант / Механа',
+          label: 'Restaurant',
           url: 'buildify.bg/demo/restoran',
           color: '#1a2e1a',
           accent: '#c8902a',
-          desc: 'Меню с табове, резервации, работно време, отзиви. Топъл автентичен дизайн.',
-          tags: ['Меню', 'Резервации', 'Отзиви'],
+          desc: 'Menu with tabs, reservations, opening hours, reviews. Warm authentic design.',
+          tags: ['Menu', 'Reservations', 'Reviews'],
           preview: [
             { h: '14px', w: '60%', c: '#c8902a' },
             { h: '8px',  w: '90%', c: 'rgba(255,255,255,.15)' },
@@ -354,12 +214,12 @@ const steps = [
         },
         {
           href: '/demo/dentalen-kabinet',
-          label: 'Дентален кабинет',
+          label: 'Dental clinic',
           url: 'buildify.bg/demo/dentalen-kabinet',
           color: '#0c1a2e',
           accent: '#0ea5e9',
-          desc: 'Услуги с цени, запис на час, доверие. Чист медицински стил.',
-          tags: ['Услуги', 'Запис на час', 'Цени'],
+          desc: 'Services with prices, appointment booking, trust signals. Clean medical style.',
+          tags: ['Services', 'Booking', 'Pricing'],
           preview: [
             { h: '12px', w: '50%', c: '#0ea5e9' },
             { h: '10px', w: '80%', c: 'rgba(255,255,255,.2)' },
@@ -369,12 +229,12 @@ const steps = [
         },
         {
           href: '/demo/advokat',
-          label: 'Адвокатска кантора',
+          label: 'Law firm',
           url: 'buildify.bg/demo/advokat',
           color: '#0f1e35',
           accent: '#c9a84c',
-          desc: 'Практики, екип, форма за запитване. Авторитетен корпоративен стил.',
-          tags: ['Практики', 'Екип', 'Консултация'],
+          desc: 'Practice areas, team, enquiry form. Authoritative corporate style.',
+          tags: ['Practice areas', 'Team', 'Consultation'],
           preview: [
             { h: '10px', w: '40%', c: '#c9a84c' },
             { h: '14px', w: '70%', c: 'rgba(255,255,255,.2)' },
@@ -398,7 +258,7 @@ const steps = [
                 ))}
               </div>
               <div class="flex items-center justify-center gap-2 py-3 border-t border-white/10 font-mono text-xs font-bold uppercase tracking-widest text-white/30 group-hover:text-yellow group-hover:bg-yellow/5 transition-all" style={`background:${demo.color}`}>
-                Виж живото демо →
+                View live demo →
               </div>
             </div>
           </a>
@@ -416,100 +276,23 @@ const steps = [
     </div>
   </section>
 
-  <!-- 05 · Отзиви -->
-  <section class="bg-cream border-b-2 border-ink">
+  <!-- 03 · Packages & pricing -->
+  <section id="packages" class="scroll-mt-14 bg-cream border-b-2 border-ink">
     <div class="border-b-2 border-ink px-8 py-5">
-      <span class="font-mono text-xs uppercase tracking-widest text-muted font-bold">05 · Казват за нас</span>
-    </div>
-    <div class="grid md:grid-cols-3 divide-y-2 md:divide-y-0 md:divide-x-2 divide-ink">
-      {[
-        {
-          name: "Ива Стоянова",
-          biz: "Козметично студио, Бургас",
-          text: "Търсихме някой, който разбира от SEO — не просто да направи \"хубав\" сайт. Резултатът: 3 месеца след пускането сме на първа страница в Google по 4 ключови думи. Клиентите казват, че са ни намерили онлайн.",
-          result: "+180% органичен трафик"
-        },
-        {
-          name: "Мартин Колев",
-          biz: "Адвокатска кантора, София",
-          text: "Работих с две агенции преди buildify.bg. Разликата е в детайлите — обясниха всяко решение, спазиха срока и цената не се промени. Сайтът работи бързо и изглежда професионално.",
-          result: "Предаден в срок, без изненади"
-        },
-        {
-          name: "Пламен Георгиев",
-          biz: "Ресторант, Несебър",
-          text: "Имахме стар сайт от 2017, невидим за Google. Новият се зарежда за под секунда и вече получаваме онлайн резервации директно — без да плащаме на платформи с комисионни.",
-          result: "Резервации директно от сайта"
-        },
-      ].map(r => (
-        <div class="p-8 md:p-10 flex flex-col gap-5">
-          <p class="text-ink/80 text-sm leading-relaxed flex-1 italic">"{r.text}"</p>
-          <div>
-            <div class="font-mono text-xs font-bold bg-yellow text-ink px-2 py-1 inline-block tracking-widest mb-3">{r.result}</div>
-            <div class="font-bold text-sm text-ink">{r.name}</div>
-            <div class="text-xs text-muted mt-0.5">{r.biz}</div>
-          </div>
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <!-- 06 · Бургас -->
-  <section class="border-b-2 border-ink grid md:grid-cols-2">
-    <div class="bg-yellow px-8 py-14 md:px-14 md:py-20 flex flex-col justify-between border-b-2 md:border-b-0 md:border-r-2 border-ink">
-      <span class="font-mono text-xs uppercase tracking-widest text-ink/40 font-bold">06 · Локация</span>
-      <div>
-        <h2 class="font-bold text-ink uppercase tracking-tightest leading-[1.0] mb-5" style="font-size:clamp(2rem,5vw,3.5rem)">
-          Изработка на<br/>уебсайт<br/>в Бургас.
-        </h2>
-        <p class="text-ink/60 text-sm leading-relaxed max-w-sm">
-          Дигитална агенция от Бургас с 7+ години опит. Работим лично с клиенти в Бургас и дистанционно с целия регион — Несебър, Созопол, Поморие, Айтос и цяла България.
-        </p>
-      </div>
-    </div>
-    <div class="bg-ink px-8 py-14 md:px-14 md:py-20 flex flex-col gap-6">
-      <p class="text-white/60 text-sm leading-relaxed">
-        Ако сте в Бургас и търсите <strong class="text-white">уеб разработчик в Бургас</strong> — работим на място. Разбираме местния пазар, местните конкуренти и кои ключови думи носят трафик именно в нашия регион.
-      </p>
-      <p class="text-white/60 text-sm leading-relaxed">
-        За клиенти от цяла България — процесът е изцяло дистанционен и работи без разлика. Консултация по видео, дизайн в споделен файл, предаване онлайн.
-      </p>
-      <div class="flex flex-col gap-0 mt-2">
-        {[
-          { label: "Лична среща", val: "Бургас — по уговорка" },
-          { label: "Дистанционна работа", val: "Цяла България" },
-          { label: "Отговор на запитване", val: "До 24 часа" },
-          { label: "Консултация", val: "Безплатна, без ангажимент" },
-        ].map(r => (
-          <div class="flex justify-between items-center py-3 border-b border-white/10 gap-4">
-            <span class="font-mono text-xs uppercase tracking-widest text-white/45">{r.label}</span>
-            <span class="text-sm font-semibold text-white text-right">{r.val}</span>
-          </div>
-        ))}
-      </div>
-      <a href="/contact" class="self-start bg-yellow text-ink font-bold text-sm px-7 py-4 uppercase tracking-wide hover:bg-yellow-dark transition-colors mt-2">
-        Свържете се →
-      </a>
-    </div>
-  </section>
-
-  <!-- 07 · Пакети и цени -->
-  <section id="paketi" class="scroll-mt-14 bg-cream border-b-2 border-ink">
-    <div class="border-b-2 border-ink px-8 py-5">
-      <span class="font-mono text-xs uppercase tracking-widest text-muted font-bold">07 · Пакети и цени</span>
+      <span class="font-mono text-xs uppercase tracking-widest text-muted font-bold">03 · Packages & pricing</span>
     </div>
     <div class="px-8 py-10 max-w-3xl">
       <h2 class="font-bold text-2xl md:text-3xl tracking-tight text-ink mb-3">
-        Колко струва изработката на уебсайт?
+        How much does a website cost?
       </h2>
       <p class="text-muted leading-relaxed">
-        Прозрачни цени — без скрити такси. Хостингът е безплатен. Плащате само за домейна (~10€/год.). Разплащането е на части: аванс при старт, остатък при предаване.
+        Transparent pricing — no hidden fees. Hosting is free. You only pay for the domain (~€10/year). Payment in two parts: deposit at start, remainder on delivery.
       </p>
     </div>
     <div class="grid md:grid-cols-3 divide-y-2 md:divide-y-0 md:divide-x-2 divide-ink border-t-2 border-ink">
       {packages.map(pkg => (
         <div class={`p-8 ${pkg.featured ? 'bg-ink' : ''}`}>
-          {pkg.featured && <span class="font-mono text-xs font-bold text-yellow uppercase tracking-widest block mb-4">Най-популярен</span>}
+          {pkg.featured && <span class="font-mono text-xs font-bold text-yellow uppercase tracking-widest block mb-4">Most popular</span>}
           <h3 class={`font-bold text-2xl uppercase tracking-tight mb-1 ${pkg.featured ? 'text-white' : 'text-ink'}`}>{pkg.name}</h3>
           <div class={`font-mono font-bold text-xl mb-1 ${pkg.featured ? 'text-yellow' : 'text-ink'}`}>{pkg.price}</div>
           <div class={`text-xs uppercase tracking-wide mb-6 ${pkg.featured ? 'text-white/30' : 'text-muted'}`}>{pkg.for}</div>
@@ -522,23 +305,23 @@ const steps = [
             ))}
           </ul>
           <a href="/contact" class={`inline-flex items-center gap-2 font-bold text-sm px-6 py-3 uppercase tracking-wide transition-colors ${pkg.featured ? 'bg-yellow text-ink hover:bg-yellow-dark' : 'bg-ink text-yellow hover:bg-ink/80'}`}>
-            Заяви →
+            Request quote →
           </a>
         </div>
       ))}
     </div>
     <div class="border-t-2 border-ink bg-paper">
       <div class="px-8 py-5 border-b border-ink/10">
-        <span class="font-mono text-xs uppercase tracking-widest text-muted font-bold">Допълнителни опции</span>
+        <span class="font-mono text-xs uppercase tracking-widest text-muted font-bold">Add-ons</span>
       </div>
       <div class="grid sm:grid-cols-2 md:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-ink/10 border-b border-ink/10">
         {[
-          { label: "Допълнителна страница",   val: "+80€/бр." },
-          { label: "Многоезичност (EN/DE/RU)", val: "+200€" },
-          { label: "CMS панел за редакция",    val: "+150€" },
-          { label: "Онлайн магазин",           val: "+от 500€" },
-          { label: "Онлайн резервации",        val: "+от 200€" },
-          { label: "Поддръжка след 30 дни",    val: "по ставка" },
+          { label: "Extra page",              val: "+€80 each" },
+          { label: "Multilingual (EN/DE/BG)", val: "+€200" },
+          { label: "CMS editing panel",       val: "+€150" },
+          { label: "Online shop",             val: "+from €500" },
+          { label: "Online bookings",         val: "+from €200" },
+          { label: "Maintenance after 30d",   val: "hourly rate" },
         ].map(item => (
           <div class="flex justify-between items-center px-6 py-4 gap-4">
             <span class="text-xs text-muted">{item.label}</span>
@@ -547,14 +330,14 @@ const steps = [
         ))}
       </div>
       <div class="px-8 py-5 border-b border-ink/10">
-        <span class="font-mono text-xs uppercase tracking-widest text-muted font-bold">Всички пакети включват</span>
+        <span class="font-mono text-xs uppercase tracking-widest text-muted font-bold">All packages include</span>
       </div>
       <div class="grid sm:grid-cols-2 md:grid-cols-4 divide-y-2 sm:divide-y-0 sm:divide-x-2 divide-ink/10 border-b border-ink/10">
         {[
-          { label: "Безплатен хостинг", detail: "Cloudflare Pages · глобален CDN" },
-          { label: "SSL сертификат", detail: "HTTPS автоматично · без доп. разходи" },
-          { label: "Google Analytics 4", detail: "Трафик, конверсии, поведение" },
-          { label: "Google Search Console", detail: "Верификация + sitemap подаване" },
+          { label: "Free hosting",           detail: "Cloudflare Pages · global CDN" },
+          { label: "SSL certificate",        detail: "HTTPS automatic · zero cost" },
+          { label: "Google Analytics 4",     detail: "Traffic, conversions, behaviour" },
+          { label: "Google Search Console",  detail: "Verification + sitemap submission" },
         ].map(item => (
           <div class="px-6 py-4 flex flex-col gap-1">
             <span class="font-bold text-sm text-ink">{item.label}</span>
@@ -563,38 +346,38 @@ const steps = [
         ))}
       </div>
       <div class="px-8 py-6 flex items-center gap-4 flex-wrap">
-        <span class="text-sm text-muted">Не сте сигурни кой пакет е подходящ?</span>
-        <a href="/contact" class="font-bold text-sm text-ink underline underline-offset-4 hover:text-yellow transition-colors">Консултираме безплатно →</a>
+        <span class="text-sm text-muted">Not sure which package fits?</span>
+        <a href="/contact" class="font-bold text-sm text-ink underline underline-offset-4 hover:text-yellow transition-colors">Free consultation →</a>
       </div>
     </div>
   </section>
 
-  <!-- 08 · Поддръжка след пускане -->
+  <!-- 04 · After launch -->
   <section class="bg-ink border-b-2 border-ink">
     <div class="border-b-2 border-white/10 px-8 py-5">
-      <span class="font-mono text-xs uppercase tracking-widest text-yellow font-bold">07 · След пускането</span>
+      <span class="font-mono text-xs uppercase tracking-widest text-yellow font-bold">04 · After launch</span>
     </div>
     <div class="grid md:grid-cols-2 divide-y-2 md:divide-y-0 md:divide-x-2 divide-white/10">
       <div class="px-8 py-12 md:px-12 md:py-14 flex flex-col gap-5">
-        <h2 class="font-bold text-white text-xl md:text-2xl uppercase tracking-tight">Какво се случва след предаването?</h2>
+        <h2 class="font-bold text-white text-xl md:text-2xl uppercase tracking-tight">What happens after handover?</h2>
         <p class="text-white/50 text-sm leading-relaxed">
-          Предаването на сайта не е краят — то е началото. Верифицираме домейна в Google Search Console, проверяваме индексирането и ви обясняваме как да следите трафика в Analytics.
+          Handover isn't the end — it's the start. We verify the domain in Google Search Console, check indexing, and walk you through tracking traffic in Analytics.
         </p>
         <p class="text-white/50 text-sm leading-relaxed">
-          Включваме 30 дни безплатни корекции след пускане за очевидни грешки. Ако след месеци искате да добавите страница или да смените текст — помагаме срещу договорена почасова ставка. Без абонамент, без обвързване.
+          30 days free corrections after launch for obvious issues. After that, additional changes are billed at an agreed hourly rate — no subscription, no lock-in.
         </p>
         <p class="text-white/30 text-xs leading-relaxed">
-          Хостингът на Cloudflare Pages е безплатен за цял живот — не зависите от нас за работата на сайта. Ако решите да сменете разработчик, имате пълен достъп до кода и домейна.
+          Hosting on Cloudflare Pages is free forever — you're not dependent on us for your site to stay live. If you ever change developers, you have full access to the code and domain.
         </p>
       </div>
       <div class="flex flex-col divide-y-2 divide-white/10">
         {[
-          { label: "30 дни след пускане", val: "Безплатни корекции за очевидни грешки" },
-          { label: "Google Search Console", val: "Верифицираме и подаваме sitemap" },
-          { label: "Обучение", val: "Показваме как да следите трафика" },
-          { label: "Поддръжка след това", val: "По договорена почасова ставка" },
-          { label: "Хостинг", val: "Безплатен завинаги (Cloudflare Pages)" },
-          { label: "Собственост на кода", val: "100% ваша — без зависимост" },
+          { label: "30 days after launch",   val: "Free corrections for obvious issues" },
+          { label: "Google Search Console",  val: "Domain verified + sitemap submitted" },
+          { label: "Training",               val: "We show you how to track traffic" },
+          { label: "Ongoing maintenance",    val: "Agreed hourly rate" },
+          { label: "Hosting",                val: "Free forever (Cloudflare Pages)" },
+          { label: "Code ownership",         val: "100% yours — no dependency" },
         ].map(row => (
           <div class="px-8 py-5 flex items-center justify-between gap-4">
             <span class="font-mono text-xs uppercase tracking-widest text-white/50">{row.label}</span>
@@ -605,58 +388,42 @@ const steps = [
     </div>
   </section>
 
-  <!-- 09 · Въпроси -->
+  <!-- 05 · FAQ -->
   <section class="bg-cream border-b-2 border-ink">
     <div class="border-b-2 border-ink px-8 py-5">
-      <span class="font-mono text-xs uppercase tracking-widest text-muted font-bold">09 · Въпроси</span>
+      <span class="font-mono text-xs uppercase tracking-widest text-muted font-bold">05 · FAQ</span>
     </div>
     <div class="divide-y-2 divide-ink">
       {[
         {
-          q: "Колко струва изработката на уебсайт в България?",
-          a: "Цените ни започват от 350€ за landing page, 750€ за бизнес сайт до 8 страници и от 1 800€ за корпоративен проект. В цената са включени дизайн, разработка и SEO. Хостингът е безплатен — деплойваме на Cloudflare Pages. Плащате само за домейна (~10€/год.). Разплащането е на два пъти — аванс при старт и остатък при предаване."
+          q: "How much does a website cost?",
+          a: "Prices start from €350 for a landing page, €750 for a business site up to 8 pages, and from €1,800 for a corporate project. Design, development and SEO are all included. Hosting is free — we deploy on Cloudflare Pages. You only pay for the domain (~€10/year). Payment in two instalments: deposit at start, remainder on delivery."
         },
         {
-          q: "Колко отнема изработката?",
-          a: "Landing page — 5-7 работни дни. Бизнес сайт — 2-3 седмици. Корпоративен проект — 4-8 седмици. Включваме ви в процеса на всяка стъпка — знаете точно в какъв етап сме."
+          q: "How long does it take?",
+          a: "Landing page — 5–7 business days. Business site — 2–3 weeks. Corporate project — 4–8 weeks. We keep you in the loop at every stage."
         },
         {
-          q: "Правите ли SEO оптимизация?",
-          a: "Да — SEO е вградено в кода от нулата, не добавено след: правилна H1/H2/H3 структура, Schema markup, XML sitemap, мета тагове, оптимизирани изображения, бърза скорост. Правим и основно проучване на ключови думи за вашия бранш и локация. Важно: SEO отнема 3-6 месеца за резултати — не обещаваме магически класирания."
+          q: "Is SEO included?",
+          a: "Yes — SEO is built into the code from day one, not added after: correct H1/H2/H3 structure, Schema markup, XML sitemap, meta tags, optimised images, fast load speed. We also do basic keyword research for your industry and location. Important: SEO takes 3–6 months for results — we don't promise instant rankings."
         },
         {
-          q: "WordPress или custom сайт — кое е по-добро за бизнес?",
-          a: "За бизнес сайт с цел продажби — custom с Astro е по-добър: без плъгини, без месечни абонаменти, максимална скорост и Core Web Vitals зелено. WordPress е добър избор за масови блогове с много автори или сложни WooCommerce магазини. Ако вашият случай изисква WordPress — казваме го честно."
+          q: "Do I need separate hosting?",
+          a: "No. We deploy for free on Cloudflare Pages — global CDN, SSL certificate, automatic updates. You only pay for the domain (~€10/year)."
         },
         {
-          q: "Нужен ли ми е хостинг отделно?",
-          a: "Не. Деплойваме безплатно на Cloudflare Pages — глобален CDN, SSL сертификат, автоматични обновявания. Плащате само за домейна (~10€/год. от Cloudflare Registrar или друг регистратор)."
-        },
-        {
-          q: "Мога ли да редактирам сайта сам след предаването?",
-          a: "Да. При бизнес и корпоративен пакет интегрираме CMS панел (Decap CMS или Keystatic) — редактирате текстове и снимки директно от браузъра без технически знания. За промени в дизайна или структурата — с удоволствие помагаме срещу договорена почасова ставка."
-        },
-        {
-          q: "Работите ли само в Бургас или и в останалата страна?",
-          a: "Работим с клиенти от цяла България. Базирани сме в Бургас, но целият процес е дистанционен: консултация по видео или телефон, дизайн в споделен файл, комуникация в чат. Ако предпочитате лична среща — сме на място в Бургас."
+          q: "Can I edit the site myself after handover?",
+          a: "Yes. For business and corporate packages we integrate a CMS panel (Decap CMS or Keystatic) — edit text and images directly from the browser without technical knowledge. For design or structure changes — we're happy to help at an agreed hourly rate."
         },
       ].map(faq => (
         <details class="group px-8 py-6">
           <summary class="font-bold text-base uppercase tracking-tight text-ink cursor-pointer list-none flex justify-between items-center gap-4">
             <span>{faq.q}</span>
-            <span class="font-mono text-yellow text-xl shrink-0 group-open:rotate-45 transition-transform">+</span>
+            <span class="font-mono text-ink text-xl shrink-0 group-open:rotate-45 transition-transform">+</span>
           </summary>
           <p class="text-muted text-sm mt-4 leading-relaxed max-w-2xl">{faq.a}</p>
         </details>
       ))}
-    </div>
-    <div class="border-t-2 border-ink px-8 py-6 bg-paper">
-      <span class="font-mono text-xs uppercase tracking-widest text-muted font-bold block mb-4">Четете още от блога</span>
-      <div class="flex flex-col sm:flex-row gap-3">
-        <a href="/blog/tsena-uebsayt-bulgaria-2026" class="text-sm font-semibold text-ink hover:text-yellow transition-colors underline underline-offset-4">Колко струва уебсайт в България през 2026? →</a>
-        <a href="/blog/wordpress-sreshtu-custom-sayt" class="text-sm font-semibold text-ink hover:text-yellow transition-colors underline underline-offset-4">WordPress срещу custom сайт →</a>
-        <a href="/blog/kak-da-izberem-ueb-razrabotchik-bulgaria" class="text-sm font-semibold text-ink hover:text-yellow transition-colors underline underline-offset-4">Как да изберете уеб разработчик →</a>
-      </div>
     </div>
   </section>
 
@@ -664,18 +431,13 @@ const steps = [
   <section class="bg-ink px-8 md:px-16 py-16 border-b-2 border-ink">
     <div class="max-w-3xl">
       <h2 class="font-bold text-white leading-tight tracking-tightest mb-4" style="font-size:clamp(1.8rem,4vw,3rem)">
-        Готов за нов сайт?
+        Ready for a new site?
       </h2>
-      <p class="text-white/40 mb-2 leading-relaxed">Казваш какъв е бизнесът, ние казваме кой пакет е подходящ и колко ще струва. Без маркетинг език, без обвързване.</p>
-      <p class="text-white/45 text-sm mb-8">Отговаряме до 24 часа · Консултацията е безплатна · Работим от цяла България</p>
-      <div class="flex flex-col sm:flex-row gap-3">
-        <a href="/contact" class="inline-flex items-center gap-3 bg-yellow text-ink font-bold text-sm px-8 py-4 uppercase tracking-wide hover:bg-yellow-dark transition-colors">
-          Безплатна консултация →
-        </a>
-        <a href="/proverka-na-sait" class="inline-flex items-center gap-3 border-2 border-white/20 text-white/50 font-semibold text-sm px-8 py-4 uppercase tracking-wide hover:border-yellow hover:text-yellow transition-colors">
-          Провери сегашния си сайт →
-        </a>
-      </div>
+      <p class="text-white/40 mb-2 leading-relaxed">Tell us about your business, we'll tell you which package fits and the exact cost. No marketing language, no commitment.</p>
+      <p class="text-white/45 text-sm mb-8">Response within 24 hours · Free consultation · Remote across Europe</p>
+      <a href="/contact" class="inline-flex items-center gap-3 bg-yellow text-ink font-bold text-sm px-8 py-4 uppercase tracking-wide hover:bg-yellow-dark transition-colors">
+        Free consultation →
+      </a>
     </div>
   </section>
 

@@ -5,50 +5,50 @@ import Icon from '../components/Icons.astro';
 const schema = {
   "@context": "https://schema.org",
   "@type": "Service",
-  "name": "Разработка на custom плъгини и добавки",
+  "name": "Custom Plugin & Feature Development",
   "provider": { "@type": "Organization", "name": "buildify.bg", "url": "https://buildify.bg" },
-  "description": "Custom плъгини и добавки по мярка. Конкретна функционалност без тежки готови решения. От 150€.",
-  "areaServed": "Bulgaria"
+  "description": "Custom plugins and features built to spec. Exactly what you need — no bloated off-the-shelf solutions. From €150.",
+  "areaServed": "Europe"
 };
 
 const examples = [
-  { icon: "plugin",    title: "Калкулатори",            desc: "Ценови калкулатор, ипотечен калкулатор, оферти - всичко интерактивно и вградено в сайта." },
-  { icon: "clock",     title: "Резервационни системи",  desc: "Записване за часове, резервации на маси, регистрации за събития." },
-  { icon: "seo",       title: "API интеграции",         desc: "Свързване на сайта с CRM, счетоводна система, куриерска фирма или друг external service." },
-  { icon: "form-broken", title: "Форми и автоматизация", desc: "Сложни многостъпкови форми с условна логика и автоматични имейли." },
-  { icon: "no-fee",    title: "Сигурност и ограничения",desc: "Ограничаване на достъп, watermarking на снимки, защита на съдържание." },
-  { icon: "star",      title: "Табла и отчети",         desc: "Admin панели за управление на специфична бизнес логика директно от сайта." },
+  { icon: "plugin",    title: "Calculators",             desc: "Price calculators, mortgage calculators, quote tools — all interactive and embedded in your site." },
+  { icon: "clock",     title: "Booking systems",         desc: "Appointment booking, table reservations, event registrations." },
+  { icon: "seo",       title: "API integrations",        desc: "Connect your site to a CRM, accounting system, courier, or any other external service." },
+  { icon: "form-broken", title: "Forms & automation",   desc: "Complex multi-step forms with conditional logic and automated email workflows." },
+  { icon: "no-fee",    title: "Security & restrictions", desc: "Access control, image watermarking, content protection." },
+  { icon: "star",      title: "Dashboards & reports",    desc: "Admin panels for managing specific business logic directly from your site." },
 ];
 ---
 
 <BaseLayout
-  title="Разработка на custom плъгини | buildify.bg"
-  description="Custom плъгини и добавки по мярка. Само каквото ти трябва - без тежки готови решения. От 150€."
+  title="Custom Plugin Development | buildify.bg"
+  description="Custom plugins and features built to spec. Exactly what you need — no bloated solutions. From €150."
   schema={schema}
 >
   <!-- Hero split -->
   <section class="border-b-2 border-ink grid md:grid-cols-2 min-h-[55vh]">
     <div class="bg-ink text-white px-8 md:px-14 py-16 flex flex-col justify-between">
-      <span class="font-mono text-xs text-white/45 uppercase tracking-widest">buildify.bg / Плъгини</span>
+      <span class="font-mono text-xs text-white/45 uppercase tracking-widest">buildify.bg / Plugins</span>
       <div>
         <h1 class="font-bold text-white leading-tight tracking-tightest mb-5" style="font-size:clamp(2.5rem,6vw,4.5rem)">
-          Custom плъгини<br/>за сайта ти.<br/>
-          <span class="bg-yellow text-ink px-2">По мярка.</span>
+          Custom plugins<br/>for your site.<br/>
+          <span class="bg-yellow text-ink px-2">Built to spec.</span>
         </h1>
         <p class="text-white/40 text-base leading-relaxed max-w-sm">
-          Вместо тежки плъгини с 200 функции от които ползваш 3 - правим лека добавка, която прави точно нужното.
+          Instead of a heavy plugin with 200 features you'll use 3 of — we build a lightweight add-on that does exactly what you need.
         </p>
       </div>
       <a href="/contact" class="inline-flex items-center gap-3 bg-yellow text-ink font-bold text-sm px-7 py-4 uppercase tracking-wide hover:bg-yellow-dark transition-colors w-fit">
-        Опиши нуждата си →
+        Describe your need →
       </a>
     </div>
     <div class="bg-cream px-8 md:px-14 py-16 flex flex-col justify-center gap-5 border-t-2 md:border-t-0 md:border-l-2 border-ink">
       {[
-        { num: "01", title: "Описваш нуждата",           desc: "Казваш ни какво трябва да прави. Без технически детайли." },
-        { num: "02", title: "Правим спецификация",       desc: "Разписваме точно какво ще се направи и на каква цена." },
-        { num: "03", title: "Разработваме и тестваме",   desc: "Чист, документиран код. QA тест включен." },
-        { num: "04", title: "Инсталираме и обучаваме",   desc: "Инсталираме на сайта ти и обясняваме как се ползва." },
+        { num: "01", title: "You describe the need",         desc: "Tell us what it needs to do. No technical details required." },
+        { num: "02", title: "We write the specification",    desc: "We define exactly what will be built and at what price." },
+        { num: "03", title: "We build and test",             desc: "Clean, documented code. QA testing included." },
+        { num: "04", title: "We install and walk you through", desc: "Installed on your site with a full handover explanation." },
       ].map(step => (
         <div class="flex gap-4 items-start">
           <span class="font-mono font-bold text-ink/20 text-2xl shrink-0 w-10">{step.num}</span>
@@ -65,10 +65,10 @@ const examples = [
   <section class="bg-yellow border-b-2 border-ink">
     <div class="grid grid-cols-2 md:grid-cols-4 divide-x-2 divide-ink">
       {[
-        { name: "Web / CMS",     desc: "Платформа"              },
-        { name: "PHP / JS",      desc: "Технологии"             },
-        { name: "Интеграции",    desc: "API, CRM, системи"      },
-        { name: "Без абонамент", desc: "Еднократно плащане"     },
+        { name: "Web / CMS",        desc: "Platform"               },
+        { name: "PHP / JS",         desc: "Technologies"           },
+        { name: "Integrations",     desc: "API, CRM, systems"      },
+        { name: "No subscription",  desc: "One-time payment"       },
       ].map(t => (
         <div class="py-5 px-6 text-center">
           <div class="font-mono font-bold text-ink text-base">{t.name}</div>
@@ -81,7 +81,7 @@ const examples = [
   <!-- Examples -->
   <section class="bg-cream border-b-2 border-ink">
     <div class="border-b-2 border-ink px-8 py-5">
-      <span class="font-mono text-xs uppercase tracking-widest text-muted font-bold">01 · Примери</span>
+      <span class="font-mono text-xs uppercase tracking-widest text-muted font-bold">01 · Examples</span>
     </div>
     <div class="grid md:grid-cols-3 divide-y-2 md:divide-y-0 divide-ink">
       {examples.map((ex, i) => (
@@ -97,7 +97,7 @@ const examples = [
   <!-- LIVE DEMOS -->
   <section class="border-b-2 border-ink">
     <div class="border-b-2 border-ink px-8 py-5">
-      <span class="font-mono text-xs uppercase tracking-widest font-bold text-muted">02 · Демо плъгини — пробвай ги сега</span>
+      <span class="font-mono text-xs uppercase tracking-widest font-bold text-muted">02 · Demo plugins — try them now</span>
     </div>
     <div id="plugin-tabs"></div>
   </section>
@@ -318,18 +318,18 @@ const examples = [
     const n     = yrs * 12;
     const mth   = mo === 0 ? loan/n : loan * mo * Math.pow(1+mo,n) / (Math.pow(1+mo,n)-1);
     const tot   = mth * n;
-    const fmt   = v => Math.round(v).toLocaleString('bg-BG') + ' лв.';
+    const fmt   = v => '€' + Math.round(v).toLocaleString('en-EU');
     if (!document.getElementById('mres')) return;
     document.getElementById('mslider-lbl').textContent = dpct + '% = ' + fmt(down);
     document.getElementById('mres').textContent = fmt(mth);
-    document.getElementById('mloаn').textContent = fmt(loan);
+    document.getElementById('mloan').textContent = fmt(loan);
     document.getElementById('mtot').textContent  = fmt(tot);
     document.getElementById('mint').textContent  = fmt(tot - loan);
     document.getElementById('mltv').textContent  = Math.round(loan / price * 100) + '%';
   }
 
-  const DAYS_BG   = ['нд','пн','вт','ср','чт','пт','сб'];
-  const MONTHS_BG = ['яну','фев','мар','апр','май','юни','юли','авг','сеп','окт','ное','дек'];
+  const DAYS_EN   = ['Su','Mo','Tu','We','Th','Fr','Sa'];
+  const MONTHS_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   let bkWeekOffset = 0;
   let bkSelDate = null;
 
@@ -345,13 +345,13 @@ const examples = [
     const ws = bkGetWeekStart(bkWeekOffset);
     const we = new Date(ws); we.setDate(ws.getDate() + 6);
     const lbl = document.getElementById('bk-week-lbl');
-    if (lbl) lbl.textContent = ws.getDate() + ' ' + MONTHS_BG[ws.getMonth()] + ' - ' + we.getDate() + ' ' + MONTHS_BG[we.getMonth()];
+    if (lbl) lbl.textContent = ws.getDate() + ' ' + MONTHS_EN[ws.getMonth()] + ' - ' + we.getDate() + ' ' + MONTHS_EN[we.getMonth()];
     const grid = document.getElementById('bk-cal-grid');
     if (!grid) return;
     let html = '';
     for (let i = 0; i < 7; i++) {
       const d = new Date(ws); d.setDate(ws.getDate() + i);
-      html += `<div class="bk-dhdr">${DAYS_BG[d.getDay()]}</div>`;
+      html += `<div class="bk-dhdr">${DAYS_EN[d.getDay()]}</div>`;
     }
     const today = new Date(); today.setHours(0,0,0,0);
     for (let i = 0; i < 7; i++) {
@@ -395,17 +395,17 @@ const examples = [
     const svc  = document.getElementById('bk-svc').value;
     const time = document.querySelector('.bk-t.sel')?.textContent || '09:00';
     const d    = new Date(bkSelDate);
-    const dateStr = d.getDate() + ' ' + MONTHS_BG[d.getMonth()];
+    const dateStr = d.getDate() + ' ' + MONTHS_EN[d.getMonth()];
     document.getElementById('bk-cw').style.display = 'none';
-    document.getElementById('bk-succ').innerHTML = `<div class="bk-success">✓ Записани сте!<br><span style="font-size:9px;color:#6b9470;display:block;margin-top:4px">${name} · ${svc} · ${dateStr} · ${time} · BLD-${Math.floor(Math.random()*9000)+1000}</span></div>`;
+    document.getElementById('bk-succ').innerHTML = `<div class="bk-success">✓ Booking confirmed!<br><span style="font-size:9px;color:#6b9470;display:block;margin-top:4px">${name} · ${svc} · ${dateStr} · ${time} · BLD-${Math.floor(Math.random()*9000)+1000}</span></div>`;
   }
 
   const chatR = [
-    'Buildify.bg предлага уебсайтове от 350€, плъгини от 150€ и AI ботове от 200€.',
-    'Това е демо версия. Реалният бот се обучава с информацията за вашия бизнес.',
-    'Разработваме за Бургас и цяла България. Свържете се за безплатна консултация!',
-    'Отговаряме до 48 часа. Пишете на /contact или contact@buildify.bg.',
-    'Всеки плъгин е по мярка — точно каквото ви трябва, нищо повече.',
+    'buildify.bg offers websites from €350, plugins from €150, and AI chatbots from €200.',
+    'This is a demo version. The real bot is trained on your business data.',
+    'We work remotely across Europe. Get in touch for a free consultation!',
+    'We respond within 48 hours. Write at /contact or contact@buildify.bg.',
+    'Every plugin is built to spec — exactly what you need, nothing more.',
   ];
   let chatIdx = 0;
   function sendChatDemo() {
@@ -430,10 +430,10 @@ const examples = [
     const w   = +document.getElementById('bmi-w')?.value || 75;
     const bmi = w / ((h/100) * (h/100));
     let color, cat, advice;
-    if      (bmi < 18.5) { color='#5a8fc4'; cat='Поднормено тегло'; advice='Препоръчва се консултация с диетолог.'; }
-    else if (bmi < 25)   { color='#c47a52'; cat='Нормално тегло';   advice='Отлично! Поддържай здравословен начин на живот.'; }
-    else if (bmi < 30)   { color='#c49a52'; cat='Наднормено тегло'; advice='Препоръчва се повече физическа активност.'; }
-    else                  { color='#c45252'; cat='Затлъстяване';     advice='Препоръчва се консултация с лекар.'; }
+    if      (bmi < 18.5) { color='#5a8fc4'; cat='Underweight';    advice='Consider consulting a nutritionist.'; }
+    else if (bmi < 25)   { color='#c47a52'; cat='Normal weight';  advice='Great! Keep up the healthy lifestyle.'; }
+    else if (bmi < 30)   { color='#c49a52'; cat='Overweight';     advice='More physical activity is recommended.'; }
+    else                  { color='#c45252'; cat='Obese';          advice='Consider consulting a doctor.'; }
     const idealLow  = Math.round(18.5 * (h/100) * (h/100));
     const idealHigh = Math.round(24.9 * (h/100) * (h/100));
     const pct = Math.min(Math.max((bmi - 10) / 30 * 100, 0), 100);
@@ -444,7 +444,7 @@ const examples = [
     document.getElementById('bmi-rval-c').style.color = color;
     document.getElementById('bmi-fill').style.width      = pct + '%';
     document.getElementById('bmi-fill').style.background = color;
-    document.getElementById('bmi-ideal').textContent  = 'Идеално тегло: ' + idealLow + '-' + idealHigh + ' кг';
+    document.getElementById('bmi-ideal').textContent  = 'Ideal weight: ' + idealLow + '–' + idealHigh + ' kg';
     document.getElementById('bmi-advice').textContent = advice;
   }
 
@@ -453,17 +453,17 @@ const examples = [
     const qty  = +document.getElementById('ut-qty')?.value || 0;
     let res = '', unit = '', tip = '';
     if (type === 'elec') {
-      const d = qty * 0.35;
-      res = (d * 30).toFixed(2) + ' лв.'; unit = 'месечна сметка';
-      tip = qty + ' kWh/ден x 0.35 лв. = ' + d.toFixed(2) + ' лв./ден';
+      const d = qty * 0.28;
+      res = '€' + (d * 30).toFixed(2); unit = 'monthly bill';
+      tip = qty + ' kWh/day x €0.28 = €' + d.toFixed(2) + '/day';
     } else if (type === 'water') {
-      res = (qty * 4.50).toFixed(2) + ' лв.'; unit = 'месечна сметка';
-      tip = qty + ' m3 x 4.50 лв./m3';
+      res = '€' + (qty * 3.50).toFixed(2); unit = 'monthly bill';
+      tip = qty + ' m³ x €3.50/m³';
     } else {
-      const price = +document.getElementById('ut-price')?.value || 2.80;
+      const price = +document.getElementById('ut-price')?.value || 1.80;
       const km    = +document.getElementById('ut-km')?.value || 1000;
-      res = (km / 100 * qty * price).toFixed(2) + ' лв.'; unit = 'разход за ' + km + ' км';
-      tip = km + ' км / ' + qty + ' л/100км x ' + price + ' лв.';
+      res = '€' + (km / 100 * qty * price).toFixed(2); unit = 'fuel cost for ' + km + ' km';
+      tip = km + ' km / ' + qty + ' L/100km x €' + price;
     }
     if (!document.getElementById('ut-res')) return;
     document.getElementById('ut-res').textContent = res;
@@ -477,7 +477,7 @@ const examples = [
     const name  = document.getElementById('cf-name')?.value.trim();
     const email = document.getElementById('cf-email')?.value.trim();
     const msg   = document.getElementById('cf-msg')?.value.trim();
-    if (!name || !email || !msg) { alert('Попълни всички полета'); return; }
+    if (!name || !email || !msg) { alert('Please fill in all fields'); return; }
     document.getElementById('cf-form-inner').style.display = 'none';
     document.getElementById('cf-succ').style.display = 'block';
   }
@@ -498,43 +498,43 @@ const examples = [
     const widgets = [
       /* 01 */ `<div class="wc wc-01">
       <div class="wc-header">
-        <div class="wc-badge">Имоти · Банки</div>
-        <div class="wc-title">Ипотечен калкулатор</div>
+        <div class="wc-badge">Property · Banks</div>
+        <div class="wc-title">Mortgage Calculator</div>
       </div>
       <div class="wc-body">
-        <span class="wc-lbl">Цена на имота (лв.)</span>
+        <span class="wc-lbl">Property price (€)</span>
         <input class="wc-inp" type="number" id="mp" value="200000" oninput="calcM()"/>
-        <span class="wc-lbl">Самоучастие: <span id="mslider-lbl">20% = 40 000 лв.</span></span>
+        <span class="wc-lbl">Down payment: <span id="mslider-lbl">20% = €40,000</span></span>
         <input type="range" id="mslider" min="10" max="50" value="20" oninput="calcM()" style="width:100%;accent-color:#4a6fa5;margin:4px 0"/>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
-          <div><span class="wc-lbl">Лихва (%)</span><input class="wc-inp" type="number" id="mr" value="3.5" step="0.1" oninput="calcM()"/></div>
-          <div><span class="wc-lbl">Срок (год.)</span><input class="wc-inp" type="number" id="my" value="25" oninput="calcM()"/></div>
+          <div><span class="wc-lbl">Rate (%)</span><input class="wc-inp" type="number" id="mr" value="3.5" step="0.1" oninput="calcM()"/></div>
+          <div><span class="wc-lbl">Term (yrs)</span><input class="wc-inp" type="number" id="my" value="25" oninput="calcM()"/></div>
         </div>
         <div class="wc-result">
-          <div class="wc-rval" id="mres">732 лв.</div>
-          <div class="wc-rlbl">месечна вноска</div>
+          <div class="wc-rval" id="mres">€732</div>
+          <div class="wc-rlbl">monthly payment</div>
         </div>
         <div class="m-stats">
-          <div class="m-stat"><div class="m-sv" id="mloаn">160 000 лв.</div><div class="m-sl">Главница</div></div>
-          <div class="m-stat"><div class="m-sv" id="mtot">219 600 лв.</div><div class="m-sl">Общо платено</div></div>
-          <div class="m-stat"><div class="m-sv" id="mint">59 600 лв.</div><div class="m-sl">Лихва</div></div>
+          <div class="m-stat"><div class="m-sv" id="mloan">€160,000</div><div class="m-sl">Principal</div></div>
+          <div class="m-stat"><div class="m-sv" id="mtot">€219,600</div><div class="m-sl">Total paid</div></div>
+          <div class="m-stat"><div class="m-sv" id="mint">€59,600</div><div class="m-sl">Interest</div></div>
           <div class="m-stat"><div class="m-sv" id="mltv">80%</div><div class="m-sl">LTV</div></div>
         </div>
       </div>
     </div>`,
       /* 02 */ `<div class="wc wc-02">
       <div class="wc-header">
-        <div class="wc-title">Резервационна система</div>
-        <div class="wc-badge">Онлайн</div>
+        <div class="wc-title">Booking System</div>
+        <div class="wc-badge">Online</div>
       </div>
       <div class="wc-body">
-        <span class="wc-lbl">Услуга</span>
+        <span class="wc-lbl">Service</span>
         <select class="wc-inp" id="bk-svc" style="cursor:pointer">
-          <option>Консултация (30 мин.)</option>
-          <option>Уебсайт среща (60 мин.)</option>
-          <option>Демо среща (20 мин.)</option>
+          <option>Consultation (30 min)</option>
+          <option>Website meeting (60 min)</option>
+          <option>Demo call (20 min)</option>
         </select>
-        <span class="wc-lbl">Избери дата</span>
+        <span class="wc-lbl">Select date</span>
         <div class="bk-week-nav">
           <button class="bk-nav-btn" onclick="bkPrevWeek()">&#8249;</button>
           <div class="bk-week-lbl" id="bk-week-lbl"></div>
@@ -542,13 +542,13 @@ const examples = [
         </div>
         <div class="bk-cal" id="bk-cal-grid"></div>
         <div id="bk-tw" style="display:none">
-          <span class="wc-lbl">Свободни часове</span>
+          <span class="wc-lbl">Available slots</span>
           <div class="bk-times" id="bk-slots"></div>
         </div>
         <div id="bk-cw" style="display:none">
-          <span class="wc-lbl">Вашето ime</span>
-          <input class="wc-inp" type="text" id="bk-name" placeholder="Иван Иванов" style="margin-bottom:8px"/>
-          <button class="bk-btn" onclick="confirmBk()">Потвърди час →</button>
+          <span class="wc-lbl">Your name</span>
+          <input class="wc-inp" type="text" id="bk-name" placeholder="John Smith" style="margin-bottom:8px"/>
+          <button class="bk-btn" onclick="confirmBk()">Confirm booking →</button>
         </div>
         <div id="bk-succ"></div>
       </div>
@@ -558,105 +558,105 @@ const examples = [
         <div class="chat-av">🤖</div>
         <div>
           <div class="chat-nm">buildify AI</div>
-          <div class="chat-st"><span class="chat-dot"></span> Онлайн сега</div>
+          <div class="chat-st"><span class="chat-dot"></span> Online now</div>
         </div>
       </div>
       <div class="chat-msgs" id="chat-msgs">
-        <div class="msg-ai">Здравейте! Мога да помогна с уебсайтове, плъгини и AI ботове. Питайте!</div>
+        <div class="msg-ai">Hello! I can help with websites, plugins, and AI chatbots. Ask away!</div>
       </div>
       <div class="chat-quick">
-        <button class="chat-qb" onclick="document.getElementById('chat-inp').value='Цени?';sendChatDemo()">Цени?</button>
-        <button class="chat-qb" onclick="document.getElementById('chat-inp').value='AI бот за мен?';sendChatDemo()">AI бот?</button>
-        <button class="chat-qb" onclick="document.getElementById('chat-inp').value='Колко отнема?';sendChatDemo()">Колко отнема?</button>
-        <button class="chat-qb" onclick="document.getElementById('chat-inp').value='Работите в Бургас?';sendChatDemo()">Бургас?</button>
+        <button class="chat-qb" onclick="document.getElementById('chat-inp').value='Pricing?';sendChatDemo()">Pricing?</button>
+        <button class="chat-qb" onclick="document.getElementById('chat-inp').value='AI bot for me?';sendChatDemo()">AI bot?</button>
+        <button class="chat-qb" onclick="document.getElementById('chat-inp').value='How long does it take?';sendChatDemo()">Timeline?</button>
+        <button class="chat-qb" onclick="document.getElementById('chat-inp').value='Do you work remotely?';sendChatDemo()">Remote?</button>
       </div>
       <div class="chat-row">
-        <input type="text" id="chat-inp" placeholder="Напишете съобщение..." onkeydown="if(event.key==='Enter')sendChatDemo()"/>
+        <input type="text" id="chat-inp" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendChatDemo()"/>
         <button onclick="sendChatDemo()">➤</button>
       </div>
     </div>`,
       /* 04 */ `<div class="wc wc-04">
       <div class="wc-header">
-        <div class="wc-badge">Здраве · Фитнес</div>
-        <div class="wc-title">BMI Калкулатор</div>
+        <div class="wc-badge">Health · Fitness</div>
+        <div class="wc-title">BMI Calculator</div>
       </div>
       <div class="wc-body">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-          <div><span class="wc-lbl">Ръст (см)</span><input class="wc-inp" type="number" id="bmi-h" value="175" oninput="calcBMI()"/></div>
-          <div><span class="wc-lbl">Тегло (кг)</span><input class="wc-inp" type="number" id="bmi-w" value="75" oninput="calcBMI()"/></div>
+          <div><span class="wc-lbl">Height (cm)</span><input class="wc-inp" type="number" id="bmi-h" value="175" oninput="calcBMI()"/></div>
+          <div><span class="wc-lbl">Weight (kg)</span><input class="wc-inp" type="number" id="bmi-w" value="75" oninput="calcBMI()"/></div>
         </div>
         <div class="wc-result" id="bmi-result" style="background:#c47a5222">
           <div class="wc-rval" id="bmi-rval-c" style="color:#c47a52;font-size:30px"><span id="bmi-val">24.5</span></div>
-          <div class="wc-rlbl" style="color:#b07a5a" id="bmi-cat">Нормално тегло</div>
+          <div class="wc-rlbl" style="color:#b07a5a" id="bmi-cat">Normal weight</div>
         </div>
         <div class="bmi-track"><div class="bmi-fill" id="bmi-fill"></div></div>
-        <div class="bmi-marks"><span>Слабо</span><span>Нормално</span><span>Наднормено</span></div>
-        <div class="bmi-ideal" id="bmi-ideal">Идеално тегло: 62-80 кг</div>
-        <div class="bmi-advice" id="bmi-advice">Отлично! Поддържай здравословен начин на живот.</div>
+        <div class="bmi-marks"><span>Under</span><span>Normal</span><span>Over</span></div>
+        <div class="bmi-ideal" id="bmi-ideal">Ideal weight: 62–80 kg</div>
+        <div class="bmi-advice" id="bmi-advice">Great! Keep up the healthy lifestyle.</div>
       </div>
     </div>`,
       /* 05 */ `<div class="wc wc-05">
       <div class="wc-header">
-        <div class="wc-title">Комунален калкулатор</div>
-        <div class="wc-badge">Ток · Вода · Гориво</div>
+        <div class="wc-title">Utility Calculator</div>
+        <div class="wc-badge">Electricity · Water · Fuel</div>
       </div>
       <div class="wc-body">
-        <span class="wc-lbl">Тип разход</span>
-        <select id="ut-type" onchange="calcUtil();document.getElementById('ut-qty-lbl').textContent=this.value==='elec'?'Дневен разход (kWh)':this.value==='water'?'Месечен разход (m3)':'Разход (л/100км)';document.getElementById('ut-fuel').style.display=this.value==='fuel'?'grid':'none'">
-          <option value="elec">Електричество</option>
-          <option value="water">Вода</option>
-          <option value="fuel">Гориво</option>
+        <span class="wc-lbl">Type</span>
+        <select id="ut-type" onchange="calcUtil();document.getElementById('ut-qty-lbl').textContent=this.value==='elec'?'Daily usage (kWh)':this.value==='water'?'Monthly usage (m³)':'Consumption (L/100km)';document.getElementById('ut-fuel').style.display=this.value==='fuel'?'grid':'none'">
+          <option value="elec">Electricity</option>
+          <option value="water">Water</option>
+          <option value="fuel">Fuel</option>
         </select>
-        <span class="wc-lbl" id="ut-qty-lbl">Дневен разход (kWh)</span>
+        <span class="wc-lbl" id="ut-qty-lbl">Daily usage (kWh)</span>
         <input id="ut-qty" type="number" value="10" step="0.1" oninput="calcUtil()"/>
         <div id="ut-fuel" class="ut-fuel">
-          <div><span class="wc-lbl">Цена/л (лв.)</span><input id="ut-price" type="number" value="2.80" step="0.01" oninput="calcUtil()"/></div>
-          <div><span class="wc-lbl">Километри</span><input id="ut-km" type="number" value="1000" oninput="calcUtil()"/></div>
+          <div><span class="wc-lbl">Price/L (€)</span><input id="ut-price" type="number" value="1.80" step="0.01" oninput="calcUtil()"/></div>
+          <div><span class="wc-lbl">Kilometres</span><input id="ut-km" type="number" value="1000" oninput="calcUtil()"/></div>
         </div>
         <div class="wc-result">
-          <div class="wc-rval" id="ut-res">105.00 лв.</div>
-          <div class="wc-rlbl" id="ut-lbl">месечна сметка</div>
+          <div class="wc-rval" id="ut-res">€84.00</div>
+          <div class="wc-rlbl" id="ut-lbl">monthly bill</div>
         </div>
-        <div class="ut-tip" id="ut-tip">10 kWh/ден x 0.35 лв. = 3.50 лв./ден</div>
+        <div class="ut-tip" id="ut-tip">10 kWh/day x €0.28 = €2.80/day</div>
       </div>
     </div>`,
       /* 06 */ `<div class="wc wc-06">
       <div class="wc-header">
-        <div class="wc-badge">Безплатна консултация</div>
-        <div class="wc-title">Пишете ни</div>
+        <div class="wc-badge">Free consultation</div>
+        <div class="wc-title">Get in touch</div>
       </div>
       <div class="wc-body">
         <div id="cf-form-inner">
-          <span class="wc-lbl">Вашето ime</span>
-          <input class="wc-inp" type="text" id="cf-name" placeholder="Иван Иванов"/>
-          <span class="wc-lbl">Имейл</span>
-          <input class="wc-inp" type="email" id="cf-email" placeholder="ivan@firma.bg"/>
-          <span class="wc-lbl">Интересувам се от</span>
+          <span class="wc-lbl">Your name</span>
+          <input class="wc-inp" type="text" id="cf-name" placeholder="John Smith"/>
+          <span class="wc-lbl">Email</span>
+          <input class="wc-inp" type="email" id="cf-email" placeholder="john@company.com"/>
+          <span class="wc-lbl">Interested in</span>
           <select class="wc-inp" id="cf-service" style="cursor:pointer">
-            <option>Уебсайт</option><option>Плъгин</option><option>AI бот</option><option>Не знам още</option>
+            <option>Website</option><option>Plugin</option><option>AI chatbot</option><option>Not sure yet</option>
           </select>
-          <span class="wc-lbl">Съобщение</span>
-          <textarea class="wc-inp" id="cf-msg" rows="3" placeholder="Разкажи накратко..."></textarea>
-          <button class="wc-btn" onclick="submitForm()">Изпрати →</button>
+          <span class="wc-lbl">Message</span>
+          <textarea class="wc-inp" id="cf-msg" rows="3" placeholder="Briefly describe what you need..."></textarea>
+          <button class="wc-btn" onclick="submitForm()">Send →</button>
         </div>
         <div id="cf-succ" style="display:none">
           <div class="cf-success">
-            <div class="cf-ok-title">Съобщението е изпратено!</div>
-            <div class="cf-ok-sub">Ще се свържем до 48 часа.</div>
+            <div class="cf-ok-title">Message sent!</div>
+            <div class="cf-ok-sub">We'll be in touch within 48 hours.</div>
           </div>
-          <button class="cf-reset" onclick="resetForm()">Ново съобщение</button>
+          <button class="cf-reset" onclick="resetForm()">New message</button>
         </div>
       </div>
     </div>`,
     ];
 
     const meta = [
-      { num:'01', name:'Ипотечен калкулатор', desc:'Клиентът вижда месечната вноска преди да ви потърси — идва информиран и готов за разговор.', tags:['Имоти','Банки','Строители'], price:'от 150€', for:'Агенции за имоти · банки · строителни компании' },
-      { num:'02', name:'Резервационна система', desc:'Записвания онлайн 24/7 — без телефонни обаждания, без пропуснати часове.', tags:['Лекари','Ресторанти','Услуги'], price:'от 300€', for:'Лекарски кабинети · ресторанти · салони за красота · всякакви услуги' },
-      { num:'03', name:'AI чатбот', desc:'Отговаря вместо вас — по всяко време, с вашия тон и вашите отговори.', tags:['Всеки бизнес','24/7'], price:'от 200€', for:'Всеки бизнес с повтарящи се въпроси от клиенти' },
-      { num:'04', name:'BMI калкулатор', desc:'Персонален резултат за всеки посетител — ангажира и насочва към следваща стъпка.', tags:['Фитнес','Здраве','Хранене'], price:'от 150€', for:'Фитнес зали · диетолози · спортни клубове · аптеки' },
-      { num:'05', name:'Комунален калкулатор', desc:'Помага на клиента да планира разходите — доверие от първата секунда.', tags:['Енергия','Имоти','Комунални'], price:'от 150€', for:'Агенции за имоти · комунални фирми · строители' },
-      { num:'06', name:'Контактна форма', desc:'Структурирано запитване с точно нужното — по-малко имейли напред-назад.', tags:['Всеки бизнес','Лийдове'], price:'от 150€', for:'Всеки бизнес — включена безплатно с всеки уебсайт от buildify' },
+      { num:'01', name:'Mortgage Calculator', desc:'The client sees the monthly payment before contacting you — they arrive informed and ready to talk.', tags:['Property','Banks','Developers'], price:'from €150', for:'Estate agents · banks · property developers' },
+      { num:'02', name:'Booking System', desc:'Online bookings 24/7 — no phone calls, no missed appointments.', tags:['Doctors','Restaurants','Services'], price:'from €300', for:'Medical practices · restaurants · beauty salons · any service business' },
+      { num:'03', name:'AI Chatbot', desc:'Answers on your behalf — any time, in your tone, with your answers.', tags:['Any business','24/7'], price:'from €200', for:'Any business with repetitive client questions' },
+      { num:'04', name:'BMI Calculator', desc:'A personal result for every visitor — engages and guides them to the next step.', tags:['Fitness','Health','Nutrition'], price:'from €150', for:'Gyms · dietitians · sports clubs · pharmacies' },
+      { num:'05', name:'Utility Calculator', desc:'Helps the client plan their costs — trust from the very first second.', tags:['Energy','Property','Utilities'], price:'from €150', for:'Estate agents · utility companies · property developers' },
+      { num:'06', name:'Contact Form', desc:'A structured enquiry with exactly what you need — fewer back-and-forth emails.', tags:['Any business','Leads'], price:'from €150', for:'Any business — included free with every buildify website' },
     ];
 
     const tabNav = meta.map((m,i) =>
@@ -672,10 +672,10 @@ const examples = [
           <span class="tp-num">${m.num}</span>
           <div class="tp-name">${m.name}</div>
           <div class="tp-desc">${m.desc}</div>
-          <div class="tp-for">Подходящо за: ${m.for}</div>
+          <div class="tp-for">Suitable for: ${m.for}</div>
           <div class="tp-tags">${tags}</div>
-          <div class="tp-price">${m.price}<span class="tp-price-note">еднократно · без абонамент</span></div>
-          <a href="/contact" class="tp-cta">Поискай оферта →</a>
+          <div class="tp-price">${m.price}<span class="tp-price-note">one-time · no subscription</span></div>
+          <a href="/contact" class="tp-cta">Request a quote →</a>
         </div>
       </div>`;
     }).join('');
@@ -750,13 +750,13 @@ const examples = [
     <!-- Pricing -->
   <section class="bg-ink border-b-2 border-ink">
     <div class="border-b-2 border-yellow/20 px-8 py-5">
-      <span class="font-mono text-xs uppercase tracking-widest text-white/30 font-bold">03 · Цена</span>
+      <span class="font-mono text-xs uppercase tracking-widest text-white/30 font-bold">03 · Pricing</span>
     </div>
     <div class="grid md:grid-cols-3 divide-y-2 md:divide-y-0 md:divide-x-2 divide-white/10">
       {[
-        { range: "от 150€",  label: "Прост плъгин", examples: "Калкулатор · форма · ограничение на достъп" },
-        { range: "от 300€",  label: "Среден плъгин", examples: "Резервационна система · API интеграция · чатбот" },
-        { range: "от 750€",  label: "Комплексен плъгин", examples: "Admin табло · сложна бизнес логика · многостъпков процес" },
+        { range: "from €150", label: "Simple plugin",  examples: "Calculator · form · access restriction" },
+        { range: "from €300", label: "Medium plugin",  examples: "Booking system · API integration · chatbot" },
+        { range: "from €750", label: "Complex plugin", examples: "Admin dashboard · complex business logic · multi-step process" },
       ].map(tier => (
         <div class="p-8">
           <div class="font-mono font-bold text-yellow text-3xl mb-1">{tier.range}</div>
@@ -767,9 +767,9 @@ const examples = [
     </div>
     <div class="border-t-2 border-white/10 px-8 py-8 flex flex-col md:flex-row md:items-center gap-4">
       <a href="/contact" class="inline-flex items-center gap-3 bg-yellow text-ink font-bold text-sm px-8 py-4 uppercase tracking-wide hover:bg-yellow-dark transition-colors">
-        Опиши нуждата — оценяваме безплатно →
+        Describe your need — we quote for free →
       </a>
-      <span class="text-white/30 text-xs font-mono">Еднократно плащане · без абонамент · QA тест включен</span>
+      <span class="text-white/30 text-xs font-mono">One-time payment · no subscription · QA testing included</span>
     </div>
   </section>
 </BaseLayout>

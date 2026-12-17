@@ -1,0 +1,305 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const dollar = '$';
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Playwright API Testing with GitLab CI/CD — Complete 2026 Setup Guide",
+  "author": { "@type": "Organization", "name": "buildify.bg", "url": "https://buildify.bg" },
+  "publisher": { "@type": "Organization", "name": "buildify.bg", "url": "https://buildify.bg" },
+  "datePublished": "2026-04-16",
+  "dateModified": "2026-04-16",
+  "description": "Step-by-step guide to API testing with Playwright and GitLab CI/CD. Includes real code examples for request setup, auth handling, environment configuration, and pipeline integration.",
+  "keywords": "playwright api testing, playwright gitlab ci, playwright rest api, playwright ci/cd pipeline, playwright api test example"
+};
+---
+
+<BaseLayout
+  title="Playwright API Testing + GitLab CI/CD: What the Setup Actually Looks Like | buildify.bg"
+  description="What a real Playwright + GitLab CI/CD engagement includes — auth, config, pipeline. See exactly what you get when you hire a QA automation freelancer for this."
+  schema={schema}
+>
+
+<article>
+
+  <!-- HEADER -->
+  <div class="bg-ink text-white px-8 md:px-16 py-16 border-b-2 border-ink">
+    <div class="max-w-3xl">
+      <div class="flex items-center gap-4 mb-8">
+        <span class="font-mono text-xs font-bold uppercase tracking-widest text-yellow border border-yellow/30 px-3 py-1">QA & Automation</span>
+        <span class="font-mono text-xs text-white/45">Apr 2026</span>
+        <span class="font-mono text-xs text-white/45">8 min read</span><span id="view-count" class="font-mono text-xs text-white/45"></span>
+      </div>
+      <h1 class="font-bold text-white leading-[1.05] tracking-tightest mb-6" style="font-size:clamp(2rem,5vw,3.5rem)">
+        Playwright API Testing<br/>
+        <mark class="bg-yellow text-ink px-2 not-italic">+ GitLab CI/CD</mark><br/>
+        — complete 2026 guide
+      </h1>
+      <p class="text-white/45 text-lg leading-relaxed max-w-2xl">
+        Playwright isn't just for browser testing. Its built-in API testing capabilities are fast, reliable, and integrate cleanly with GitLab pipelines. Here's the full setup.
+      </p>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="bg-cream">
+    <div class="max-w-3xl mx-auto px-8 md:px-10">
+
+      <!-- 01 -->
+      <div class="border-b-2 border-ink py-10">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-xs font-bold bg-ink text-yellow px-3 py-1.5">01</span>
+          <span class="font-bold text-sm uppercase tracking-widest text-ink">Why Playwright for API testing</span>
+        </div>
+        <p class="text-ink/80 text-base leading-relaxed mb-5">
+          Most teams discover Playwright as an E2E testing tool and only later realize it has a first-class API testing module. The advantage: you write both UI and API tests in the same codebase, same runner, same CI pipeline. One tool, one report.
+        </p>
+        <p class="text-ink/80 text-base leading-relaxed mb-5">
+          Playwright's <code class="bg-ink/10 px-1.5 py-0.5 font-mono text-sm">request</code> fixture gives you a dedicated API context that handles cookies, headers, and auth separately from the browser. This means your API tests run without launching a browser at all — they're as fast as any HTTP client.
+        </p>
+        <div class="grid md:grid-cols-3 gap-3 mt-6">
+          {[
+            { pro: "Same runner as E2E", desc: "One npx playwright test command runs everything" },
+            { pro: "Built-in assertions", desc: "expect(response).toBeOK() and full JSON body matching" },
+            { pro: "Parallel execution", desc: "Tests run in parallel by default — fast CI runs" },
+          ].map(item => (
+            <div class="bg-white border-2 border-ink p-4">
+              <div class="font-bold text-sm text-ink mb-1">{item.pro}</div>
+              <div class="text-xs text-muted leading-relaxed">{item.desc}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- 02 -->
+      <div class="border-b-2 border-ink py-10">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-xs font-bold bg-ink text-yellow px-3 py-1.5">02</span>
+          <span class="font-bold text-sm uppercase tracking-widest text-ink">Project setup</span>
+        </div>
+        <p class="text-ink/80 text-base leading-relaxed mb-5">
+          Start with a fresh Playwright installation or add API tests to an existing project.
+        </p>
+
+        <div class="bg-ink border-2 border-ink p-5 my-4 font-mono text-xs">
+          <div class="text-white/40 mb-3 uppercase tracking-widest"># Install Playwright</div>
+          <div class="text-white/80">npm init playwright@latest</div>
+          <div class="text-white/40 mt-4 mb-3 uppercase tracking-widest"># Or add to existing project</div>
+          <div class="text-white/80">npm install -D @playwright/test</div>
+        </div>
+
+        <p class="text-ink/80 text-base leading-relaxed mb-4 mt-6">
+          Configure <code class="bg-ink/10 px-1.5 py-0.5 font-mono text-sm">playwright.config.ts</code> for API-only testing:
+        </p>
+
+        <div class="bg-ink border-2 border-ink p-5 my-4 font-mono text-xs">
+          <div class="text-white/40 mb-3 uppercase tracking-widest">playwright.config.ts</div>
+          <div class="space-y-1 text-white/80">
+            <div><span class="text-yellow">import</span> {"{"} defineConfig {"}"} <span class="text-yellow">from</span> '@playwright/test';</div>
+            <div>&nbsp;</div>
+            <div><span class="text-yellow">export default</span> defineConfig({"{"}</div>
+            <div>&nbsp;&nbsp;testDir: <span class="text-yellow">'./tests/api'</span>,</div>
+            <div>&nbsp;&nbsp;timeout: <span class="text-yellow">30_000</span>,</div>
+            <div>&nbsp;&nbsp;reporter: [<span class="text-yellow">'html'</span>, [<span class="text-yellow">'junit'</span>, {"{"} outputFile: <span class="text-yellow">'results/junit.xml'</span> {"}"}]],</div>
+            <div>&nbsp;&nbsp;use: {"{"}</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;baseURL: process.env.<span class="text-yellow">API_BASE_URL</span> || <span class="text-yellow">'http://localhost:8080'</span>,</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;extraHTTPHeaders: {"{"}</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-yellow">'Accept'</span>: <span class="text-yellow">'application/json'</span>,</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-yellow">'Content-Type'</span>: <span class="text-yellow">'application/json'</span>,</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;{"}"},</div>
+            <div>&nbsp;&nbsp;{"}"},</div>
+            <div>{"}"});</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 03 -->
+      <div class="border-b-2 border-ink py-10">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-xs font-bold bg-ink text-yellow px-3 py-1.5">03</span>
+          <span class="font-bold text-sm uppercase tracking-widest text-ink">Writing API tests — real examples</span>
+        </div>
+        <p class="text-ink/80 text-base leading-relaxed mb-5">
+          A complete example covering authentication, token reuse, and response validation:
+        </p>
+
+        <div class="bg-ink border-2 border-ink p-5 my-4 font-mono text-xs">
+          <div class="text-white/40 mb-3 uppercase tracking-widest">tests/api/auth.spec.ts</div>
+          <div class="space-y-1 text-white/80">
+            <div><span class="text-yellow">import</span> {"{"} test, expect {"}"} <span class="text-yellow">from</span> '@playwright/test';</div>
+            <div>&nbsp;</div>
+            <div><span class="text-yellow">let</span> authToken: string;</div>
+            <div>&nbsp;</div>
+            <div>test.<span class="text-yellow">describe</span>(<span class="text-yellow">'Authentication'</span>, () =&gt; {"{"}</div>
+            <div>&nbsp;</div>
+            <div>&nbsp;&nbsp;test(<span class="text-yellow">'POST /auth/login — valid credentials'</span>, <span class="text-yellow">async</span> ({"{"} request {"}"}) =&gt; {"{"}</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-yellow">const</span> response = <span class="text-yellow">await</span> request.post(<span class="text-yellow">'/auth/login'</span>, {"{"}</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;data: {"{"}</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;email: process.env.<span class="text-yellow">TEST_USER_EMAIL</span>,</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;password: process.env.<span class="text-yellow">TEST_USER_PASSWORD</span>,</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{"}"}</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;{"}"});</div>
+            <div>&nbsp;</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;expect(response).<span class="text-yellow">toBeOK</span>();</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-yellow">const</span> body = <span class="text-yellow">await</span> response.<span class="text-yellow">json</span>();</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;expect(body).<span class="text-yellow">toHaveProperty</span>(<span class="text-yellow">'token'</span>);</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;authToken = body.token;</div>
+            <div>&nbsp;&nbsp;{"}"});</div>
+            <div>&nbsp;</div>
+            <div>&nbsp;&nbsp;test(<span class="text-yellow">'POST /auth/login — wrong password returns 401'</span>, <span class="text-yellow">async</span> ({"{"} request {"}"}) =&gt; {"{"}</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-yellow">const</span> response = <span class="text-yellow">await</span> request.post(<span class="text-yellow">'/auth/login'</span>, {"{"}</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;data: {"{"} email: <span class="text-yellow">'test@example.com'</span>, password: <span class="text-yellow">'wrong'</span> {"}"}</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;{"}"});</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;expect(response.<span class="text-yellow">status</span>()).<span class="text-yellow">toBe</span>(401);</div>
+            <div>&nbsp;&nbsp;{"}"});</div>
+            <div>{"}"});</div>
+          </div>
+        </div>
+
+        <p class="text-ink/80 text-base leading-relaxed mt-6 mb-4">
+          For authenticated requests, use a global setup file to obtain a token once and reuse it across all tests:
+        </p>
+
+        <div class="bg-ink border-2 border-ink p-5 my-4 font-mono text-xs">
+          <div class="text-white/40 mb-3 uppercase tracking-widest">tests/api/global-setup.ts</div>
+          <div class="space-y-1 text-white/80">
+            <div><span class="text-yellow">import</span> {"{"} request {"}"} <span class="text-yellow">from</span> '@playwright/test';</div>
+            <div><span class="text-yellow">import</span> fs <span class="text-yellow">from</span> 'fs';</div>
+            <div>&nbsp;</div>
+            <div><span class="text-yellow">export default async function</span> globalSetup() {"{"}</div>
+            <div>&nbsp;&nbsp;<span class="text-yellow">const</span> ctx = <span class="text-yellow">await</span> request.<span class="text-yellow">newContext</span>({"{"} baseURL: process.env.<span class="text-yellow">API_BASE_URL</span> {"}"});</div>
+            <div>&nbsp;&nbsp;<span class="text-yellow">const</span> res = <span class="text-yellow">await</span> ctx.post(<span class="text-yellow">'/auth/login'</span>, {"{"}</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;data: {"{"} email: process.env.<span class="text-yellow">TEST_USER_EMAIL</span>, password: process.env.<span class="text-yellow">TEST_USER_PASSWORD</span> {"}"}</div>
+            <div>&nbsp;&nbsp;{"}"});</div>
+            <div>&nbsp;&nbsp;<span class="text-yellow">const</span> {"{"} token {"}"} = <span class="text-yellow">await</span> res.<span class="text-yellow">json</span>();</div>
+            <div>&nbsp;&nbsp;fs.<span class="text-yellow">writeFileSync</span>(<span class="text-yellow">'auth.json'</span>, JSON.<span class="text-yellow">stringify</span>({"{"} token {"}"}));</div>
+            <div>{"}"}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 04 -->
+      <div class="border-b-2 border-ink py-10">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-xs font-bold bg-ink text-yellow px-3 py-1.5">04</span>
+          <span class="font-bold text-sm uppercase tracking-widest text-ink">GitLab CI/CD pipeline configuration</span>
+        </div>
+        <p class="text-ink/80 text-base leading-relaxed mb-5">
+          A complete <code class="bg-ink/10 px-1.5 py-0.5 font-mono text-sm">.gitlab-ci.yml</code> configuration that runs API tests on every merge request and stores results as artifacts:
+        </p>
+
+        <div class="bg-ink border-2 border-ink p-5 my-4 font-mono text-xs">
+          <div class="text-white/40 mb-3 uppercase tracking-widest">.gitlab-ci.yml</div>
+          <div class="space-y-1 text-white/80">
+            <div><span class="text-yellow">stages:</span></div>
+            <div>&nbsp;&nbsp;- test</div>
+            <div>&nbsp;</div>
+            <div><span class="text-yellow">api-tests:</span></div>
+            <div>&nbsp;&nbsp;<span class="text-yellow">stage:</span> test</div>
+            <div>&nbsp;&nbsp;<span class="text-yellow">image:</span> mcr.microsoft.com/playwright:v1.44.0-jammy</div>
+            <div>&nbsp;&nbsp;<span class="text-yellow">variables:</span></div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-yellow">API_BASE_URL:</span> {dollar}{"{"}API_BASE_URL{"}"}</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-yellow">TEST_USER_EMAIL:</span> {dollar}{"{"}TEST_USER_EMAIL{"}"}</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-yellow">TEST_USER_PASSWORD:</span> {dollar}{"{"}TEST_USER_PASSWORD{"}"}</div>
+            <div>&nbsp;&nbsp;<span class="text-yellow">script:</span></div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;- npm ci</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;- npx playwright test tests/api --reporter=junit,html</div>
+            <div>&nbsp;&nbsp;<span class="text-yellow">artifacts:</span></div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-yellow">when:</span> always</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-yellow">reports:</span></div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-yellow">junit:</span> results/junit.xml</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-yellow">paths:</span></div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- playwright-report/</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-yellow">expire_in:</span> 7 days</div>
+            <div>&nbsp;&nbsp;<span class="text-yellow">rules:</span></div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;- <span class="text-yellow">if:</span> ${"$"}CI_MERGE_REQUEST_ID</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;- <span class="text-yellow">if:</span> ${"$"}CI_COMMIT_BRANCH == "main"</div>
+          </div>
+        </div>
+
+        <div class="space-y-3 mt-6">
+          {[
+            { point: "Use the official Playwright Docker image", desc: "It includes all browser dependencies. No need to install them manually in the pipeline." },
+            { point: "Store credentials as GitLab CI variables", desc: "Never hardcode test credentials. Use GitLab's protected variables for staging/production environments." },
+            { point: "artifacts: when: always", desc: "This ensures test reports are saved even when tests fail — critical for debugging CI failures." },
+          ].map((item, i) => (
+            <div class={`flex gap-3 items-start px-5 py-4 border-2 border-ink ${i % 2 === 0 ? 'bg-white' : 'bg-cream'}`}>
+              <span class="font-mono text-xs text-ink/40 shrink-0 mt-0.5">→</span>
+              <div>
+                <div class="font-bold text-sm text-ink mb-0.5">{item.point}</div>
+                <div class="text-xs text-muted leading-relaxed">{item.desc}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- 05 -->
+      <div class="border-b-2 border-ink py-10">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-xs font-bold bg-ink text-yellow px-3 py-1.5">05</span>
+          <span class="font-bold text-sm uppercase tracking-widest text-ink">Environment handling — staging vs production</span>
+        </div>
+        <p class="text-ink/80 text-base leading-relaxed mb-5">
+          The same test suite should run against multiple environments. Use a <code class="bg-ink/10 px-1.5 py-0.5 font-mono text-sm">.env</code> file locally and GitLab CI variables in the pipeline.
+        </p>
+        <div class="bg-ink border-2 border-ink p-5 my-4 font-mono text-xs">
+          <div class="text-white/40 mb-3 uppercase tracking-widest">.env.staging</div>
+          <div class="space-y-1 text-white/80">
+            <div>API_BASE_URL=https://staging-api.yourapp.com</div>
+            <div>TEST_USER_EMAIL=qa-bot@yourapp.com</div>
+            <div>TEST_USER_PASSWORD={"<"}from GitLab CI variable{">"}</div>
+          </div>
+        </div>
+        <p class="text-muted text-sm leading-relaxed mt-4">
+          Create a dedicated test user for each environment. Never run tests against real user accounts — test data should be isolated and reproducible.
+        </p>
+      </div>
+
+      <!-- RELATED -->
+      <div class="border-b-2 border-ink py-10">
+        <div class="font-mono text-xs font-bold uppercase tracking-widest text-muted mb-5">Related reading</div>
+        <div class="space-y-2">
+          {[
+            { href: "/blog/api-test-automation-without-qa-engineer",           label: "API Test Automation for Teams Without a Dedicated QA Engineer" },
+            { href: "/blog/when-does-your-startup-need-qa-automation",         label: "When Does Your Startup Need QA Automation? A Checklist for CTOs" },
+            { href: "/blog/qa-automation-saas-startup-minimum",                label: "QA Automation for SaaS Startups: The Minimum You Actually Need" },
+          ].map(link => (
+            <a href={link.href} class="flex items-center justify-between group border-2 border-ink p-4 bg-white hover:bg-ink transition-colors">
+              <span class="text-sm font-semibold text-ink group-hover:text-yellow transition-colors">{link.label}</span>
+              <span class="text-ink group-hover:text-yellow transition-colors shrink-0 ml-4">→</span>
+            </a>
+          ))}
+        </div>
+        <div class="mt-4">
+          <a href="/api-automation" class="inline-flex items-center gap-2 bg-ink text-yellow font-mono text-xs font-bold uppercase tracking-widest px-4 py-2 hover:bg-ink/80 transition-colors">
+            See QA automation services →
+          </a>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="py-10">
+        <div class="bg-ink p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div>
+            <div class="font-mono text-xs text-yellow uppercase tracking-widest mb-2">buildify.bg / QA & API Automation</div>
+            <div class="font-bold text-white text-xl tracking-tight">Need a complete Playwright test suite built?</div>
+            <p class="text-white/40 text-sm mt-1">We set up API and E2E test automation from scratch — Playwright, GitLab CI, full documentation. From €350.</p>
+          </div>
+          <div class="flex gap-3 flex-wrap shrink-0">
+            <a href="/api-automation" class="bg-yellow text-ink font-bold text-sm px-6 py-3 uppercase tracking-wide hover:bg-yellow-dark transition-colors whitespace-nowrap">
+              See the service →
+            </a>
+            <a href="/contact" class="border border-white/20 text-white/60 font-semibold text-sm px-6 py-3 uppercase tracking-wide hover:border-yellow hover:text-yellow transition-colors whitespace-nowrap">
+              Get a quote →
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</article>
+</BaseLayout>

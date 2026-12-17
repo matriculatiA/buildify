@@ -1,0 +1,394 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icons.astro';
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "API Automation Testing",
+    "provider": { "@type": "Organization", "name": "buildify.bg", "url": "https://buildify.bg" },
+    "description": "API test automation from a freelancer with 7+ years of experience. Playwright, RestAssured, Cucumber, Postman/Newman — test suites built in 2–5 days. CI/CD integration included.",
+    "areaServed": "Europe",
+    "offers": [
+      { "@type": "Offer", "name": "Hourly",  "price": "30",  "priceCurrency": "EUR", "description": "Flexible hourly engagement — audit, consultation or ongoing maintenance" },
+      { "@type": "Offer", "name": "Project", "price": "200", "priceCurrency": "EUR", "description": "Fixed price for API test suite build + CI/CD integration" }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is API automation testing?",
+        "acceptedAnswer": { "@type": "Answer", "text": "API automation testing is the automated verification that your API endpoints return correct results, handle errors properly, and behave consistently across changes. Instead of manual testing after every release, tests run automatically on every commit or deploy — and block the merge if something breaks." }
+      },
+      {
+        "@type": "Question",
+        "name": "How much does API automation testing cost?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Hourly rate: €30–50/h for consultations, audits, or ongoing maintenance. Fixed-price projects: from €200 for a small API test suite, from €500 for larger systems with full CI/CD integration. Exact price is agreed after a free 30-minute consultation." }
+      },
+      {
+        "@type": "Question",
+        "name": "Which tools do you use?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Playwright (JS/TS) for API and E2E testing; RestAssured for Java/Spring Boot APIs; Cucumber for BDD test suites; Postman/Newman for REST collections; Maven/Gradle for Java build pipelines. CI/CD: GitLab CI and GitHub Actions. Tool choice depends on your existing tech stack." }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you work with companies outside Bulgaria?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes — we work remotely with companies across Europe. The entire process is online: video consultation, shared repo access, async communication. No location restrictions." }
+      },
+      {
+        "@type": "Question",
+        "name": "What do I receive after the project?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Full access to the test code, documentation on how to run and extend the tests, and CI/CD configuration. You own everything from day one — no dependency on us to maintain the test suite." }
+      },
+      {
+        "@type": "Question",
+        "name": "How quickly can you start?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Typically within 3–5 business days after the consultation and confirmation. For urgent projects — get in touch and we'll see what's possible." }
+      }
+    ]
+  }
+];
+
+const services = [
+  {
+    code: "01",
+    title: "API Audit",
+    desc: "Review of existing test coverage — what's missing, what's critical, what's solid. You get a written report with prioritised recommendations.",
+    detail: "From €200 · 1–3 days",
+  },
+  {
+    code: "02",
+    title: "Test Suite from scratch",
+    desc: "Full automated test suite for your API endpoints — happy path, edge cases, error handling. Clean, maintainable code your team can extend.",
+    detail: "From €350 · depends on scope",
+  },
+  {
+    code: "03",
+    title: "CI/CD Integration",
+    desc: "Tests run automatically on every commit or before every deployment. GitLab CI or GitHub Actions — whichever you already use.",
+    detail: "From €150 · add-on to test suite",
+  },
+  {
+    code: "04",
+    title: "Ongoing maintenance",
+    desc: "Keep tests up to date as new features ship, APIs change, or refactors happen. Hourly, no long-term commitment.",
+    detail: "€30–50/h · flexible",
+  },
+];
+
+const tools = [
+  { name: "Playwright",       desc: "JS / TS — API & E2E"        },
+  { name: "RestAssured",      desc: "Java / Spring Boot"          },
+  { name: "Cucumber",         desc: "BDD test suites"             },
+  { name: "Postman / Newman", desc: "REST collections + CLI"      },
+  { name: "GitLab CI",        desc: "Pipeline integration"        },
+  { name: "GitHub Actions",   desc: "Pipeline integration"        },
+];
+
+const pricing = [
+  {
+    name: "Hourly",
+    price: "€30–50/h",
+    for: "Consultation · Audit · Maintenance",
+    features: [
+      "Flexible engagement",
+      "Pay only for hours worked",
+      "Minimum 2 hours",
+      "Weekly time reports",
+      "Best for ongoing support",
+    ],
+    featured: false,
+    cta: "Request a quote",
+  },
+  {
+    name: "Fixed-price project",
+    price: "from €200",
+    for: "Test suite · CI/CD · Audit",
+    features: [
+      "Price agreed upfront",
+      "Full access to all code",
+      "Documentation included",
+      "30 days free corrections",
+      "You own everything after handover",
+    ],
+    featured: true,
+    cta: "Request a quote",
+  },
+];
+---
+
+<BaseLayout
+  title="API Test Automation | Playwright, RestAssured, Cucumber | buildify.bg"
+  description="API test automation from a QA freelancer with 7+ years experience. Playwright, RestAssured, Cucumber, CI/CD. From €200. Remote, EU-based."
+  schema={schema}
+>
+
+  <!-- Hero -->
+  <section class="border-b-2 border-ink grid md:grid-cols-2 min-h-[60vh]">
+    <div class="bg-ink text-white px-8 md:px-14 py-16 flex flex-col justify-between">
+      <span class="font-mono text-xs text-white/45 uppercase tracking-widest">buildify.bg / QA & API Automation</span>
+      <div>
+        <h1 class="font-bold text-white leading-tight tracking-tightest mb-5" style="font-size:clamp(2.2rem,5.5vw,4rem)">
+          API tests that<br/>
+          <span class="bg-yellow text-ink px-2">run themselves.</span>
+        </h1>
+        <p class="text-white/40 text-base leading-relaxed max-w-sm">
+          Automated test suite for your APIs. Runs on every deploy, catches bugs before customers do, saves hours of manual testing. 7+ years QA experience.
+        </p>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-3">
+        <a href="/contact" class="inline-flex items-center gap-3 bg-yellow text-ink font-bold text-sm px-7 py-4 uppercase tracking-wide hover:bg-yellow-dark transition-colors">
+          Free consultation →
+        </a>
+        <a href="#pricing" class="inline-flex items-center gap-3 border-2 border-white/20 text-white/60 font-semibold text-sm px-7 py-4 uppercase tracking-wide hover:border-yellow hover:text-yellow transition-colors">
+          See pricing ↓
+        </a>
+      </div>
+    </div>
+    <div class="bg-cream px-8 md:px-14 py-16 flex flex-col justify-center gap-6 border-t-2 md:border-t-0 md:border-l-2 border-ink">
+      {[
+        { icon: "check", title: "RUNS AUTOMATICALLY",   desc: "Tests execute on every commit or deploy. No manual trigger, no missed checks — failing test blocks the merge." },
+        { icon: "speed", title: "FAST FEEDBACK",        desc: "Bug caught within seconds of deploy, not when a customer calls. Saves hours of investigation and trust." },
+        { icon: "seo",   title: "DOCUMENTED CODE",      desc: "Tests are yours. Full documentation, clean structure — extend yourself or hand to a new developer." },
+        { icon: "check", title: "7+ YEARS EXPERIENCE",  desc: "REST, GraphQL, microservices, monolith — different stacks, different companies. Real-world QA experience." },
+      ].map(item => (
+        <div class="flex gap-4 items-start border-l-4 border-yellow pl-4">
+          <div class="shrink-0 mt-0.5"><Icon name={item.icon} size={20} /></div>
+          <div>
+            <div class="font-mono font-bold text-xs uppercase tracking-widest text-ink mb-1">{item.title}</div>
+            <div class="text-sm text-muted leading-relaxed">{item.desc}</div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Tools strip -->
+  <section class="bg-yellow border-b-2 border-ink">
+    <div class="grid grid-cols-2 md:grid-cols-6 divide-x-2 divide-ink border-b-2 border-ink">
+      {tools.map(t => (
+        <div class="py-4 px-5 text-center border-b-2 md:border-b-0 border-ink last:border-b-0">
+          <div class="font-mono font-bold text-ink text-sm">{t.name}</div>
+          <div class="text-[10px] text-ink/50 mt-0.5 leading-tight">{t.desc}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 01 · Services -->
+  <section class="bg-cream border-b-2 border-ink">
+    <div class="border-b-2 border-ink px-8 py-5">
+      <span class="font-mono text-xs uppercase tracking-widest text-muted font-bold">01 · What we build</span>
+    </div>
+    <div class="px-8 py-10 max-w-3xl">
+      <h2 class="font-bold text-2xl md:text-3xl tracking-tight text-ink mb-3">
+        API testing — from audit to full automation
+      </h2>
+      <p class="text-muted leading-relaxed">
+        If you have an API, you need to know it works correctly — not just now, but after the next deploy too. We offer everything from a single audit to a complete CI/CD pipeline with automated tests.
+      </p>
+    </div>
+    <div class="grid sm:grid-cols-2 md:grid-cols-4 divide-y-2 md:divide-y-0 md:divide-x-2 divide-ink border-t-2 border-ink">
+      {services.map(svc => (
+        <div class="p-6 flex flex-col gap-3">
+          <span class="font-mono text-xs font-bold bg-ink text-yellow px-2 py-1 self-start tracking-widest">{svc.code}</span>
+          <h3 class="font-bold text-sm uppercase tracking-tight text-ink">{svc.title}</h3>
+          <p class="text-xs text-muted leading-relaxed flex-1">{svc.desc}</p>
+          <div class="font-mono text-[10px] uppercase tracking-wide text-muted border-t border-ink/10 pt-3">{svc.detail}</div>
+        </div>
+      ))}
+    </div>
+    <div class="border-t-2 border-ink px-8 py-6">
+      <a href="/contact" class="font-bold text-sm text-ink underline underline-offset-4 hover:text-yellow transition-colors">Not sure what you need? We'll advise for free →</a>
+    </div>
+  </section>
+
+  <!-- 02 · Who it's for -->
+  <section class="bg-ink border-b-2 border-ink">
+    <div class="border-b-2 border-white/10 px-8 py-5">
+      <span class="font-mono text-xs uppercase tracking-widest text-white/30 font-bold">02 · Who it's for</span>
+    </div>
+    <div class="grid md:grid-cols-3 divide-y-2 md:divide-y-0 md:divide-x-2 divide-white/10 border-t-2 border-white/10">
+      {[
+        {
+          code: "STARTUP",
+          title: "Startups & SaaS products",
+          desc: "Building fast and have no in-house QA? Automated tests give you confidence on every feature release and refactor — without hiring a full-time QA engineer.",
+          tags: ["REST API", "CI/CD", "Fast setup"],
+        },
+        {
+          code: "AGENCY",
+          title: "Dev agencies & teams",
+          desc: "Need external QA for a specific project or period? Hire for the project — no long-term commitment, no onboarding overhead.",
+          tags: ["Per project", "Flexible", "No commitment"],
+        },
+        {
+          code: "SCALEUP",
+          title: "Established tech companies",
+          desc: "Have a working API but testing is manual or missing? Audit + automation — understand what's critical and cover it with tests in 1–2 days.",
+          tags: ["Audit", "Migration", "Legacy systems"],
+        },
+      ].map(item => (
+        <div class="p-8 flex flex-col gap-4">
+          <span class="font-mono text-xs font-bold bg-yellow text-ink px-2 py-1 self-start tracking-widest">{item.code}</span>
+          <h3 class="font-bold text-white uppercase tracking-tight text-sm">{item.title}</h3>
+          <p class="text-white/40 text-sm leading-relaxed flex-1">{item.desc}</p>
+          <div class="flex flex-wrap gap-2">
+            {item.tags.map(tag => (
+              <span class="font-mono text-[10px] uppercase tracking-wide border border-white/10 text-white/30 px-2 py-0.5">{tag}</span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 03 · Process -->
+  <section class="bg-cream border-b-2 border-ink">
+    <div class="border-b-2 border-ink px-8 py-5">
+      <span class="font-mono text-xs uppercase tracking-widest text-muted font-bold">03 · How it works</span>
+    </div>
+    <div class="px-8 py-10 max-w-3xl">
+      <h2 class="font-bold text-2xl md:text-3xl tracking-tight text-ink mb-3">
+        From consultation to running tests — 4 steps
+      </h2>
+    </div>
+    <div class="grid md:grid-cols-4 divide-y-2 md:divide-y-0 md:divide-x-2 divide-ink border-t-2 border-ink">
+      {[
+        { n: "01", title: "Consultation",    desc: "30-min call about your tech stack, existing test coverage, and pain points. No commitment.",                          detail: "30 min · free" },
+        { n: "02", title: "Scope & plan",    desc: "Review of your API docs or codebase. We propose exactly what to test, with which tools, and the fixed price.",        detail: "1–2 days" },
+        { n: "03", title: "Build",           desc: "We write the tests, configure CI/CD, document everything. You have visibility throughout.",                           detail: "Depends on scope" },
+        { n: "04", title: "Handover",        desc: "Full code access and documentation. We walk you through extending tests for new features. You own it completely.",    detail: "30 days free support" },
+      ].map(step => (
+        <div class="p-8 flex flex-col gap-4">
+          <div class="font-mono text-4xl font-bold text-ink/10 leading-none">{step.n}</div>
+          <h3 class="font-bold text-ink uppercase tracking-tight text-sm">{step.title}</h3>
+          <p class="text-muted text-sm leading-relaxed flex-1">{step.desc}</p>
+          <div class="font-mono text-xs text-muted uppercase tracking-wide">{step.detail}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 04 · Pricing -->
+  <section id="pricing" class="scroll-mt-14 bg-ink border-b-2 border-ink">
+    <div class="border-b-2 border-white/10 px-8 py-5">
+      <span class="font-mono text-xs uppercase tracking-widest text-white/30 font-bold">04 · Pricing</span>
+    </div>
+    <div class="px-8 py-10 max-w-3xl">
+      <h2 class="font-bold text-white leading-tight tracking-tightest mb-3" style="font-size:clamp(1.6rem,3.5vw,2.4rem)">
+        Transparent pricing — hourly or fixed price
+      </h2>
+      <p class="text-white/40 leading-relaxed">
+        No hidden fees. Price is agreed before any work starts. You won't pay for something you don't need.
+      </p>
+    </div>
+    <div class="grid md:grid-cols-2 divide-y-2 md:divide-y-0 md:divide-x-2 divide-white/10 border-t-2 border-white/10 max-w-2xl">
+      {pricing.map(pkg => (
+        <div class={`p-8 ${pkg.featured ? 'bg-yellow' : ''}`}>
+          {pkg.featured && <span class="font-mono text-xs font-bold text-ink uppercase tracking-widest block mb-4">Most popular</span>}
+          <h3 class={`font-bold text-2xl uppercase tracking-tight mb-1 ${pkg.featured ? 'text-ink' : 'text-white'}`}>{pkg.name}</h3>
+          <div class={`font-mono font-bold text-xl mb-1 ${pkg.featured ? 'text-ink' : 'text-yellow'}`}>{pkg.price}</div>
+          <div class={`text-xs uppercase tracking-wide mb-6 ${pkg.featured ? 'text-ink/60' : 'text-white/30'}`}>{pkg.for}</div>
+          <ul class="space-y-2.5 mb-8">
+            {pkg.features.map(f => (
+              <li class="flex gap-3 items-start text-sm">
+                <span class={`shrink-0 mt-0.5 ${pkg.featured ? 'text-ink' : 'text-yellow'}`}>✓</span>
+                <span class={pkg.featured ? 'text-ink/80' : 'text-white/60'}>{f}</span>
+              </li>
+            ))}
+          </ul>
+          <a href="/contact" class={`inline-flex items-center gap-2 font-bold text-sm px-6 py-3 uppercase tracking-wide transition-colors ${pkg.featured ? 'bg-ink text-yellow hover:bg-ink/80' : 'bg-yellow text-ink hover:bg-yellow-dark'}`}>
+            {pkg.cta} →
+          </a>
+        </div>
+      ))}
+    </div>
+    <div class="border-t-2 border-white/10 px-8 py-6 max-w-2xl">
+      <p class="text-white/30 text-xs leading-relaxed">
+        Exact price depends on number of endpoints, logic complexity, and chosen toolset. Consultation is free — after it you receive a precise quote.
+      </p>
+    </div>
+  </section>
+
+  <!-- 05 · FAQ -->
+  <section class="bg-cream border-b-2 border-ink">
+    <div class="border-b-2 border-ink px-8 py-5">
+      <span class="font-mono text-xs uppercase tracking-widest text-muted font-bold">05 · FAQ</span>
+    </div>
+    <div class="divide-y-2 divide-ink">
+      {[
+        {
+          q: "What is API automation testing?",
+          a: "API automation testing is the automated verification that your API endpoints return correct results, handle errors correctly, and behave consistently. Instead of manual testing after every change, tests run automatically on every commit or deploy — catching bugs before they reach customers."
+        },
+        {
+          q: "How much does API automation testing cost?",
+          a: "Hourly rate: €30–50/h for consultations, audits, or ongoing maintenance. Fixed-price: from €200 for a small API test suite. Larger systems with many endpoints and CI/CD integration — from €500 upward. Price is confirmed after the free consultation."
+        },
+        {
+          q: "Which tools do you use?",
+          a: "Playwright (JS/TS) for API and E2E testing; RestAssured for Java/Spring Boot; Cucumber for BDD frameworks; Postman/Newman for REST collections; Maven/Gradle for Java builds. CI/CD: GitLab CI and GitHub Actions. Tool choice depends on your existing stack."
+        },
+        {
+          q: "Do you work with companies outside Bulgaria?",
+          a: "Yes — we work remotely with companies across Europe. The entire process is online: video consultation, shared code access, async communication. No location restrictions."
+        },
+        {
+          q: "What do I receive after the project?",
+          a: "Full access to the test code, documentation on how to run and extend tests with new features, and CI/CD configuration. You own everything completely — no dependency on us after handover."
+        },
+        {
+          q: "How quickly can you start?",
+          a: "Typically within 3–5 business days after the consultation. For urgent projects — get in touch and we'll figure it out."
+        },
+      ].map(faq => (
+        <details class="group px-8 py-6">
+          <summary class="font-bold text-base uppercase tracking-tight text-ink cursor-pointer list-none flex justify-between items-center gap-4">
+            <span>{faq.q}</span>
+            <span class="font-mono text-ink text-xl shrink-0 group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="text-muted text-sm mt-4 leading-relaxed max-w-2xl">{faq.a}</p>
+        </details>
+      ))}
+    </div>
+    <div class="border-t-2 border-ink px-8 py-8 bg-paper">
+      <span class="font-mono text-xs uppercase tracking-widest text-muted font-bold block mb-5">From the blog</span>
+      <div class="grid sm:grid-cols-2 gap-3">
+        {[
+          { href: "/blog/when-does-your-startup-need-qa-automation",           label: "When does your startup need QA automation?" },
+          { href: "/blog/test-automation-roi-when-does-it-pay-off",            label: "Test automation ROI: when does it pay off?" },
+          { href: "/blog/how-to-hire-qa-automation-freelancer",                label: "How to hire a QA automation freelancer" },
+          { href: "/blog/qa-automation-cost-in-house-vs-freelancer-vs-agency", label: "QA automation cost: in-house vs freelancer vs agency" },
+          { href: "/blog/qa-automation-saas-startup-minimum",                  label: "QA automation for SaaS startups: the minimum you need" },
+          { href: "/blog/api-test-automation-without-qa-engineer",             label: "API automation without a QA engineer" },
+          { href: "/blog/why-api-breaks-in-production-passes-manual-testing",  label: "Why your API breaks in production but passes manual tests" },
+          { href: "/blog/playwright-api-testing-gitlab-ci",                    label: "Playwright + GitLab CI/CD setup guide" },
+        ].map(link => (
+          <a href={link.href} class="text-sm font-semibold text-ink hover:text-yellow transition-colors flex items-center gap-1.5 group">
+            <span class="text-muted group-hover:text-yellow transition-colors">→</span> {link.label}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-ink px-8 md:px-16 py-16 border-b-2 border-ink">
+    <div class="max-w-3xl">
+      <h2 class="font-bold text-white leading-tight tracking-tightest mb-4" style="font-size:clamp(1.8rem,4vw,3rem)">
+        Ready to automate your API testing?
+      </h2>
+      <p class="text-white/40 mb-2 leading-relaxed">Tell us about your API, we'll tell you what to automate first and the exact cost. No commitment, no marketing language.</p>
+      <p class="text-white/45 text-sm mb-8">Response within 24 hours · Consultation is free · Remote, EU-based</p>
+      <a href="/contact" class="inline-flex items-center gap-3 bg-yellow text-ink font-bold text-sm px-8 py-4 uppercase tracking-wide hover:bg-yellow-dark transition-colors">
+        Book free consultation →
+      </a>
+    </div>
+  </section>
+
+</BaseLayout>

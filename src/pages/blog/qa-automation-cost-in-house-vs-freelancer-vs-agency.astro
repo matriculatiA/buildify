@@ -1,0 +1,276 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How Much Does QA Automation Cost? In-House vs Freelancer vs Agency",
+  "author": { "@type": "Organization", "name": "buildify.bg", "url": "https://buildify.bg" },
+  "publisher": { "@type": "Organization", "name": "buildify.bg", "url": "https://buildify.bg" },
+  "datePublished": "2026-04-17",
+  "dateModified": "2026-04-17",
+  "description": "Real cost breakdown of QA automation in 2026. In-house engineer salaries, freelancer day rates, agency retainers — with actual numbers by country and company stage.",
+  "keywords": "qa automation cost, hire qa engineer cost, qa freelancer rate europe, qa automation budget, qa engineer salary europe"
+};
+---
+
+<BaseLayout
+  title="QA Automation Cost in 2026: In-House €45–110K/yr vs Freelancer from €200 | buildify.bg"
+  description="In-house QA engineer costs €45–110K/year fully loaded. A freelancer builds the same suite for €200–1,500. Real numbers by country and company stage."
+  schema={schema}
+>
+
+<article>
+
+  <!-- HEADER -->
+  <div class="bg-ink text-white px-8 md:px-16 py-16 border-b-2 border-ink">
+    <div class="max-w-3xl">
+      <div class="flex items-center gap-4 mb-8">
+        <span class="font-mono text-xs font-bold uppercase tracking-widest text-yellow border border-yellow/30 px-3 py-1">QA Strategy</span>
+        <span class="font-mono text-xs text-white/45">Apr 2026</span>
+        <span class="font-mono text-xs text-white/45">7 min read</span><span id="view-count" class="font-mono text-xs text-white/45"></span>
+      </div>
+      <h1 class="font-bold text-white leading-[1.05] tracking-tightest mb-6" style="font-size:clamp(2rem,5vw,3.5rem)">
+        How much does<br/>
+        <mark class="bg-yellow text-ink px-2 not-italic">QA automation cost?</mark><br/>
+        In-house vs freelancer vs agency
+      </h1>
+      <p class="text-white/45 text-lg leading-relaxed max-w-2xl">
+        Most CTOs underestimate what QA automation actually costs — not because the work is expensive, but because they're comparing the wrong things. Here are the real numbers.
+      </p>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="bg-cream">
+    <div class="max-w-3xl mx-auto px-8 md:px-10">
+
+      <!-- 01 -->
+      <div class="border-b-2 border-ink py-10">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-xs font-bold bg-ink text-yellow px-3 py-1.5">01</span>
+          <span class="font-bold text-sm uppercase tracking-widest text-ink">The number nobody tells you upfront</span>
+        </div>
+        <p class="text-ink/80 text-base leading-relaxed mb-5">
+          When a CTO asks "how much does QA automation cost?", they're usually thinking about tooling — Playwright licences, CI/CD minutes, test infrastructure. That's the wrong starting point.
+        </p>
+        <p class="text-ink/80 text-base leading-relaxed mb-5">
+          The real cost is <strong>people time</strong>. Tools are cheap or free. Writing, maintaining, and running tests at scale is where the budget goes. The question isn't what the software costs — it's what the expertise costs, and how much of it you actually need.
+        </p>
+        <p class="text-ink/80 text-base leading-relaxed">
+          Below is a breakdown of what each option actually costs in 2026, based on current EU market rates — not vendor estimates.
+        </p>
+      </div>
+
+      <!-- 02 IN-HOUSE -->
+      <div class="border-b-2 border-ink py-10">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-xs font-bold bg-ink text-yellow px-3 py-1.5">02</span>
+          <span class="font-bold text-sm uppercase tracking-widest text-ink">Option A — in-house QA engineer</span>
+        </div>
+        <p class="text-ink/80 text-base leading-relaxed mb-6">
+          Hiring a dedicated QA automation engineer means full ownership, deep product knowledge over time, and someone who evolves your test suite as the product grows. It also means full employment cost — salary, benefits, recruiting, onboarding.
+        </p>
+        <div class="border-2 border-ink divide-y-2 divide-ink mb-6">
+          <div class="bg-ink px-5 py-3">
+            <span class="font-mono text-xs text-white/40 uppercase tracking-widest">Annual fully-loaded cost — QA Automation Engineer</span>
+          </div>
+          {[
+            { country: "UK (London)",        salary: "€65–85K", total: "€80–110K" },
+            { country: "Germany / Netherlands", salary: "€55–75K", total: "€70–95K" },
+            { country: "Spain / Portugal",    salary: "€35–50K", total: "€45–65K" },
+            { country: "Poland / Czechia",    salary: "€28–42K", total: "€36–54K" },
+            { country: "Bulgaria / Romania",  salary: "€22–35K", total: "€28–45K" },
+          ].map((row, i) => (
+            <div class={`grid grid-cols-3 gap-2 px-5 py-4 items-center ${i % 2 === 0 ? 'bg-white' : 'bg-cream'}`}>
+              <span class="font-bold text-sm text-ink">{row.country}</span>
+              <span class="text-sm text-muted">Salary: {row.salary}</span>
+              <span class="font-mono font-bold text-sm text-ink">Total: {row.total}</span>
+            </div>
+          ))}
+        </div>
+        <p class="text-muted text-sm leading-relaxed mb-4">
+          "Fully-loaded" includes employer taxes, health insurance, equipment, office costs, and recruiting fees (typically 15–20% of annual salary for a specialist role). Add 3–6 months for onboarding before the engineer is independently productive on your codebase.
+        </p>
+        <div class="border-l-4 border-yellow pl-5 py-2">
+          <p class="text-sm text-ink font-semibold">Best for: Companies with 15+ developers, daily releases, and complex enough product to justify full-time ownership of the test suite.</p>
+        </div>
+      </div>
+
+      <!-- PULL QUOTE -->
+      <div class="bg-ink px-8 py-8 border-b-2 border-ink">
+        <p class="font-bold text-white text-xl leading-snug tracking-tight max-w-xl">
+          "A mid-level QA engineer in Western Europe costs €70–95K fully loaded per year. That's €6–8K per month before they write a single test."
+        </p>
+      </div>
+
+      <!-- 03 FREELANCER -->
+      <div class="border-b-2 border-ink py-10">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-xs font-bold bg-ink text-yellow px-3 py-1.5">03</span>
+          <span class="font-bold text-sm uppercase tracking-widest text-ink">Option B — QA freelancer</span>
+        </div>
+        <p class="text-ink/80 text-base leading-relaxed mb-6">
+          A QA freelancer works on a project or retainer basis. You pay for the work done — test suite setup, CI/CD integration, documentation — and your team takes over maintenance. No hiring overhead, no long-term commitment.
+        </p>
+        <div class="border-2 border-ink divide-y-2 divide-ink mb-6">
+          <div class="bg-ink px-5 py-3">
+            <span class="font-mono text-xs text-white/40 uppercase tracking-widest">Freelancer rates and typical project costs</span>
+          </div>
+          {[
+            { type: "Hourly rate (EU freelancer)",        cost: "€30–80/h",      note: "Wide range based on seniority and location" },
+            { type: "API audit (20–30 endpoints)",        cost: "€200–400",      note: "Documented findings + recommendations" },
+            { type: "API test suite from scratch",        cost: "€350–900",      note: "Depends on endpoint count and complexity" },
+            { type: "CI/CD pipeline integration",         cost: "€150–350",      note: "GitLab CI or GitHub Actions setup" },
+            { type: "Full engagement (audit + suite + CI)",  cost: "€700–1,500", note: "Most common for startups" },
+            { type: "Monthly retainer (ongoing support)", cost: "€300–700/mo",   note: "Updates, new endpoints, monitoring" },
+          ].map((row, i) => (
+            <div class={`grid grid-cols-3 gap-3 px-5 py-4 items-start ${i % 2 === 0 ? 'bg-white' : 'bg-cream'}`}>
+              <span class="text-sm text-ink font-semibold col-span-1">{row.type}</span>
+              <span class="font-mono font-bold text-sm text-ink">{row.cost}</span>
+              <span class="text-xs text-muted leading-relaxed">{row.note}</span>
+            </div>
+          ))}
+        </div>
+        <p class="text-muted text-sm leading-relaxed mb-4">
+          The key advantage: you pay for output, not availability. A freelancer who builds a 40-endpoint test suite and CI pipeline in 2 weeks costs €800–1,200. The same work from an in-house hire in their first month costs €5,000+, and they weren't fully productive yet.
+        </p>
+        <div class="border-l-4 border-yellow pl-5 py-2">
+          <p class="text-sm text-ink font-semibold">Best for: Startups and scale-ups under 15 developers who need a solid foundation built once, maintained by existing developers.</p>
+        </div>
+      </div>
+
+      <!-- 04 AGENCY -->
+      <div class="border-b-2 border-ink py-10">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-xs font-bold bg-ink text-yellow px-3 py-1.5">04</span>
+          <span class="font-bold text-sm uppercase tracking-widest text-ink">Option C — QA agency / managed testing</span>
+        </div>
+        <p class="text-ink/80 text-base leading-relaxed mb-6">
+          QA agencies offer managed testing services — a team that handles your entire QA process on a retainer. You get multiple people, a process framework, and a service agreement. You also pay agency margins on top of the actual work.
+        </p>
+        <div class="border-2 border-ink divide-y-2 divide-ink mb-6">
+          {[
+            { k: "Monthly retainer (small team, basic automation)",    v: "€2,000–5,000/mo" },
+            { k: "Monthly retainer (full QA coverage, regression suite)", v: "€5,000–15,000/mo" },
+            { k: "One-off test suite project",                           v: "€3,000–10,000+" },
+            { k: "Typical contract length",                              v: "6–12 months minimum" },
+          ].map((row, i) => (
+            <div class={`flex justify-between items-center px-5 py-4 gap-4 ${i % 2 === 0 ? 'bg-white' : 'bg-cream'}`}>
+              <span class="text-sm text-ink">{row.k}</span>
+              <span class="font-mono font-bold text-sm text-ink shrink-0">{row.v}</span>
+            </div>
+          ))}
+        </div>
+        <p class="text-muted text-sm leading-relaxed mb-4">
+          Agencies make sense when you need scale, a defined SLA, and don't want to manage people. The tradeoff: the team doesn't know your product deeply, context switches between clients, and you're paying a premium for the overhead. Most startups are over-buying when they go this route early.
+        </p>
+        <div class="border-l-4 border-yellow pl-5 py-2">
+          <p class="text-sm text-ink font-semibold">Best for: Enterprises or companies with compliance requirements that need auditable processes and documented SLAs.</p>
+        </div>
+      </div>
+
+      <!-- 05 COMPARISON -->
+      <div class="border-b-2 border-ink py-10">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-xs font-bold bg-ink text-yellow px-3 py-1.5">05</span>
+          <span class="font-bold text-sm uppercase tracking-widest text-ink">Side-by-side: year 1 total cost</span>
+        </div>
+        <p class="text-ink/80 text-base leading-relaxed mb-6">
+          For a startup with 5 developers, 30 API endpoints, weekly releases. Year one including setup:
+        </p>
+        <div class="border-2 border-ink divide-y-2 divide-ink mb-6">
+          <div class="grid grid-cols-4 bg-ink px-5 py-3 gap-2">
+            <span class="font-mono text-xs text-white/40 uppercase tracking-widest"></span>
+            <span class="font-mono text-xs text-white/40 uppercase tracking-widest">In-house</span>
+            <span class="font-mono text-xs text-yellow uppercase tracking-widest font-bold">Freelancer</span>
+            <span class="font-mono text-xs text-white/40 uppercase tracking-widest">Agency</span>
+          </div>
+          {[
+            { label: "Year 1 cost",        a: "€45–110K",      b: "€1,000–3,000",     c: "€24–60K" },
+            { label: "Setup time",         a: "3–6 months",    b: "1–3 weeks",        c: "4–8 weeks" },
+            { label: "Ownership",          a: "Full",          b: "Handed over",      c: "Stays with agency" },
+            { label: "Team dependency",    a: "High (1 person)", b: "Low after handover", c: "High (vendor)" },
+            { label: "Scales with team",   a: "Yes",           b: "With extra work",  c: "Yes (at cost)" },
+          ].map((row, i) => (
+            <div class={`grid grid-cols-4 gap-2 px-5 py-4 items-start ${i % 2 === 0 ? 'bg-white' : 'bg-cream'}`}>
+              <span class="font-bold text-sm text-ink">{row.label}</span>
+              <span class="text-xs text-muted leading-relaxed">{row.a}</span>
+              <span class="text-xs text-ink font-bold leading-relaxed">{row.b}</span>
+              <span class="text-xs text-muted leading-relaxed">{row.c}</span>
+            </div>
+          ))}
+        </div>
+        <p class="text-muted text-sm leading-relaxed">
+          The freelancer route isn't always the right answer — but for early-stage companies making a first investment in automation, the cost-to-outcome ratio is hard to beat. You get a working suite, CI/CD integration, and documentation for less than one month of in-house salary.
+        </p>
+      </div>
+
+      <!-- 06 -->
+      <div class="border-b-2 border-ink py-10">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-xs font-bold bg-ink text-yellow px-3 py-1.5">06</span>
+          <span class="font-bold text-sm uppercase tracking-widest text-ink">Hidden costs to budget for</span>
+        </div>
+        <div class="space-y-3">
+          {[
+            { item: "Test maintenance", detail: "Tests break when code changes. Budget 10–20% of initial build cost per quarter for ongoing maintenance — regardless of who built them." },
+            { item: "CI/CD infrastructure", detail: "GitHub Actions and GitLab CI are effectively free for most small teams. Self-hosted runners add €20–100/month. Not a meaningful cost." },
+            { item: "Tooling licences", detail: "Playwright, RestAssured, Cucumber — all open source. Zero licence cost. Postman has a free tier that covers most teams under 5 people." },
+            { item: "Knowledge transfer", detail: "If a freelancer builds your suite, budget 2–4 hours for handover and documentation review. Skipping this is how suites become unmaintained." },
+            { item: "Scope creep on the first project", detail: "\"Can you also add tests for this feature?\" Define scope upfront. First project should cover critical paths only — expand from there." },
+          ].map((item, i) => (
+            <div class={`border-2 border-ink p-5 ${i % 2 === 0 ? 'bg-white' : 'bg-cream'}`}>
+              <div class="font-bold text-sm text-ink mb-1.5">{item.item}</div>
+              <div class="text-xs text-muted leading-relaxed">{item.detail}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- RELATED -->
+      <div class="border-b-2 border-ink py-10">
+        <div class="font-mono text-xs font-bold uppercase tracking-widest text-muted mb-5">Related reading</div>
+        <div class="space-y-2">
+          {[
+            { href: "/blog/how-to-hire-qa-automation-freelancer",              label: "How to Hire a QA Automation Freelancer: What to Actually Look For" },
+            { href: "/blog/when-does-your-startup-need-qa-automation",         label: "When Does Your Startup Need QA Automation? A Checklist for CTOs" },
+            { href: "/blog/test-automation-roi-when-does-it-pay-off",          label: "Test Automation ROI: When Does It Actually Pay Off?" },
+          ].map(link => (
+            <a href={link.href} class="flex items-center justify-between group border-2 border-ink p-4 bg-white hover:bg-ink transition-colors">
+              <span class="text-sm font-semibold text-ink group-hover:text-yellow transition-colors">{link.label}</span>
+              <span class="text-ink group-hover:text-yellow transition-colors shrink-0 ml-4">→</span>
+            </a>
+          ))}
+        </div>
+        <div class="mt-4">
+          <a href="/api-automation" class="inline-flex items-center gap-2 bg-ink text-yellow font-mono text-xs font-bold uppercase tracking-widest px-4 py-2 hover:bg-ink/80 transition-colors">
+            See QA automation services →
+          </a>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="py-10">
+        <div class="bg-ink p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div>
+            <div class="font-mono text-xs text-yellow uppercase tracking-widest mb-2">buildify.bg / QA & API Automation</div>
+            <div class="font-bold text-white text-xl tracking-tight">API test suite + CI/CD. From €200.</div>
+            <p class="text-white/40 text-sm mt-1">Fixed price agreed upfront. Full documentation and handover — your team owns it from day one.</p>
+          </div>
+          <div class="flex gap-3 flex-wrap shrink-0">
+            <a href="/api-automation" class="bg-yellow text-ink font-bold text-sm px-6 py-3 uppercase tracking-wide hover:bg-yellow-dark transition-colors whitespace-nowrap">
+              See pricing →
+            </a>
+            <a href="/contact" class="border border-white/20 text-white/60 font-semibold text-sm px-6 py-3 uppercase tracking-wide hover:border-yellow hover:text-yellow transition-colors whitespace-nowrap">
+              Free consultation →
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</article>
+</BaseLayout>

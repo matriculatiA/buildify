@@ -4,7 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 const schema = {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "Уебсайт за зъболекар — задължителни елементи и цени за 2026",
+  "headline": "Уебсайт за зъболекарски кабинет — задължителни елементи и цени за 2026",
   "author": { "@type": "Organization", "name": "buildify.bg", "url": "https://buildify.bg" },
   "publisher": { "@type": "Organization", "name": "buildify.bg", "url": "https://buildify.bg" },
   "datePublished": "2026-04-01",
@@ -14,8 +14,8 @@ const schema = {
 ---
 
 <BaseLayout
-  title="Уебсайт за зъболекар — задължителни елементи и цени за 2026 | buildify.bg"
-  description="Какво трябва да включва сайтът на дентален кабинет — онлайн записване, услуги с цени, екип, SEO. Реални цени и кои грешки да избегнете."
+  title="Уебсайт за зъболекарски кабинет — какво трябва да включва и цени 2026 | buildify.bg"
+  description="Правите сайт за дентален кабинет? Ето какво задължително трябва да включва — онлайн записване, услуги с цени, SEO. Реални цени от buildify.bg."
   schema={schema}
 >
 <article>
@@ -31,11 +31,11 @@ const schema = {
       </div>
       <h1 class="font-bold text-white leading-[1.05] tracking-tightest mb-6" style="font-size:clamp(2rem,5vw,3.5rem)">
         Уебсайт за<br/>
-        <mark class="bg-yellow text-ink px-2 not-italic">зъболекар</mark> —<br/>
-        задължителни елементи
+        <mark class="bg-yellow text-ink px-2 not-italic">зъболекарски кабинет</mark> —<br/>
+        какво трябва да включва
       </h1>
       <p class="text-white/45 text-lg leading-relaxed max-w-2xl">
-        Пациентите търсят зъболекар в Google — не в телефонния указател. Сайтът, който отговаря на техните въпроси преди да се обадят, печели записването.
+        Ако правите или обновявате сайт на дентален кабинет — ето кои елементи реално задържат пациентите и ги карат да се запишат, а не само да разгледат.
       </p>
     </div>
   </div>
@@ -179,7 +179,7 @@ const schema = {
             { step: "Отзиви в Google",              desc: "Молете доволните пациенти за отзив. Броят и средната оценка влияят директно на класирането в Maps." },
           ].map((item, i) => (
             <div class={`flex gap-4 px-5 py-4 border-2 border-ink ${i % 2 === 0 ? 'bg-white' : 'bg-cream'}`}>
-              <span class="font-mono text-xs text-yellow shrink-0 mt-0.5 font-bold">→</span>
+              <span class="font-mono text-xs text-ink/40 shrink-0 mt-0.5 font-bold">→</span>
               <div>
                 <div class="font-bold text-sm text-ink mb-1">{item.step}</div>
                 <div class="text-xs text-muted leading-relaxed">{item.desc}</div>

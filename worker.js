@@ -6,9 +6,33 @@ export default {
       return handleChat(request, env, ctx);
     }
 
+    if (url.pathname === '/api/view') {
+      return handleView(request, env, ctx);
+    }
+
     return env.ASSETS.fetch(request);
   },
 };
+
+async function handleView(request, env, ctx) {
+  const cors = { 'Access-Control-Allow-Origin': '*', 'Content-Type': 'application/json' };
+
+  if (request.method === 'OPTIONS') {
+    return new Response(null, { headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type' } });
+  }
+
+  if (request.method !== 'POST') return new Response('Method not allowed', { status: 405 });
+
+  const { slug } = await request.json().catch(() => ({}));
+  if (!slug) return new Response(JSON.stringify({ error: 'no slug' }), { status: 400, headers: cors });
+
+  const key = `views:${slug}`;
+  const current = parseInt(await env.BUILDIFY_VIEWS.get(key) || '0');
+  const next = current + 1;
+  ctx.waitUntil(env.BUILDIFY_VIEWS.put(key, String(next)));
+
+  return new Response(JSON.stringify({ views: next }), { headers: cors });
+}
 
 async function handleChat(request, env, ctx) {
   const cors = {
@@ -67,6 +91,25 @@ buildify.bg изгражда дигитални продукти за бизне
 - Не използвай емоджита
 - Текущата страница: ${pageUrl || '/'}`;
 
+    // Capture lead immediately — independent of Claude success
+    if (leadEmail) {
+      const now = new Date();
+      const bgHour = (now.getUTCHours() + 2) % 24;
+      const isWorkHours = bgHour >= 8 && bgHour < 20;
+      const lastUserMsg = [...messages].reverse().find(m => m.role === 'user')?.content ?? '';
+      ctx.waitUntil(
+        fetch('https://formspree.io/f/xjgpvgle', {
+          method: 'POST',
+          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: leadEmail,
+            _subject: `Чатбот лийд: ${leadEmail}`,
+            message: `Лийд от чатбота\n\nИмейл: ${leadEmail}\nСтраница: ${pageUrl}\nПоследно съобщение: ${lastUserMsg}\nРаботно време: ${isWorkHours ? 'да' : 'не'}`,
+          }),
+        })
+      );
+    }
+
     const res = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: {
@@ -86,25 +129,6 @@ buildify.bg изгражда дигитални продукти за бизне
 
     const data = await res.json();
     const reply = data.content[0].text;
-
-    if (leadEmail) {
-      const now = new Date();
-      const bgHour = (now.getUTCHours() + 2) % 24;
-      const isWorkHours = bgHour >= 8 && bgHour < 20;
-      const lastUserMsg = [...messages].reverse().find(m => m.role === 'user')?.content ?? '';
-
-      ctx.waitUntil(
-        fetch('https://formspree.io/f/xjgpvgle', {
-          method: 'POST',
-          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            email: leadEmail,
-            _subject: `Чатбот лийд: ${leadEmail}`,
-            message: `Лийд от чатбота\n\nИмейл: ${leadEmail}\nСтраница: ${pageUrl}\nПоследно съобщение: ${lastUserMsg}\nРаботно време: ${isWorkHours ? 'да' : 'не'}`,
-          }),
-        })
-      );
-    }
 
     return new Response(JSON.stringify({ reply }), { headers: cors });
 

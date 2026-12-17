@@ -42,4 +42,36 @@ Fonts: **Space Grotesk** (body) and **Space Mono** (labels/metadata), loaded fro
 
 ## Content & Language
 
-All content is in **Bulgarian**. The site is a service business (buildify.bg) targeting Bulgarian SMBs. Services: websites, AI bots, plugins, QA testing. Blog posts are standalone static pages, not a data-driven collection.
+The site has been pivoted to **English**, targeting the **EU market** (CTOs, tech leads, startup founders). Primary service: **QA & API Automation** freelancing. Old Bulgarian pages still exist under `/blog/` but are not linked and will be deprecated over time.
+
+Blog posts are standalone static `.astro` files — no CMS, no dynamic routing.
+
+## Blog Articles (EN — active)
+
+8 EN articles under `/blog/` covering QA automation topics:
+- `playwright-api-testing-gitlab-ci` — technical deep dive
+- `why-api-breaks-in-production-passes-manual-testing` — failure analysis
+- `when-does-your-startup-need-qa-automation` — hiring signal checklist
+- `qa-automation-cost-in-house-vs-freelancer-vs-agency` — cost comparison
+- `api-test-automation-without-qa-engineer` — practical guide
+- `qa-automation-saas-startup-minimum` — minimum viable QA
+- `test-automation-roi-when-does-it-pay-off` — business case with numbers
+- `how-to-hire-qa-automation-freelancer` — hiring guide (written as freelancer)
+
+Blog index at `/blog/` pulls from `src/data/posts.ts` — add new posts there first.
+
+## Cloudflare Worker
+
+`worker.js` runs at the edge (deployed via `npx wrangler deploy`). Handles:
+- `/api/chat` — AI assistant (OpenAI)
+- `/api/view` — Blog view counter (Cloudflare KV, binding: `BUILDIFY_VIEWS`)
+
+View counter: POST `{ slug }` → increments KV key `views:{slug}` → returns `{ views: N }`. Displayed via `<span id="view-count">` in each blog article header, populated by JS in BaseLayout.astro.
+
+## SEO Tooling
+
+`seo-check.mjs` in project root pulls GSC + GA4 metrics via OAuth2. Run with:
+```bash
+node seo-check.mjs
+```
+OAuth token stored in `oauth-token.json` (not committed). One-time auth via `node seo-auth.mjs`.

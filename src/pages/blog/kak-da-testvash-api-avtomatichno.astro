@@ -1,0 +1,200 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Как да тестваш API автоматично — обяснено за нетехнически мениджъри",
+  "description": "Какво е API тестване, защо бъговете в API-то са скъпи и как автоматизацията спестява пари. Обяснено без жаргон.",
+  "author": { "@type": "Organization", "name": "buildify.bg" },
+  "publisher": { "@type": "Organization", "name": "buildify.bg", "url": "https://buildify.bg" },
+  "datePublished": "2026-04-15",
+  "dateModified": "2026-04-15",
+  "url": "https://buildify.bg/blog/kak-da-testvash-api-avtomatichno",
+  "keywords": "как да тестваш API, API тестване инструменти, автоматизирано тестване обяснение, API automation"
+};
+---
+
+<BaseLayout
+  title="Как да тестваш API автоматично — за нетехнически мениджъри | buildify.bg"
+  description="Какво е API тестване, защо бъговете в API-то са скъпи и как автоматизацията спестява пари. Обяснено без жаргон за собственици на бизнес и PM-и."
+  schema={schema}
+>
+
+<article class="max-w-2xl mx-auto px-6 md:px-8 py-12 md:py-16">
+
+  <!-- Breadcrumb -->
+  <nav class="font-mono text-xs text-muted uppercase tracking-widest mb-8 flex gap-2 items-center">
+    <a href="/blog" class="hover:text-ink transition-colors">Блог</a>
+    <span class="text-muted/40">→</span>
+    <span>QA</span>
+  </nav>
+
+  <!-- Header -->
+  <header class="mb-10">
+    <div class="inline-block font-mono text-xs font-bold bg-ink text-yellow px-3 py-1 uppercase tracking-widest mb-5">QA</div>
+    <h1 class="font-bold text-ink leading-tight tracking-tightest mb-4" style="font-size:clamp(1.8rem,4vw,2.8rem)">
+      Как да тестваш API автоматично — обяснено за нетехнически мениджъри
+    </h1>
+    <p class="text-muted text-base leading-relaxed">
+      Вашите разработчици говорят за "API тестване" и "automated tests". Знаете, че е важно, но не е съвсем ясно какво точно се прави и защо. Ето обяснение без жаргон.
+    </p>
+    <div class="mt-5 font-mono text-xs text-muted/60 uppercase tracking-widest">Апр. 2026 · 5 мин четене</div>
+  </header>
+
+  <!-- Body -->
+  <div class="prose-buildify">
+
+    <h2>Какво е API — в две изречения</h2>
+    <p>
+      API (Application Programming Interface) е начинът, по който различни програми разговарят помежду си. Когато приложението ви изпраща данни към сървъра и получава отговор — това минава през API. Всяко модерно уеб приложение, мобилно приложение или интеграция с трета страна (плащания, логистика, нотификации) ползва API.
+    </p>
+
+    <h2>Защо бъгове в API-то са скъпи</h2>
+    <p>
+      Бъг в API-то обикновено не е видим директно. Потребителят вижда "нещо не работи" — но не знае защо. Примери:
+    </p>
+    <ul>
+      <li>Поръчката се запазва в базата данни, но имейл потвърждението не се изпраща</li>
+      <li>Плащането минава успешно, но статусът на поръчката не се обновява</li>
+      <li>Потребителят се регистрира, но не може да влезе — защото токенът се връща грешно</li>
+      <li>Интеграцията с куриера спира да работи след обновяване</li>
+    </ul>
+    <p>
+      Всеки от тези сценарии означава изгубени клиенти, ръчна намеса от екипа и разходи за поправки. При по-голям трафик — бъгът може да остане незабелязан с дни.
+    </p>
+
+    <h2>Какво прави API тестването</h2>
+    <p>
+      API тестването проверява дали endpoints-ите на вашия сървър работят правилно. Конкретно — изпраща заявки и проверява отговорите:
+    </p>
+
+    <div class="bg-ink border-2 border-ink p-5 my-6 font-mono text-xs">
+      <div class="text-white/40 mb-2">ПРИМЕР — тест за вход в системата:</div>
+      <div class="space-y-1.5">
+        <div class="text-white/80"><span class="text-yellow font-bold">ИЗПРАЩАМЕ:</span> POST /api/login с имейл и парола</div>
+        <div class="text-white/80"><span class="text-yellow font-bold">ОЧАКВАМЕ:</span> 200 OK + token в отговора</div>
+        <div class="text-white/80"><span class="text-yellow font-bold">ТЕСТВАМЕ И:</span> Грешна парола → 401 Unauthorized</div>
+        <div class="text-white/80"><span class="text-yellow font-bold">ТЕСТВАМЕ И:</span> Липсващ имейл → 400 Bad Request</div>
+      </div>
+    </div>
+
+    <p>
+      Тестовете се изпълняват автоматично — при всяка промяна в кода. Ако нещо спре да работи, системата веднага сигнализира: "тест X е неуспешен". Разработчикът знае точно кое е счупено преди deploy.
+    </p>
+
+    <h2>Какви инструменти се използват</h2>
+    <p>
+      Няма нужда да разбирате детайлите, но е полезно да знаете имената:
+    </p>
+    <ul>
+      <li><strong>Postman + JavaScript</strong> — REST API колекции с вградени JS тестове. Визуален интерфейс, лесен за поддръжка.</li>
+      <li><strong>RestAssured</strong> — за Java / Spring Boot проекти. Мощна библиотека за API тестване в IntelliJ.</li>
+      <li><strong>Playwright</strong> — за E2E и API тестване. Работи с GitHub или GitLab CI/CD pipeline.</li>
+    </ul>
+    <p>
+      Важното е не кой инструмент, а че тестовете се изпълняват автоматично и резултатите са видими.
+    </p>
+
+    <h2>Какво е "CI/CD pipeline" и защо е важно</h2>
+    <p>
+      CI/CD (Continuous Integration / Continuous Deployment) е процесът на автоматично изграждане, тестване и публикуване на промени. В контекста на API тестването — означава:
+    </p>
+    <ul>
+      <li>Разработчикът push-ва промяна в кода</li>
+      <li>Системата автоматично изпълнява всички тестове</li>
+      <li>Ако тестовете минат — промяната може да отиде на production</li>
+      <li>Ако тест се счупи — deploy-ят се спира и разработчикът получава известие</li>
+    </ul>
+    <p>
+      Това означава: никога не публикувате счупен код без да знаете. Автоматично.
+    </p>
+
+    <h2>Колко отнема изграждането на automated tests</h2>
+    <p>
+      Зависи от размера на API-то. Ориентировъчно:
+    </p>
+    <ul>
+      <li><strong>Малко API (10–15 endpoints):</strong> 2–3 работни дни</li>
+      <li><strong>Средно API (20–40 endpoints):</strong> 4–6 работни дни</li>
+      <li><strong>Голямо API (50+ endpoints, сложна логика):</strong> 2–3 седмици</li>
+    </ul>
+    <p>
+      След изграждането — тестовете работят без допълнителни разходи. Плащате само когато трябва да се разширят при нови функции.
+    </p>
+
+    <h2>Как да разберете дали имате нужда от автоматизирано тестване</h2>
+    <p>
+      Три въпроса, на които отговорете честно:
+    </p>
+    <ul>
+      <li>Deploy-вате ли редовно (поне веднъж седмично)?</li>
+      <li>Имате ли реални потребители, на които им пречи downtime?</li>
+      <li>Тестването ръчно отнема ли повече от час след всяка промяна?</li>
+    </ul>
+    <p>
+      Ако отговорихте "да" на поне две — автоматизацията си струва.
+    </p>
+
+  </div>
+
+  <!-- CTA -->
+  <div class="mt-12 border-2 border-ink p-6 bg-yellow">
+    <div class="font-mono text-xs uppercase tracking-widest text-ink/60 mb-2">API Automation Testing</div>
+    <p class="font-bold text-ink text-lg mb-4">Искате да знаете дали API-то ви работи коректно?</p>
+    <a href="/api-automation" class="inline-flex items-center gap-2 bg-ink text-yellow font-bold text-sm px-6 py-3 uppercase tracking-wide hover:bg-ink/80 transition-colors">
+      Виж услугата и цените →
+    </a>
+  </div>
+
+  <!-- Related -->
+  <div class="mt-10 border-t-2 border-ink pt-8">
+    <div class="font-mono text-xs uppercase tracking-widest text-muted mb-5">Прочетете още</div>
+    <div class="flex flex-col gap-3">
+      <a href="/blog/api-automation-kak-i-zashto" class="font-semibold text-ink hover:text-yellow transition-colors underline underline-offset-4 text-sm">API Automation Testing — колко струва и кога си струва →</a>
+      <a href="/blog/sayt-gubi-klienti-tehniches-greshki" class="font-semibold text-ink hover:text-yellow transition-colors underline underline-offset-4 text-sm">Защо сайтът ти губи клиенти заради технически грешки →</a>
+    </div>
+  </div>
+
+</article>
+
+<style>
+  .prose-buildify h2 {
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: -0.02em;
+    color: #111111;
+    margin-top: 2.5rem;
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+  }
+  .prose-buildify p {
+    color: #555;
+    line-height: 1.75;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+  }
+  .prose-buildify ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 1rem;
+  }
+  .prose-buildify ul li {
+    color: #555;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    padding-left: 1.25rem;
+    position: relative;
+    margin-bottom: 0.35rem;
+  }
+  .prose-buildify ul li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: #f5e642;
+    font-weight: 700;
+  }
+  .prose-buildify strong { color: #111111; }
+</style>
+
+</BaseLayout>
